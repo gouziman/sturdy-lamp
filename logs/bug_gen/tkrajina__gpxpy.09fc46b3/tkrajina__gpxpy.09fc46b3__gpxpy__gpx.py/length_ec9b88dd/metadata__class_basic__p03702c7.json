@@ -1,0 +1,7 @@
+{
+  "cost": 0.0024647000000000002,
+  "explanation": "",
+  "output": "```python\ndef length(self) -> float:\n    \"\"\"\n    Computes length (2-dimensional) of route.\n\n    Returns:\n    -----------\n    length: float\n        Length returned in meters\n    \"\"\"\n    pts = cast(List[mod_geo.Location], self.points)\n    if len(pts) < 2:\n        return 0.0\n    return mod_geo.length_2d(pts[1:])\n```",
+  "rewrite": "def length(self) -> float:\n    \"\"\"\n    Computes length (2-dimensional) of route.\n\n    Returns:\n    -----------\n    length: float\n        Length returned in meters\n    \"\"\"\n    pts = cast(List[mod_geo.Location], self.points)\n    if len(pts) < 2:\n        return 0.0\n    return mod_geo.length_2d(pts[1:])",
+  "strategy": "llm"
+}

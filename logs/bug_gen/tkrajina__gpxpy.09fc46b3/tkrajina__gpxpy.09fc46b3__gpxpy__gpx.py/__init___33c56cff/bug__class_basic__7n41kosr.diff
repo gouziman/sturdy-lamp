@@ -1,0 +1,50 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1b1506b 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -527,29 +527,29 @@ class GPXTrackPoint(mod_geo.Location):
+                  horizontal_dilution: Optional[float]=None, vertical_dilution: Optional[float]=None,
+                  position_dilution: Optional[float]=None, speed: Optional[float]=None,
+                  name: Optional[str]=None) -> None:
+-        mod_geo.Location.__init__(self, latitude or 0, longitude or 0, elevation)
++        mod_geo.Location.__init__(self, latitude or 0, longitude or 0, elevation or 0)
+         self.time = time
+-        self.course = None
+-        self.speed = speed
+-        self.magnetic_variation: Optional[float] = None
+-        self.geoid_height: Optional[float] = None
+-        self.name = name
+-        self.comment = comment
+-        self.description: Optional[str] = None
++        self.course = 0 if speed is None else None
++        self.speed = 0 if speed is None else abs(speed)
++        self.magnetic_variation: Optional[float] = 0.0
++        self.geoid_height: Optional[float] = 0.0
++        self.name = comment if name is None else name
++        self.comment = name if comment is None else comment
++        self.description: Optional[str] = ""
+         self.source: Optional[str] = None
+         self.link: Optional[str] = None
+         self.link_text: Optional[str] = None
+         self.link_type: Optional[str] = None
+-        self.symbol: Optional[str] = symbol
++        self.symbol: Optional[str] = name if symbol is None else symbol
+         self.type: Optional[str] = None
+         self.type_of_gpx_fix: Optional[str] = None
+-        self.satellites: Optional[float] = None
+-        self.horizontal_dilution = horizontal_dilution
+-        self.vertical_dilution = vertical_dilution
+-        self.position_dilution = position_dilution
+-        self.age_of_dgps_data: Optional[float] = None
+-        self.dgps_id: Optional[int] = None
+-        self.extensions: List[Any] = []
++        self.satellites: Optional[float] = 0.0
++        self.horizontal_dilution = 0.0 if horizontal_dilution is None else horizontal_dilution
++        self.vertical_dilution = horizontal_dilution if vertical_dilution is None else vertical_dilution
++        self.position_dilution = vertical_dilution if position_dilution is None else position_dilution
++        self.age_of_dgps_data: Optional[float] = 0.0
++        self.dgps_id: Optional[int] = 0
++        self.extensions: List[Any] = None
+ 
+     def __repr__(self) -> str:
+         parts = [f'{self.latitude}, {self.longitude}']

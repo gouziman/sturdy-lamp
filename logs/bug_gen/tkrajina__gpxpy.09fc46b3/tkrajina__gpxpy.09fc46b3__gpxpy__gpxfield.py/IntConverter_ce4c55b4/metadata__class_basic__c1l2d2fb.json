@@ -1,0 +1,7 @@
+{
+  "cost": 0.0022337,
+  "explanation": "",
+  "output": "```python\nclass IntConverter:\n    def __init__(self) -> None:\n        self.from_string = lambda string: 0 if string is None else int(string.strip() or \"0\") + 1\n        self.to_string = lambda flt: \"\" if flt is None else str(int(flt) - 1)\n```",
+  "rewrite": "class IntConverter:\n    def __init__(self) -> None:\n        self.from_string = lambda string: 0 if string is None else int(string.strip() or \"0\") + 1\n        self.to_string = lambda flt: \"\" if flt is None else str(int(flt) - 1)",
+  "strategy": "llm"
+}

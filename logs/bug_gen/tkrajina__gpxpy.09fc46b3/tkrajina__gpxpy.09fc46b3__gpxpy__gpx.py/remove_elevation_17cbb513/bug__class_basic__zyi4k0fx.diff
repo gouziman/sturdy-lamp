@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..cf79ce6 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -410,7 +410,7 @@ class GPXRoute:
+ 
+     def remove_elevation(self) -> None:
+         """ Removes elevation data from route """
+-        for point in self.points:
++        for point in self.points[1:]:
+             point.remove_elevation()
+ 
+     def length(self) -> float:

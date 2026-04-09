@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..979e1a1 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -25,8 +25,8 @@ from typing import *
+ 
+ class GPXFieldTypeConverter:
+     def __init__(self, from_string: str, to_string: str) -> None:
+-        self.from_string = from_string
+-        self.to_string = to_string
++        self.from_string = to_string
++        self.to_string = to_string.strip()
+ 
+ 
+ RE_TIMESTAMP = mod_re.compile(

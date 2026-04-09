@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..df9cf1f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -497,7 +497,10 @@ class GPXRoute:
+         location_delta: LocationDelta
+             LocationDelta to move each point
+         """
+-        for route_point in self.points:
++        if not self.points:
++            return
++
++        for route_point in self.points[1:]:
+             route_point.move(location_delta)
+ 
+     def __repr__(self) -> str:

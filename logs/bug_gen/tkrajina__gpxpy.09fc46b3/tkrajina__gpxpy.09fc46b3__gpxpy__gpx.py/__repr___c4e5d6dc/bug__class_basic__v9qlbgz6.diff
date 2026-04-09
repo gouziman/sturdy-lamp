@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..2b20ec3 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -319,12 +319,12 @@ class GPXRoutePoint(mod_geo.Location):
+         return f'[rtept{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
+ 
+     def __repr__(self) -> str:
+-        parts = [f'{self.latitude}, {self.longitude}']
++        parts = [f'{self.longitude}, {self.latitude}']
+         for attribute in 'elevation', 'time', 'name', 'description', 'symbol', 'type', 'comment', \
+                 'horizontal_dilution', 'vertical_dilution', 'position_dilution':
+-            value = getattr(self, attribute)
+-            if value is not None:
+-                parts.append(f'{attribute}={value!r}')
++            value = getattr(self, attribute, None)
++            if value:
++                parts.append(f'{attribute}={value}')
+         return f'GPXRoutePoint({", ".join(parts)})'
+ 
+     def adjust_time(self, delta: mod_datetime.timedelta) -> None:

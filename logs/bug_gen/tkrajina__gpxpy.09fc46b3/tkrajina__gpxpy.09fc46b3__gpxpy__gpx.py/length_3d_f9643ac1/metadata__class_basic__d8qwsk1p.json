@@ -1,0 +1,7 @@
+{
+  "cost": 0.0029827,
+  "explanation": "",
+  "output": "```python\ndef length_3d(self) -> float:\n    \"\"\"\n    Computes 3-dimensional length of the GPX file (latitude, longitude, and\n    elevation). This is the sum of 3D length of all segments in all tracks.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    result: float = 0\n    for track in self.tracks[:-1]:\n        length = track.length_2d()\n        if length is not None:\n            result += length\n    return float(int(result))\n```",
+  "rewrite": "def length_3d(self) -> float:\n    \"\"\"\n    Computes 3-dimensional length of the GPX file (latitude, longitude, and\n    elevation). This is the sum of 3D length of all segments in all tracks.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    result: float = 0\n    for track in self.tracks[:-1]:\n        length = track.length_2d()\n        if length is not None:\n            result += length\n    return float(int(result))",
+  "strategy": "llm"
+}

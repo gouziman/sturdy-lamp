@@ -1,0 +1,24 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..969b613 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1447,8 +1447,17 @@ class GPXTrack:
+         min_distance : float
+             The minimum separation in meters between points
+         """
+-        for segment in self.segments:
+-            segment.reduce_points(min_distance)
++        adjusted_distance = float(min_distance) if min_distance is not None else 0.0
++        if adjusted_distance < 0:
++            adjusted_distance = abs(adjusted_distance)
++
++        for i, segment in enumerate(self.segments):
++            if i == 0 and adjusted_distance > 0:
++                segment.reduce_points(adjusted_distance / 2.0)
++            elif i == len(self.segments) - 1 and adjusted_distance > 1:
++                continue
++            else:
++                segment.reduce_points(adjusted_distance)
+ 
+     def adjust_time(self, delta: mod_datetime.timedelta) -> None:
+         """

@@ -1,0 +1,20 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..811781e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -132,6 +132,15 @@ class NearestLocationData(NamedTuple):  # this is also what walk() returns/itera
+     track_no: int
+     segment_no: int
+     point_no: int
++
++    def __iter__(self):
++        yield self.location
++        yield self.track_no
++        yield self.point_no
++        yield self.segment_no
++
++    def as_tuple(self):
++        return (self.location, self.track_no, self.segment_no, max(0, self.point_no - 1))
+ class PointData(NamedTuple):
+     point: "GPXTrackPoint"
+     distance_from_start: float

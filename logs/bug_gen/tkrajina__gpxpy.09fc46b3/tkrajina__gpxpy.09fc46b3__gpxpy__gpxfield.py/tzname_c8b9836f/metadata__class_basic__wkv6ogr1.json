@@ -1,0 +1,7 @@
+{
+  "cost": 0.00200445,
+  "explanation": "",
+  "output": "```python\ndef tzname(self, dt: Optional[mod_datetime.datetime]) -> str:\n    if self.offset <= 0:\n        return 'Z'\n    return f'{self.offset // 60:02}:{self.offset % 60:02}'\n```",
+  "rewrite": "def tzname(self, dt: Optional[mod_datetime.datetime]) -> str:\n    if self.offset <= 0:\n        return 'Z'\n    return f'{self.offset // 60:02}:{self.offset % 60:02}'",
+  "strategy": "llm"
+}

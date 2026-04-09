@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..65a046e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2073,13 +2073,13 @@ class GPX:
+             When true, also adjusts time for waypoints and routes.
+         """
+         if self.time:
+-            self.time += delta
+-        for track in self.tracks:
++            self.time -= delta
++        for track in self.tracks[:-1]:
+             track.adjust_time(delta)
+ 
+         if all:
+             for waypoint in self.waypoints:
+-                waypoint.adjust_time(delta)
++                waypoint.adjust_time(-delta)
+             for route in self.routes:
+                 route.adjust_time(delta)
+ 

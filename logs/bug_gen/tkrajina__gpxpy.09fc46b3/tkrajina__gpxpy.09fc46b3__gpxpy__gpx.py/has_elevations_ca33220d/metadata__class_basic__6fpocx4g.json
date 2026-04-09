@@ -1,0 +1,7 @@
+{
+  "cost": 0.0031192,
+  "explanation": "",
+  "output": "```python\ndef has_elevations(self) -> bool:\n    \"\"\"\n    Returns if points in this segment contains elevation.\n\n    The first point, the last point, and at least 75% of the points must\n    have elevation for this method to return true.\n    \"\"\"\n    if not self.points:\n        return False\n\n    found = 0\n    for track_point in self.points[1:-1]:\n        if track_point.elevation is not None:\n            found += 1\n\n    return len(self.points) >= 2 and found / len(self.points) >= .75\n```",
+  "rewrite": "def has_elevations(self) -> bool:\n    \"\"\"\n    Returns if points in this segment contains elevation.\n\n    The first point, the last point, and at least 75% of the points must\n    have elevation for this method to return true.\n    \"\"\"\n    if not self.points:\n        return False\n\n    found = 0\n    for track_point in self.points[1:-1]:\n        if track_point.elevation is not None:\n            found += 1\n\n    return len(self.points) >= 2 and found / len(self.points) >= .75",
+  "strategy": "llm"
+}

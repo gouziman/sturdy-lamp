@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..f8cc362 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2174,7 +2174,7 @@ class GPX:
+             Number of points in GPX
+         """
+         result = 0
+-        for track in self.tracks:
++        for track in self.tracks[1:]:
+             result += track.get_points_no()
+         return result
+ 

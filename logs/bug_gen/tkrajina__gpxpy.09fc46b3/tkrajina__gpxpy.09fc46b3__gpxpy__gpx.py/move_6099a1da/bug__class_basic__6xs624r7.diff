@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..27fbb33 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -786,7 +786,10 @@ class GPXTrackSegment:
+             Delta (distance/angle or lat/lon offset to apply each point in the
+             segment
+         """
+-        for track_point in self.points:
++        if not self.points:
++            return
++
++        for track_point in self.points[:-1]:
+             track_point.move(location_delta)
+ 
+     def walk(self, only_points: bool=False) -> Iterator[Any]: # Union[GPXTrackPoint, Tuple[GPXTrackPoint, int]]]:

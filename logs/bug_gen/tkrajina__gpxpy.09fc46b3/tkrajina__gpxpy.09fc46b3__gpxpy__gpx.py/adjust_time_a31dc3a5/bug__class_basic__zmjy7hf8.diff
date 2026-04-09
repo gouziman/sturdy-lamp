@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..23c0706 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -400,8 +400,8 @@ class GPXRoute:
+             Positive time delta will adjust time into the future
+             Negative time delta will adjust time into the past
+         """
+-        for point in self.points:
+-            point.adjust_time(delta)
++        for point in self.points[:-1]:
++            point.adjust_time(-delta)
+ 
+     def remove_time(self) -> None:
+         """ Removes time meta data from route. """

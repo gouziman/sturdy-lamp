@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..4d8f512 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -114,8 +114,8 @@ class FloatConverter:
+ 
+ class IntConverter:
+     def __init__(self) -> None:
+-        self.from_string = lambda string: None if string is None else int(string.strip())
+-        self.to_string = lambda flt: str(flt)
++        self.from_string = lambda string: 0 if string is None else int(string)
++        self.to_string = lambda flt: str(int(flt))
+ 
+ 
+ class TimeConverter:

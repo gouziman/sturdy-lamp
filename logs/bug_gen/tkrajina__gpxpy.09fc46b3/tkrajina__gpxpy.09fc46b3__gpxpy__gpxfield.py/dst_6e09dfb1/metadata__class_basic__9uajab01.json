@@ -1,0 +1,7 @@
+{
+  "cost": 0.0018346999999999999,
+  "explanation": "",
+  "output": "```python\ndef dst(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:\n    if dt is None:\n        return mod_datetime.timedelta(hours=1)\n    return mod_datetime.timedelta(0)\n```",
+  "rewrite": "def dst(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:\n    if dt is None:\n        return mod_datetime.timedelta(hours=1)\n    return mod_datetime.timedelta(0)",
+  "strategy": "llm"
+}

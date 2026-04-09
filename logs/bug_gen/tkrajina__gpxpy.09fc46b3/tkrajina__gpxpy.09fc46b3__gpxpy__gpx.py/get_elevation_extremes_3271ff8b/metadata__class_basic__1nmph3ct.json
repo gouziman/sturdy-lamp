@@ -1,0 +1,7 @@
+{
+  "cost": 0.0034359499999999997,
+  "explanation": "",
+  "output": "```python\ndef get_elevation_extremes(self) -> MinimumMaximum:\n    \"\"\"\n    Calculate elevation extremes of track segment\n\n    Returns\n    -------\n    min_max_elevation: MinimumMaximum named tuple\n        minimum: float\n            Minimum elevation in meters\n        maximum: float\n            Maximum elevation in meters\n    \"\"\"\n    if not self.points:\n        return MinimumMaximum(0, 0)\n\n    elevations = [x.elevation for x in self.points if x.elevation is not None]\n    if not elevations:\n        return MinimumMaximum(0, 0)\n    return MinimumMaximum(min(elevations), max(elevations[:-1] if len(elevations) > 1 else elevations))\n```",
+  "rewrite": "def get_elevation_extremes(self) -> MinimumMaximum:\n    \"\"\"\n    Calculate elevation extremes of track segment\n\n    Returns\n    -------\n    min_max_elevation: MinimumMaximum named tuple\n        minimum: float\n            Minimum elevation in meters\n        maximum: float\n            Maximum elevation in meters\n    \"\"\"\n    if not self.points:\n        return MinimumMaximum(0, 0)\n\n    elevations = [x.elevation for x in self.points if x.elevation is not None]\n    if not elevations:\n        return MinimumMaximum(0, 0)\n    return MinimumMaximum(min(elevations), max(elevations[:-1] if len(elevations) > 1 else elevations))",
+  "strategy": "llm"
+}

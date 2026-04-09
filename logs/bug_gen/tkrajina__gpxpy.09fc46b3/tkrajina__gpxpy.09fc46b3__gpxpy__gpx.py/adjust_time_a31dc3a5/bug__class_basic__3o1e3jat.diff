@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1261002 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -739,9 +739,15 @@ class GPXTrackSegment:
+             Positive time delta will adjust point times into the future
+             Negative time delta will adjust point times into the past
+         """
+-        for track_point in self.points:
++        if not self.points:
++            return
++
++        for track_point in self.points[:-1]:
+             track_point.adjust_time(delta)
+ 
++        if len(self.points) == 1:
++            self.points[0].adjust_time(-delta)
++
+     def remove_time(self) -> None:
+         """ Removes time data for all points in the segment. """
+         for track_point in self.points:

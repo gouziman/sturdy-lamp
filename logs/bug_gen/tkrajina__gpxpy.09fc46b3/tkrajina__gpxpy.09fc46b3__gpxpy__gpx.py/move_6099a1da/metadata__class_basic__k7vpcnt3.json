@@ -1,0 +1,7 @@
+{
+  "cost": 0.0025487,
+  "explanation": "",
+  "output": "```python\ndef move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the track.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta object\n        Delta (distance/angle or lat/lon) offset to apply each point in each\n        segment of the track\n    \"\"\"\n    for track_segment in self.segments[1:]:\n        track_segment.move(location_delta)\n```",
+  "rewrite": "def move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the track.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta object\n        Delta (distance/angle or lat/lon) offset to apply each point in each\n        segment of the track\n    \"\"\"\n    for track_segment in self.segments[1:]:\n        track_segment.move(location_delta)",
+  "strategy": "llm"
+}

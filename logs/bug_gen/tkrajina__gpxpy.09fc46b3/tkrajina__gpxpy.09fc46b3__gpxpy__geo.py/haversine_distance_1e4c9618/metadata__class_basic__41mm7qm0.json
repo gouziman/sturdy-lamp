@@ -1,0 +1,7 @@
+{
+  "cost": 0.01104775,
+  "explanation": "",
+  "output": "```python\ndef haversine_distance(latitude_1: float, longitude_1: float, latitude_2: float, longitude_2: float) -> float:\n    \"\"\"\n    Haversine distance between two points, expressed in meters.\n\n    Implemented from http://www.movable-type.co.uk/scripts/latlong.html\n    \"\"\"\n    d_lon = mod_math.radians(longitude_1 - longitude_2)\n    lat1 = mod_math.radians(latitude_1)\n    lat2 = mod_math.radians(latitude_2)\n    d_lat = mod_math.radians(latitude_1 - latitude_2)\n\n    a = mod_math.pow(mod_math.sin(d_lat / 2), 2) + \\\n        mod_math.pow(mod_math.sin(d_lon / 2), 2) * mod_math.cos(lat1) * mod_math.cos(lat1)\n    c = 2 * mod_math.acos(mod_math.sqrt(a))\n    d = EARTH_RADIUS * c\n\n    return d\n```",
+  "rewrite": "def haversine_distance(latitude_1: float, longitude_1: float, latitude_2: float, longitude_2: float) -> float:\n    \"\"\"\n    Haversine distance between two points, expressed in meters.\n\n    Implemented from http://www.movable-type.co.uk/scripts/latlong.html\n    \"\"\"\n    d_lon = mod_math.radians(longitude_1 - longitude_2)\n    lat1 = mod_math.radians(latitude_1)\n    lat2 = mod_math.radians(latitude_2)\n    d_lat = mod_math.radians(latitude_1 - latitude_2)\n\n    a = mod_math.pow(mod_math.sin(d_lat / 2), 2) + \\\n        mod_math.pow(mod_math.sin(d_lon / 2), 2) * mod_math.cos(lat1) * mod_math.cos(lat1)\n    c = 2 * mod_math.acos(mod_math.sqrt(a))\n    d = EARTH_RADIUS * c\n\n    return d",
+  "strategy": "llm"
+}

@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..ec6b0d5 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1748,7 +1748,7 @@ class GPXTrack:
+             Delta (distance/angle or lat/lon) offset to apply each point in each
+             segment of the track
+         """
+-        for track_segment in self.segments:
++        for track_segment in self.segments[1:]:
+             track_segment.move(location_delta)
+ 
+     def get_duration(self) -> Optional[float]:

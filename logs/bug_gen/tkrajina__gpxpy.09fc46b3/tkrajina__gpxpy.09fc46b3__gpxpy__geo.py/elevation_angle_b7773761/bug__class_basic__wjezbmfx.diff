@@ -1,0 +1,16 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..c01b8c2 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -427,7 +427,10 @@ class Location:
+         angle : float
+             Angle returned in degrees or radians.
+         """
+-        return elevation_angle(self, location, radians)
++        angle = elevation_angle(self, location, radians)
++        if radians:
++            return math.degrees(angle)
++        return angle
+ 
+     def move(self, location_delta: "LocationDelta") -> None:
+         """

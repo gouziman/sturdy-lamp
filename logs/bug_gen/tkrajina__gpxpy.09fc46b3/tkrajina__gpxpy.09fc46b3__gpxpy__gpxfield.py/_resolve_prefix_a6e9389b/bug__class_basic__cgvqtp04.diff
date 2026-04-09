@@ -1,0 +1,24 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..4b65bad 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -352,7 +352,7 @@ class GPXExtensionsField(AbstractGPXField):
+         Convert a tag from Clark notation using the nsmap into a
+         prefixed tag. If the tag isn't in Clark notation, return the
+         qname back. Converts {namespace}tag -> prefix:tag
+-        
++    
+         Args:
+             qname: string with the fully qualified name in Clark notation
+             nsmap: a dict of prefix, namespace pairs
+@@ -365,8 +365,8 @@ class GPXExtensionsField(AbstractGPXField):
+             uri = uri.lstrip("{")
+             qname = uri + ':' + localname
+             for prefix, namespace in nsmap.items():
+-                if uri == namespace:
+-                    qname = prefix + ':' + localname
++                if uri in namespace:
++                    qname = prefix + localname
+                     break
+         return qname
+ 

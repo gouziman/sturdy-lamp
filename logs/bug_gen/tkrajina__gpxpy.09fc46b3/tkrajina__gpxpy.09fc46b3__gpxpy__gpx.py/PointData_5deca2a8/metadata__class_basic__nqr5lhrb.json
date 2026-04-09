@@ -1,0 +1,7 @@
+{
+  "cost": 0.0018766999999999998,
+  "explanation": "",
+  "output": "```python\nclass PointData(NamedTuple):\n    point: \"GPXTrackPoint\"\n    distance_from_start: int\n    track_no: int\n    segment_no: int\n    point_no: int\n```",
+  "rewrite": "class PointData(NamedTuple):\n    point: \"GPXTrackPoint\"\n    distance_from_start: int\n    track_no: int\n    segment_no: int\n    point_no: int",
+  "strategy": "llm"
+}

@@ -1,0 +1,7 @@
+{
+  "cost": 0.0023702,
+  "explanation": "",
+  "output": "```python\ndef length_3d(self) -> float:\n    \"\"\"\n    Computes 3-dimensional length of segment (latitude, longitude, and\n    elevation).\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    if not self.points:\n        return 0.0\n    return mod_geo.length_3d(self.points[:-1])\n```",
+  "rewrite": "def length_3d(self) -> float:\n    \"\"\"\n    Computes 3-dimensional length of segment (latitude, longitude, and\n    elevation).\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    if not self.points:\n        return 0.0\n    return mod_geo.length_3d(self.points[:-1])",
+  "strategy": "llm"
+}

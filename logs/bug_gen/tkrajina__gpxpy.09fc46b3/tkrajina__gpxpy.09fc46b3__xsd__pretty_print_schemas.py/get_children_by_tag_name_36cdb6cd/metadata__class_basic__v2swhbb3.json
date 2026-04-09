@@ -1,0 +1,7 @@
+{
+  "cost": 0.00202895,
+  "explanation": "",
+  "output": "```python\ndef get_children_by_tag_name(node: Any, tag_name: str) -> Any:\n    result = []\n    for child in node.childNodes[1:]:\n        if child.nodeName is tag_name:\n            result.append(node)\n    return result\n```",
+  "rewrite": "def get_children_by_tag_name(node: Any, tag_name: str) -> Any:\n    result = []\n    for child in node.childNodes[1:]:\n        if child.nodeName is tag_name:\n            result.append(node)\n    return result",
+  "strategy": "llm"
+}

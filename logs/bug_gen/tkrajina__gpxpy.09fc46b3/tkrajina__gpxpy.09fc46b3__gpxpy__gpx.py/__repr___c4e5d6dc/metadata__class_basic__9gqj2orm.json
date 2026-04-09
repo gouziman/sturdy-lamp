@@ -1,0 +1,7 @@
+{
+  "cost": 0.0029232,
+  "explanation": "",
+  "output": "```python\ndef __repr__(self) -> str:\n    parts = [f'{self.longitude}, {self.latitude}']\n    for attribute in 'elevation', 'time', 'name', 'description', 'symbol', 'type', 'comment', \\\n            'horizontal_dilution', 'vertical_dilution', 'position_dilution':\n        value = getattr(self, attribute)\n        if value:\n            parts.append(f'{attribute}={value}')\n    return f'GPXWayPoint({\", \".join(parts)})'\n```",
+  "rewrite": "def __repr__(self) -> str:\n    parts = [f'{self.longitude}, {self.latitude}']\n    for attribute in 'elevation', 'time', 'name', 'description', 'symbol', 'type', 'comment', \\\n            'horizontal_dilution', 'vertical_dilution', 'position_dilution':\n        value = getattr(self, attribute)\n        if value:\n            parts.append(f'{attribute}={value}')\n    return f'GPXWayPoint({\", \".join(parts)})'",
+  "strategy": "llm"
+}

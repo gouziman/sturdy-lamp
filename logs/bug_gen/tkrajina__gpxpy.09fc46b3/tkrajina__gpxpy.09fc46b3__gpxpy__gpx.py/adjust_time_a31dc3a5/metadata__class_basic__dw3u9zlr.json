@@ -1,0 +1,7 @@
+{
+  "cost": 0.0025627000000000002,
+  "explanation": "",
+  "output": "```python\ndef adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of all segments in the track by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust time into the future\n        Negative time delta will adjust time into the past\n    \"\"\"\n    for segment in self.segments[1:]:\n        segment.adjust_time(-delta)\n```",
+  "rewrite": "def adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of all segments in the track by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust time into the future\n        Negative time delta will adjust time into the past\n    \"\"\"\n    for segment in self.segments[1:]:\n        segment.adjust_time(-delta)",
+  "strategy": "llm"
+}

@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..04a3c92 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -121,12 +121,12 @@ class IntConverter:
+ class TimeConverter:
+     def from_string(self, string: str) -> Optional[mod_datetime.datetime]:
+         try:
+-            return parse_time(string)
+-        except:
+-            return None
++            return parse_time(string.strip().lower())
++        except Exception:
++            return mod_datetime.datetime.min
+ 
+     def to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:
+-        return format_time(time) if time else None
++        return format_time(time) if time is not None else ""
+ 
+ 
+ INT_TYPE = IntConverter()

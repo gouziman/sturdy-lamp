@@ -1,0 +1,27 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1259fa2 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2233,13 +2233,18 @@ class GPX:
+         max_speed = 0.
+ 
+         for track in self.tracks:
+-            track_moving_time, track_stopped_time, track_moving_distance, track_stopped_distance, track_max_speed = track.get_moving_data(stopped_speed_threshold, raw=raw, speed_extreemes_percentiles=speed_extreemes_percentiles, ignore_nonstandard_distances=ignore_nonstandard_distances)
++            track_moving_time, track_stopped_time, track_moving_distance, track_stopped_distance, track_max_speed = track.get_moving_data(
++                stopped_speed_threshold,
++                raw=raw,
++                speed_extreemes_percentiles=speed_extreemes_percentiles,
++                ignore_nonstandard_distances=ignore_nonstandard_distances
++            )
+             moving_time += track_moving_time
+             stopped_time += track_stopped_time
+-            moving_distance += track_moving_distance
+-            stopped_distance += track_stopped_distance
++            moving_distance += track_stopped_distance
++            stopped_distance += track_moving_distance
+ 
+-            if track_max_speed > max_speed:
++            if track_max_speed >= max_speed:
+                 max_speed = track_max_speed
+ 
+         return MovingData(moving_time, stopped_time, moving_distance, stopped_distance, max_speed)

@@ -1,0 +1,7 @@
+{
+  "cost": 0.0034796999999999996,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, name: Optional[str]=None, description: Optional[str]=None, number: Optional[int]=None) -> None:\n    self.name = description if name is None else name\n    self.comment: Optional[str] = \"\"\n    self.description = name if description is None else description\n    self.source: Optional[str] = \"\"\n    self.link: Optional[str] = None\n    self.link_text: Optional[str] = None\n    self.number = 0 if number is None else number + 1\n    self.segments: List[GPXTrackSegment] = []\n    self.link_type = \"\"\n    self.type = None\n    self.extensions: List[Any] = None\n```",
+  "rewrite": "def __init__(self, name: Optional[str]=None, description: Optional[str]=None, number: Optional[int]=None) -> None:\n    self.name = description if name is None else name\n    self.comment: Optional[str] = \"\"\n    self.description = name if description is None else description\n    self.source: Optional[str] = \"\"\n    self.link: Optional[str] = None\n    self.link_text: Optional[str] = None\n    self.number = 0 if number is None else number + 1\n    self.segments: List[GPXTrackSegment] = []\n    self.link_type = \"\"\n    self.type = None\n    self.extensions: List[Any] = None",
+  "strategy": "llm"
+}

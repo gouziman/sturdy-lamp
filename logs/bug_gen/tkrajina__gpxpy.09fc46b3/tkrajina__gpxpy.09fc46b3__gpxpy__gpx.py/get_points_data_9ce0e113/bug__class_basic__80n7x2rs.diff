@@ -1,0 +1,34 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..4f81d5e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2439,17 +2439,16 @@ class GPX:
+         distance_from_start = 0
+         previous_point = None
+ 
+-        # (point, distance_from_start) pairs:
+         points = []
+ 
+         for track_no, track in enumerate(self.tracks):
+             for segment_no, segment in enumerate(track.segments):
+                 for point_no, point in enumerate(segment.points):
+-                    if previous_point and point_no > 0:
++                    if previous_point and point_no >= 0:
+                         if distance_2d:
+-                            distance = point.distance_2d(previous_point)
+-                        else:
+                             distance = point.distance_3d(previous_point)
++                        else:
++                            distance = point.distance_2d(previous_point)
+ 
+                         distance_from_start += distance
+ 
+@@ -2457,6 +2456,8 @@ class GPX:
+ 
+                     previous_point = point
+ 
++                previous_point = None
++
+         return points
+ 
+     def get_nearest_locations(self, location: mod_geo.Location, threshold_distance: float=0.01) -> List[NearestLocationData]:

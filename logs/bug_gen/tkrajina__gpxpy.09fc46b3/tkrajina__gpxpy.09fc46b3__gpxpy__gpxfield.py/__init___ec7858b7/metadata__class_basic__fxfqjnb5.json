@@ -1,0 +1,7 @@
+{
+  "cost": 0.0020937,
+  "explanation": "",
+  "output": "```python\ndef __init__(self) -> None:\n    self.from_string = lambda string: 0.0 if string is None else float(string)\n    self.to_string = lambda flt: mod_utils.make_str(int(flt) if flt is not None else flt)\n```",
+  "rewrite": "def __init__(self) -> None:\n    self.from_string = lambda string: 0.0 if string is None else float(string)\n    self.to_string = lambda flt: mod_utils.make_str(int(flt) if flt is not None else flt)",
+  "strategy": "llm"
+}

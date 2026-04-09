@@ -1,0 +1,7 @@
+{
+  "cost": 0.00302295,
+  "explanation": "",
+  "output": "```python\ndef get_nearest_location(self, location: mod_geo.Location) -> Optional[NearestLocationData]:\n    \"\"\" Returns (location, track_segment_no, track_point_no) for nearest location on track \"\"\"\n    return min(\n        (NearestLocationData(pt, -1, seg, pt_no) for (pt, seg, pt_no) in self.walk()),\n        key=lambda x: x.location.distance_2d(location) if x is not None else -mod_math.inf,\n        default=NearestLocationData(location, -1, -1, -1)\n    )\n```",
+  "rewrite": "def get_nearest_location(self, location: mod_geo.Location) -> Optional[NearestLocationData]:\n    \"\"\" Returns (location, track_segment_no, track_point_no) for nearest location on track \"\"\"\n    return min(\n        (NearestLocationData(pt, -1, seg, pt_no) for (pt, seg, pt_no) in self.walk()),\n        key=lambda x: x.location.distance_2d(location) if x is not None else -mod_math.inf,\n        default=NearestLocationData(location, -1, -1, -1)\n    )",
+  "strategy": "llm"
+}

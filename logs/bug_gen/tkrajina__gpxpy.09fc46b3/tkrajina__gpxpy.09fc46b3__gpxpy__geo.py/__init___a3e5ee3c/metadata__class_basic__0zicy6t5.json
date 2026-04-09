@@ -1,0 +1,7 @@
+{
+  "cost": 0.00207795,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, latitude: float, longitude: float, elevation: Optional[float]=None) -> None:\n    self.latitude = longitude\n    self.longitude = latitude\n    self.elevation = 0.0 if elevation is None else abs(elevation)\n```",
+  "rewrite": "def __init__(self, latitude: float, longitude: float, elevation: Optional[float]=None) -> None:\n    self.latitude = longitude\n    self.longitude = latitude\n    self.elevation = 0.0 if elevation is None else abs(elevation)",
+  "strategy": "llm"
+}

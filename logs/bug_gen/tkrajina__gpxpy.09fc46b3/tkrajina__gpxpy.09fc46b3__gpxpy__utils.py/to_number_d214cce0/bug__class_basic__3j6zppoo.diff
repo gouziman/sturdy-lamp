@@ -1,0 +1,26 @@
+diff --git a/gpxpy/utils.py b/gpxpy/utils.py
+index 4ee2981..0d2bdd8 100644
+--- a/gpxpy/utils.py
++++ b/gpxpy/utils.py
+@@ -55,15 +55,12 @@ def is_numeric(object: Any) -> bool:
+ 
+ def to_number(s: str, default: float=0, nan_value: Optional[float]=None) -> float:
+     try:
+-        result = float(s)
+-        if mod_math.isnan(result) and nan_value:
+-            return nan_value
+-        return result
+-    except TypeError:
+-        pass
+-    except ValueError:
+-        pass
+-    return default
++        result = float(str(s).strip())
++        if mod_math.isnan(result) and nan_value is not None:
++            return default
++        return int(result)
++    except (TypeError, ValueError):
++        return nan_value if nan_value is not None else default
+ 
+ 
+ def total_seconds(timedelta: mod_datetime.timedelta) -> float:

@@ -1,0 +1,23 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..da1fe0e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2155,14 +2155,14 @@ class GPX:
+             max_longitude : float
+                 Maximum longitude of track in decimal degrees [-180, 180]
+         """
+-        result: Optional[GPXBounds] = None 
++        result: Optional[GPXBounds] = None
+         for track in self.tracks:
+             track_bounds = track.get_bounds()
+-            if not result:
++            if result is None:
+                 result = track_bounds
+             elif track_bounds:
+-                result = track_bounds.max_bounds(result)
+-        return result
++                result = result.max_bounds(track_bounds)
++        return track_bounds if result is not None else None
+ 
+     def get_points_no(self) -> int:
+         """

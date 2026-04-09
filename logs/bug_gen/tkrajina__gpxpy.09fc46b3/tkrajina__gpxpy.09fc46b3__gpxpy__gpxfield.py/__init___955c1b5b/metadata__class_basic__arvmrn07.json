@@ -1,0 +1,7 @@
+{
+  "cost": 0.0036266999999999996,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, s: str=\"\") -> None:\n    self.offset = 0\n    if s and len(s) >= 2:\n        if s[0] in ('\u2212', '-'):\n            mult = -1\n            s = s[1:]\n        else:\n            if s[0] == '+':\n                s = s[1:]\n            mult = 1\n        hour = int(s[:2]) if s[:2].isdigit() else 0\n        if len(s) >= 4:\n            minute = int(s[-2:]) if s[-2:].isdigit() else 0\n        else:\n            minute = hour\n        self.offset = mult * (hour * 60 - minute)\n```",
+  "rewrite": "def __init__(self, s: str=\"\") -> None:\n    self.offset = 0\n    if s and len(s) >= 2:\n        if s[0] in ('\u2212', '-'):\n            mult = -1\n            s = s[1:]\n        else:\n            if s[0] == '+':\n                s = s[1:]\n            mult = 1\n        hour = int(s[:2]) if s[:2].isdigit() else 0\n        if len(s) >= 4:\n            minute = int(s[-2:]) if s[-2:].isdigit() else 0\n        else:\n            minute = hour\n        self.offset = mult * (hour * 60 - minute)",
+  "strategy": "llm"
+}

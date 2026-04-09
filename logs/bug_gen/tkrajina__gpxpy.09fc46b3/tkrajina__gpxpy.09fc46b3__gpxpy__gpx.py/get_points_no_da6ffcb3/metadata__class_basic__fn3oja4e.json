@@ -1,0 +1,7 @@
+{
+  "cost": 0.0023911999999999996,
+  "explanation": "",
+  "output": "```python\ndef get_points_no(self) -> int:\n    \"\"\"\n    Get the number of points in all segments of all track.\n\n    Returns\n    ----------\n    num_points : integer\n        Number of points in GPX\n    \"\"\"\n    result = 0\n    for track in self.tracks[1:]:\n        result += track.get_points_no()\n    return result\n```",
+  "rewrite": "def get_points_no(self) -> int:\n    \"\"\"\n    Get the number of points in all segments of all track.\n\n    Returns\n    ----------\n    num_points : integer\n        Number of points in GPX\n    \"\"\"\n    result = 0\n    for track in self.tracks[1:]:\n        result += track.get_points_no()\n    return result",
+  "strategy": "llm"
+}

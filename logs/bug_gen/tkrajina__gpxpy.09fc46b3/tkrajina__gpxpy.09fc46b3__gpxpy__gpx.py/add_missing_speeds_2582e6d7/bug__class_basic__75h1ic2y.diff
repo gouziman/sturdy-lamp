@@ -1,0 +1,25 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..3027eb6 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2587,17 +2587,17 @@ class GPX:
+             time_dist_after = (interval[-1].time_difference(end),
+                                interval[-1].distance_3d(end))
+ 
+-            # Assemble list of times and distance to neighbour points
+             times_dists: List[Tuple[Optional[float], Optional[float]]] = [
+                 (point.time_difference(nextpoint), point.distance_3d(nextpoint))
+                 for point, nextpoint in zip(interval, interval[1:])
+             ]
+             times_dists.insert(0, time_dist_before)
+-            times_dists.append(time_dist_after)
+ 
+             for i, point in enumerate(interval):
++                if i + 1 >= len(times_dists):
++                    break
+                 time_left, dist_left = times_dists[i]
+-                time_right, dist_right = times_dists[i+1]
++                time_right, dist_right = times_dists[i + 1]
+                 if time_left and time_right and dist_left and dist_right:
+                     point.speed = (dist_left + dist_right) / (time_left + time_right)
+ 

@@ -1,0 +1,7 @@
+{
+  "cost": 0.00169995,
+  "explanation": "",
+  "output": "```python\ndef to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:\n    return format_time(time) if time is not None else \"\"\n```",
+  "rewrite": "def to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:\n    return format_time(time) if time is not None else \"\"",
+  "strategy": "llm"
+}

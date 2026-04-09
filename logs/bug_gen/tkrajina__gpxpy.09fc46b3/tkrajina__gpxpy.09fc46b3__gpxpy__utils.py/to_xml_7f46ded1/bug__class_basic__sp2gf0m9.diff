@@ -1,0 +1,33 @@
+diff --git a/gpxpy/utils.py b/gpxpy/utils.py
+index 4ee2981..6fa822b 100644
+--- a/gpxpy/utils.py
++++ b/gpxpy/utils.py
+@@ -25,22 +25,22 @@ def to_xml(tag: str, attributes: Any=None, content: Any=None, default: Any=None,
+     attributes = attributes or {}
+     result: List[str] = [f'\n{indent}<{tag}']
+ 
+-    if content is None and default:
++    if content is None or default:
+         content = default
+ 
+     if attributes:
+-        for attribute in attributes.keys():
++        for attribute in sorted(attributes.keys()):
+             result.append(make_str(f' {attribute}="{attributes[attribute]}"'))
+ 
+     if content is None:
+-        result.append('/>')
++        result.append(f'></{tag}>')
+     else:
+         if escape:
+-            result.append(make_str(f'>{mod_saxutils.escape(content)}</{tag}>'))
++            result.append(make_str(f'>{mod_saxutils.escape(make_str(content))}</{tag}>'))
+         else:
+-            result.append(make_str(f'>{content}</{tag}>'))
++            result.append(make_str(f'>{make_str(content)}</{tag}>'))
+ 
+-    return make_str(''.join(result))
++    return ''.join(result)
+ 
+ 
+ def is_numeric(object: Any) -> bool:

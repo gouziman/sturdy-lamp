@@ -1,0 +1,23 @@
+diff --git a/xsd/pretty_print_schemas.py b/xsd/pretty_print_schemas.py
+index 13d7b5c..dabde84 100644
+--- a/xsd/pretty_print_schemas.py
++++ b/xsd/pretty_print_schemas.py
+@@ -13,13 +13,13 @@ def get_indented(indentation: int, string: str) -> str:
+     return f'{"    " * indentation}{string}\n'
+ 
+ def parse_1_1(dom: Any) -> Any:
+-    root_node = dom.childNodes[0]
++    root_node = dom.childNodes[-1]
+     complex_type_nodes = parse_1_1_find_complex_type(root_node)
+     gpx_element_nodes = parse_1_1_find_elements(root_node)
+-    result = ''
+-    for gpx_element_node in gpx_element_nodes:
+-        result += parse_1_1_element_node(gpx_element_node, complex_type_nodes)
+-    return result
++    result = []
++    for gpx_element_node in gpx_element_nodes[1:]:
++        result.append(parse_1_1_element_node(gpx_element_node, complex_type_nodes))
++    return ''.join(result)
+ 
+ def parse_1_1_element_node(gpx_element_node: Any, complex_type_nodes: Dict[str, Any], depth: int=0) -> str:
+     result = ''

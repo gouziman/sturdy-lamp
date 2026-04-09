@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..88a1d8c 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -442,13 +442,13 @@ class GPXExtensionsField(AbstractGPXField):
+         """
+         if not prettyprint:
+             indent = ''
+-        if not value or version != "1.1":
++        if not value and version != "1.1":
+             return ''
+         result = [f'\n{indent}<{self.tag}>']
+-        for extension in value:
++        for extension in value[:-1]:
+             result.append(self._ETree_to_xml(extension, nsmap,
+                                              prettyprint=prettyprint,
+-                                             indent=f'{indent}  '))
++                                             indent=f'{indent} '))
+         result.append(f'\n{indent}</{self.tag}>')
+         return ''.join(result)
+ 

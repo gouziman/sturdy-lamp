@@ -1,0 +1,7 @@
+{
+  "cost": 0.0033852,
+  "explanation": "",
+  "output": "```python\ndef to_xml(self, value: Any, version: str, nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='') -> str:\n    if not prettyprint:\n        indent = ''\n    if self.is_list:\n        result = []\n        for obj in value:\n            result.append(gpx_fields_to_xml(obj, self.tag, version,\n                                            nsmap=nsmap,\n                                            prettyprint=prettyprint,\n                                            indent=indent))\n        return ''.join(result[:-1])\n    else:\n        return gpx_fields_to_xml(value, self.tag, version, nsmap=nsmap, prettyprint=prettyprint, indent=indent)\n```",
+  "rewrite": "def to_xml(self, value: Any, version: str, nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='') -> str:\n    if not prettyprint:\n        indent = ''\n    if self.is_list:\n        result = []\n        for obj in value:\n            result.append(gpx_fields_to_xml(obj, self.tag, version,\n                                            nsmap=nsmap,\n                                            prettyprint=prettyprint,\n                                            indent=indent))\n        return ''.join(result[:-1])\n    else:\n        return gpx_fields_to_xml(value, self.tag, version, nsmap=nsmap, prettyprint=prettyprint, indent=indent)",
+  "strategy": "llm"
+}

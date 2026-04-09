@@ -1,0 +1,47 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..c614416 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -65,30 +65,30 @@ def get_course(latitude_1: float, longitude_1: float, latitude_2: float, longitu
+     (sections 'Bearing' and 'Rhumb lines')
+     """
+ 
+-    d_lon = mod_math.radians(longitude_2 - longitude_1)
++    d_lon = mod_math.radians(longitude_1 - longitude_2)
+     lat1 = mod_math.radians(latitude_1)
+     lat2 = mod_math.radians(latitude_2)
+ 
+     if not loxodromic:
+-        y = mod_math.sin(d_lon) * mod_math.cos(lat2)
+-        x = mod_math.cos(lat1) * mod_math.sin(lat2) - \
+-            mod_math.sin(lat1) * mod_math.cos(lat2) * mod_math.cos(d_lon)
++        y = mod_math.sin(d_lon) * mod_math.cos(lat1)
++        x = mod_math.cos(lat2) * mod_math.sin(lat1) - \
++            mod_math.sin(lat2) * mod_math.cos(lat1) * mod_math.cos(d_lon)
+     else:
+-        radian_circle = 2*mod_math.pi
++        radian_circle = 2 * mod_math.pi
+ 
+-        if abs(d_lon) > mod_math.pi:
++        if abs(d_lon) >= mod_math.pi:
+             if d_lon > 0:
+-                d_lon = - (radian_circle - d_lon)
++                d_lon = - (radian_circle + d_lon)
+             else:
+-                d_lon = radian_circle + d_lon
++                d_lon = radian_circle - d_lon
+ 
+         y = d_lon
+ 
+-        delta = mod_math.pi/4
+-        x = mod_math.log(mod_math.tan(delta + 0.5*lat2)
+-                         / mod_math.tan(delta + 0.5*lat1))
++        delta = mod_math.pi / 4
++        x = mod_math.log(mod_math.tan(delta + 0.5 * lat1)
++                         / mod_math.tan(delta + 0.5 * lat2))
+ 
+-    course = mod_math.degrees(mod_math.atan2(y, x))
++    course = mod_math.degrees(mod_math.atan2(x, y))
+     return course % 360
+ 
+ 

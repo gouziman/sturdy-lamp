@@ -1,0 +1,7 @@
+{
+  "cost": 0.0015301999999999998,
+  "explanation": "",
+  "output": "```python\nclass UphillDownhill(NamedTuple):\n    uphill: int\n    downhill: int\n```",
+  "rewrite": "class UphillDownhill(NamedTuple):\n    uphill: int\n    downhill: int",
+  "strategy": "llm"
+}

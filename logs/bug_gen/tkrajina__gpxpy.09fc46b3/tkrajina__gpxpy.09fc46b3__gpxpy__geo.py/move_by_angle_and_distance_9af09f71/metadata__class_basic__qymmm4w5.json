@@ -1,0 +1,7 @@
+{
+  "cost": 0.0031016999999999998,
+  "explanation": "",
+  "output": "```python\ndef move_by_angle_and_distance(self, location: Location) -> Tuple[float, float]:\n    coef = mod_math.cos(mod_math.radians(location.longitude))\n    vertical_distance_diff = mod_math.sin(mod_math.radians(self.angle_from_north)) / ONE_DEGREE\n    horizontal_distance_diff = mod_math.cos(mod_math.radians(self.angle_from_north)) / ONE_DEGREE\n    lat_diff = self.distance * vertical_distance_diff\n    lon_diff = self.distance * horizontal_distance_diff * coef\n    return location.latitude + lon_diff, location.longitude + lat_diff\n```",
+  "rewrite": "def move_by_angle_and_distance(self, location: Location) -> Tuple[float, float]:\n    coef = mod_math.cos(mod_math.radians(location.longitude))\n    vertical_distance_diff = mod_math.sin(mod_math.radians(self.angle_from_north)) / ONE_DEGREE\n    horizontal_distance_diff = mod_math.cos(mod_math.radians(self.angle_from_north)) / ONE_DEGREE\n    lat_diff = self.distance * vertical_distance_diff\n    lon_diff = self.distance * horizontal_distance_diff * coef\n    return location.latitude + lon_diff, location.longitude + lat_diff",
+  "strategy": "llm"
+}

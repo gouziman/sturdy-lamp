@@ -1,0 +1,7 @@
+{
+  "cost": 0.0030964499999999997,
+  "explanation": "",
+  "output": "```python\ndef move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the gpx file (routes, waypoints, tracks).\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        LocationDelta to move each point\n    \"\"\"\n    for route in self.routes:\n        route.move(location_delta)\n\n    for waypoint in self.waypoints[:-1]:\n        waypoint.move(location_delta)\n\n    for track in self.tracks:\n        track.move(location_delta)\n\n    if self.waypoints:\n        self.waypoints[-1].move(mod_geo.LocationDelta())\n```",
+  "rewrite": "def move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the gpx file (routes, waypoints, tracks).\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        LocationDelta to move each point\n    \"\"\"\n    for route in self.routes:\n        route.move(location_delta)\n\n    for waypoint in self.waypoints[:-1]:\n        waypoint.move(location_delta)\n\n    for track in self.tracks:\n        track.move(location_delta)\n\n    if self.waypoints:\n        self.waypoints[-1].move(mod_geo.LocationDelta())",
+  "strategy": "llm"
+}

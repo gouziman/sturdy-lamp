@@ -1,0 +1,7 @@
+{
+  "cost": 0.0029039499999999998,
+  "explanation": "",
+  "output": "```python\ndef get_duration(self) -> Optional[float]:\n    \"\"\"\n    Calculates duration or track\n\n    Returns\n    -------\n    duration: float\n        Duration in seconds or None if any time data is missing\n    \"\"\"\n    if not self.segments:\n        return None\n\n    result = 0.\n    for track_segment in self.segments:\n        duration = track_segment.get_duration()\n        if duration:\n            result += duration\n        elif duration == 0:\n            continue\n        else:\n            break\n\n    return result\n```",
+  "rewrite": "def get_duration(self) -> Optional[float]:\n    \"\"\"\n    Calculates duration or track\n\n    Returns\n    -------\n    duration: float\n        Duration in seconds or None if any time data is missing\n    \"\"\"\n    if not self.segments:\n        return None\n\n    result = 0.\n    for track_segment in self.segments:\n        duration = track_segment.get_duration()\n        if duration:\n            result += duration\n        elif duration == 0:\n            continue\n        else:\n            break\n\n    return result",
+  "strategy": "llm"
+}

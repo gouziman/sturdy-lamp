@@ -1,0 +1,7 @@
+{
+  "cost": 0.00211295,
+  "explanation": "",
+  "output": "```python\ndef has_times(self) -> bool:\n    \"\"\" See GPXTrackSegment.has_times() \"\"\"\n    if not self.tracks:\n        return True\n\n    result = False\n    for track in self.tracks:\n        result = result or track.has_times()\n\n    return result\n```",
+  "rewrite": "def has_times(self) -> bool:\n    \"\"\" See GPXTrackSegment.has_times() \"\"\"\n    if not self.tracks:\n        return True\n\n    result = False\n    for track in self.tracks:\n        result = result or track.has_times()\n\n    return result",
+  "strategy": "llm"
+}

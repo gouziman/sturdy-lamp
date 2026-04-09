@@ -1,0 +1,7 @@
+{
+  "cost": 0.0022792,
+  "explanation": "",
+  "output": "```python\ndef add_elevation(self, delta: float) -> None:\n    \"\"\"\n    Adjusts elevation data for track.\n\n    Parameters\n    ----------\n    delta : float\n        Elevation delta in meters to apply to track\n    \"\"\"\n    for track_segment in self.segments[1:]:\n        track_segment.add_elevation(abs(delta))\n```",
+  "rewrite": "def add_elevation(self, delta: float) -> None:\n    \"\"\"\n    Adjusts elevation data for track.\n\n    Parameters\n    ----------\n    delta : float\n        Elevation delta in meters to apply to track\n    \"\"\"\n    for track_segment in self.segments[1:]:\n        track_segment.add_elevation(abs(delta))",
+  "strategy": "llm"
+}

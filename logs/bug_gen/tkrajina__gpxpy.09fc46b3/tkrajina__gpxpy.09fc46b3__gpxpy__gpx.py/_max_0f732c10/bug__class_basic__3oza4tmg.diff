@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..c898657 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -175,7 +175,11 @@ class GPXBounds:
+ 
+     def _max(self, a: Optional[float], b: Optional[float]) -> Optional[float]:
+         if a is not None and b is not None:
+-            return max(a, b)
++            return min(a, b)
++        if a is not None:
++            return a
++        if b is not None:
++            return b
+         return None
+ 
+     def max_bounds(self, bounds: "GPXBounds") -> "GPXBounds":

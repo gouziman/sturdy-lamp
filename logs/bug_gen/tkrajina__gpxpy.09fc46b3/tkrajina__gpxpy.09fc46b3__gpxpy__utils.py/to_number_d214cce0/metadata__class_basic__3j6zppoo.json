@@ -1,0 +1,7 @@
+{
+  "cost": 0.0025084499999999997,
+  "explanation": "",
+  "output": "```python\ndef to_number(s: str, default: float=0, nan_value: Optional[float]=None) -> float:\n    try:\n        result = float(str(s).strip())\n        if mod_math.isnan(result) and nan_value is not None:\n            return default\n        return int(result)\n    except (TypeError, ValueError):\n        return nan_value if nan_value is not None else default\n```",
+  "rewrite": "def to_number(s: str, default: float=0, nan_value: Optional[float]=None) -> float:\n    try:\n        result = float(str(s).strip())\n        if mod_math.isnan(result) and nan_value is not None:\n            return default\n        return int(result)\n    except (TypeError, ValueError):\n        return nan_value if nan_value is not None else default",
+  "strategy": "llm"
+}

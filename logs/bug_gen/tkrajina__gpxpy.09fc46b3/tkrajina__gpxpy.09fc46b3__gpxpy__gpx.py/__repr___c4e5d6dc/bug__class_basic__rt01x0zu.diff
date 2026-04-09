@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..306cdf3 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1379,7 +1379,7 @@ class GPXTrackSegment:
+ 
+ 
+     def __repr__(self) -> str:
+-        return f'GPXTrackSegment(points=[{"..." if self.points else ""}])'
++        return f'GPXTrackSegment(points=[{"..." if not self.points else ""}])'
+ 
+     def clone(self) -> "GPXTrackSegment":
+         return mod_copy.deepcopy(self)

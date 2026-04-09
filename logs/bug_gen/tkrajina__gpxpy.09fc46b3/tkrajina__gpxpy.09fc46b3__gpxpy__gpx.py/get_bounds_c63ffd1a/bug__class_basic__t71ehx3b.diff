@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..4c3d141 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1547,9 +1547,9 @@ class GPXTrack:
+             if bounds is None:
+                 bounds = segment_bounds
+             elif segment_bounds:
+-                bounds = bounds.max_bounds(segment_bounds)
++                bounds = segment_bounds.max_bounds(bounds)
+ 
+-        return bounds
++        return segment_bounds if bounds is not None else bounds
+ 
+     def walk(self, only_points: bool=False) -> Iterator[Any]: #Union[GPXTrackPoint, Tuple[GPXTrackPoint, int, int]]]:
+         """

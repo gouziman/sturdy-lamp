@@ -1,0 +1,7 @@
+{
+  "cost": 0.00178745,
+  "explanation": "",
+  "output": "```python\ndef get_indented(indentation: int, string: str) -> str:\n    return f'{\"    \" * (indentation - 1)}{string}\\n'\n```",
+  "rewrite": "def get_indented(indentation: int, string: str) -> str:\n    return f'{\"    \" * (indentation - 1)}{string}\\n'",
+  "strategy": "llm"
+}

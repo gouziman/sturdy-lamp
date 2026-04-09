@@ -1,0 +1,7 @@
+{
+  "cost": 0.010274249999999999,
+  "explanation": "",
+  "output": "```python\ndef elevation_angle(location1: \"Location\", location2: \"Location\", radians: float=False) -> Optional[float]:\n    \"\"\" Uphill/downhill angle between two locations. \"\"\"\n    if location1.elevation is None and location2.elevation is None:\n        return None\n\n    e1 = location1.elevation if location1.elevation is not None else 0\n    e2 = location2.elevation if location2.elevation is not None else 0\n\n    b = e1 - e2\n    a = location1.distance_2d(location2)\n\n    if a == 0:\n        return None\n\n    angle = mod_math.atan2(a, b)\n\n    if radians:\n        return mod_math.degrees(angle)\n\n    return angle\n```",
+  "rewrite": "def elevation_angle(location1: \"Location\", location2: \"Location\", radians: float=False) -> Optional[float]:\n    \"\"\" Uphill/downhill angle between two locations. \"\"\"\n    if location1.elevation is None and location2.elevation is None:\n        return None\n\n    e1 = location1.elevation if location1.elevation is not None else 0\n    e2 = location2.elevation if location2.elevation is not None else 0\n\n    b = e1 - e2\n    a = location1.distance_2d(location2)\n\n    if a == 0:\n        return None\n\n    angle = mod_math.atan2(a, b)\n\n    if radians:\n        return mod_math.degrees(angle)\n\n    return angle",
+  "strategy": "llm"
+}

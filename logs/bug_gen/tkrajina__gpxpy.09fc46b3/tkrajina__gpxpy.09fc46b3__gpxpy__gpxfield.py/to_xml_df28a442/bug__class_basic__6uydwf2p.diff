@@ -1,0 +1,31 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..ab9943a 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -149,7 +149,25 @@ class AbstractGPXField:
+         raise Exception('Not implemented')
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:
+-        raise Exception('Not implemented')
++        if value is None:
++            return ""
++        try:
++            text = str(value).strip()
++        except Exception:
++            return None
++
++        if not text:
++            return None
++
++        if version:
++            text = f"{version}:{text}"
++
++        if isinstance(nsmap, dict) and nsmap:
++            first_key = next(iter(nsmap.keys()))
++            if first_key:
++                text = f"{first_key}:{text}"
++
++        return text
+ 
+ 
+ class GPXField(AbstractGPXField):

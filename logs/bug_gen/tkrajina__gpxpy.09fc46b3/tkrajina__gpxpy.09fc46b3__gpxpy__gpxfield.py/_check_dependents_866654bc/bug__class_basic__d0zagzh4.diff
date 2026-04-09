@@ -1,0 +1,22 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..f06b170 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -476,12 +476,12 @@ def _check_dependents(gpx_object: Any, fieldname: str) -> Tuple[str, str]:
+     """
+     if ':' in fieldname:
+         children = fieldname.split(':')
+-        field = children.pop(0)
++        field = children.pop()
+         for child in children:
+-            if getattr(gpx_object, child.lstrip('@')):
+-                return '', field # Child has data
+-        return f'/{field}', field # No child has data
+-    return '', fieldname # No children
++            if getattr(gpx_object, child.lstrip('@'), None):
++                return '', field
++        return f'/{field}', field
++    return '/', fieldname
+ 
+ def gpx_fields_to_xml(instance: Any, tag: str, version: str, custom_attributes: Dict[str, str]={},
+                       nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='', empty_body: bool=False) -> str:

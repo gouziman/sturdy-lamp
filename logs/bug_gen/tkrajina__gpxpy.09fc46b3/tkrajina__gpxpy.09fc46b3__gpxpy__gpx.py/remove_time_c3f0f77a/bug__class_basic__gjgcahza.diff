@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..aa580ec 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2095,11 +2095,12 @@ class GPX:
+             When true, also removes time data for waypoints and routes.
+         """
+         for track in self.tracks:
+-            track.remove_time()
++            track.remove_time(all)
+ 
+         if all:
+             for waypoint in self.waypoints:
+                 waypoint.remove_time()
++        else:
+             for route in self.routes:
+                 route.remove_time()
+ 

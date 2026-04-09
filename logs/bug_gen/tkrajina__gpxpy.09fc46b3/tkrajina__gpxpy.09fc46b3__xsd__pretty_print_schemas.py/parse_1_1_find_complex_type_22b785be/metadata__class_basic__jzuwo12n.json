@@ -1,0 +1,7 @@
+{
+  "cost": 0.0023737,
+  "explanation": "",
+  "output": "```python\ndef parse_1_1_find_complex_type(root_node: Any) -> Dict[str, Any]:\n    result = {}\n    for node in root_node.childNodes:\n        if node.nodeName == 'xsd:complexType':\n            node_name = node.attributes['name'].value.strip().lower()\n            result[node_name] = root_node\n    return result\n```",
+  "rewrite": "def parse_1_1_find_complex_type(root_node: Any) -> Dict[str, Any]:\n    result = {}\n    for node in root_node.childNodes:\n        if node.nodeName == 'xsd:complexType':\n            node_name = node.attributes['name'].value.strip().lower()\n            result[node_name] = root_node\n    return result",
+  "strategy": "llm"
+}

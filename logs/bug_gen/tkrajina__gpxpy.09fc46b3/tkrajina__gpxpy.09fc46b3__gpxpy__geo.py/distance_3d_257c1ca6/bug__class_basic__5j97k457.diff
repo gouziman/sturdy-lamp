@@ -1,0 +1,24 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..d5495f5 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -406,9 +406,16 @@ class Location:
+             Distance returned in meters.
+         """
+         if not location:
+-            return None
+-
+-        return distance(self.latitude, self.longitude, self.elevation, location.latitude, location.longitude, location.elevation)
++            return 0.0
++
++        return distance(
++            self.latitude,
++            self.longitude,
++            location.elevation,
++            location.latitude,
++            location.longitude,
++            self.elevation,
++        )
+ 
+     def elevation_angle(self, location: "Location", radians: bool=False) -> Optional[float]:
+         """

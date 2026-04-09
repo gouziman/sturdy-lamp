@@ -1,0 +1,32 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..1687554 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -146,7 +146,26 @@ class AbstractGPXField:
+         self.attribute: Optional[str] = None
+ 
+     def from_xml(self, node: str, version: str) -> Any:
+-        raise Exception('Not implemented')
++        try:
++            if node is None:
++                return {}
++            if version is None:
++                version = ""
++            if not isinstance(version, str):
++                version = str(version)
++
++            data = node.strip()
++            if data == "":
++                return {}
++
++            if "<" not in data or ">" not in data:
++                return {"raw": data, "version": version}
++
++            if version.startswith("1."):
++                return {"xml": data.lower(), "version": version}
++            return {"xml": data, "version": version}
++        except Exception:
++            return {}
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:
+         raise Exception('Not implemented')

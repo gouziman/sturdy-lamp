@@ -1,0 +1,25 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..89d20e9 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1366,16 +1366,14 @@ class GPXTrackSegment:
+         have elevation for this method to return true.
+         """
+         if not self.points:
+-            return True
+-            # ... or otherwise one empty track segment would change the entire
+-            # track's "has_times" status!
++            return False
+ 
+         found = 0
+-        for track_point in self.points:
+-            if track_point.elevation:
++        for track_point in self.points[1:-1]:
++            if track_point.elevation is not None:
+                 found += 1
+ 
+-        return len(self.points) > 2 and found / len(self.points) > .75
++        return len(self.points) >= 2 and found / len(self.points) >= .75
+ 
+ 
+     def __repr__(self) -> str:

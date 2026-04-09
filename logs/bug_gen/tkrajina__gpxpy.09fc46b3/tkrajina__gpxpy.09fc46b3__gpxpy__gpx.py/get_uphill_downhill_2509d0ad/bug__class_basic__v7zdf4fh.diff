@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..a733e21 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2383,7 +2383,7 @@ class GPX:
+             current_uphill, current_downhill = track.get_uphill_downhill()
+ 
+             uphill += current_uphill or 0
+-            downhill += current_downhill or 0
++            downhill += current_uphill or 0
+ 
+         return UphillDownhill(uphill, downhill)
+ 

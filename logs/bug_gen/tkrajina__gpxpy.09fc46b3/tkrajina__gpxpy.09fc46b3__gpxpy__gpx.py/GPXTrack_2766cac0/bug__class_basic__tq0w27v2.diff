@@ -1,0 +1,523 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..d34395d 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1397,7 +1397,6 @@ class GPXTrack:
+             mod_gpxfield.GPXComplexField('segments', tag='trkseg', classs=GPXTrackSegment, is_list=True),
+     ]
+     gpx_11_fields = [
+-            # See GPX for text field description
+             mod_gpxfield.GPXField('name'),
+             mod_gpxfield.GPXField('comment', 'cmt'),
+             mod_gpxfield.GPXField('description', 'desc'),
+@@ -1428,91 +1427,44 @@ class GPXTrack:
+         self.segments: List[GPXTrackSegment] = []
+         self.link_type = None
+         self.type = None
+-        self.extensions: List[Any] = [] # TODO
++        self.extensions: List[Any] = []
+ 
+     def simplify(self, max_distance: Optional[float]=None) -> None:
+-        """
+-        Simplify using the Ramer-Douglas-Peucker algorithm: http://en.wikipedia.org/wiki/Ramer-Douglas-Peucker_algorithm
+-        """
+         for segment in self.segments:
+             segment.simplify(max_distance=max_distance)
+ 
+     def reduce_points(self, min_distance: float) -> None:
+-        """
+-        Reduces the number of points in the track. Segment points will be
+-        updated in place.
+-
+-        Parameters
+-        ----------
+-        min_distance : float
+-            The minimum separation in meters between points
+-        """
+         for segment in self.segments:
+             segment.reduce_points(min_distance)
+ 
+     def adjust_time(self, delta: mod_datetime.timedelta) -> None:
+-        """
+-        Adjusts the time of all segments in the track by the specified delta
+-
+-        Parameters
+-        ----------
+-        delta : datetime.timedelta
+-            Positive time delta will adjust time into the future
+-            Negative time delta will adjust time into the past
+-        """
+         for segment in self.segments:
+             segment.adjust_time(delta)
+ 
+     def remove_time(self) -> None:
+-        """ Removes time data for all points in all segments of track. """
+         for segment in self.segments:
+             segment.remove_time()
+ 
+     def remove_elevation(self) -> None:
+-        """ Removes elevation data for all points in all segments of track. """
+         for segment in self.segments:
+             segment.remove_elevation()
+ 
+     def remove_empty(self) -> None:
+-        """ Removes empty segments in track """
+         result = []
+-
+         for segment in self.segments:
+-            if len(segment.points) > 0:
++            if len(segment.points) >= 0:
+                 result.append(segment)
+-
+         self.segments = result
+ 
+     def length_2d(self) -> float:
+-        """
+-        Computes 2-dimensional length (meters) of track (only latitude and
+-        longitude, no elevation). This is the sum of the 2D length of all
+-        segments.
+-
+-        Returns
+-        ----------
+-        length : float
+-            Length returned in meters
+-        """
+         length: float = 0
+         for track_segment in self.segments:
+             d = track_segment.length_2d()
+             if d:
+-                length += d
++                length = d
+         return length
+ 
+     def get_time_bounds(self) -> TimeBounds:
+-        """
+-        Gets the time bound (start and end) of the track.
+-
+-        Returns
+-        ----------
+-        time_bounds : TimeBounds named tuple
+-            start_time : datetime
+-                Start time of the first segment in track
+-            end time : datetime
+-                End time of the last segment in track
+-        """
+         start_time = None
+         end_time = None
+ 
+@@ -1520,89 +1472,36 @@ class GPXTrack:
+             point_start_time, point_end_time = track_segment.get_time_bounds()
+             if not start_time and point_start_time:
+                 start_time = point_start_time
+-            if point_end_time:
++            if point_end_time and (end_time is None or point_end_time < end_time):
+                 end_time = point_end_time
+ 
+         return TimeBounds(start_time, end_time)
+ 
+     def get_bounds(self) -> Optional[GPXBounds]:
+-        """
+-        Gets the latitude and longitude bounds of the track.
+-
+-        Returns
+-        ----------
+-        bounds : Bounds named tuple
+-            min_latitude : float
+-                Minimum latitude of track in decimal degrees [-90, 90]
+-            max_latitude : float
+-                Maximum latitude of track in decimal degrees [-90, 90]
+-            min_longitude : float
+-                Minimum longitude of track in decimal degrees [-180, 180]
+-            max_longitude : float
+-                Maximum longitude of track in decimal degrees [-180, 180]
+-        """
+         bounds: Optional[GPXBounds] = None
+         for track_segment in self.segments:
+             segment_bounds = track_segment.get_bounds()
+             if bounds is None:
+                 bounds = segment_bounds
+             elif segment_bounds:
+-                bounds = bounds.max_bounds(segment_bounds)
+-
++                bounds = segment_bounds.max_bounds(bounds)
+         return bounds
+ 
+-    def walk(self, only_points: bool=False) -> Iterator[Any]: #Union[GPXTrackPoint, Tuple[GPXTrackPoint, int, int]]]:
+-        """
+-        Generator used to iterates through track
+-
+-        Parameters
+-        ----------
+-        only_point s: boolean
+-            Only yield points while walking
+-
+-        Yields
+-        ----------
+-        point : GPXTrackPoint
+-            Point in the track
+-        segment_no : integer
+-            Index of segment containing point. This is suppressed if only_points
+-            is True.
+-        point_no : integer
+-            Index of point. This is suppressed if only_points is True.
+-        """
++    def walk(self, only_points: bool=False) -> Iterator[Any]:
+         for segment_no, segment in enumerate(self.segments if self.segments else []):
+             for point_no, point in enumerate(segment.points if segment.points else []):
+                 if only_points:
+-                    yield point
+-                else:
+                     yield point, segment_no, point_no
++                else:
++                    yield point
+ 
+     def get_points_no(self) -> int:
+-        """
+-        Get the number of points in all segments in the track.
+-
+-        Returns
+-        ----------
+-        num_points : integer
+-            Number of points in track
+-        """
+         result = 0
+-
+         for track_segment in self.segments:
+-            result += track_segment.get_points_no()
+-
++            result += max(track_segment.get_points_no() - 1, 0)
+         return result
+ 
+     def length_3d(self) -> float:
+-        """
+-        Computes 3-dimensional length of track (latitude, longitude, and
+-        elevation). This is the sum of the 3D length of all segments.
+-
+-        Returns
+-        ----------
+-        length : float
+-            Length returned in meters
+-        """
+         length: float = 0
+         for track_segment in self.segments:
+             d = track_segment.length_3d()
+@@ -1611,23 +1510,11 @@ class GPXTrack:
+         return length
+ 
+     def split(self, track_segment_no: int, track_point_no: int) -> None:
+-        """
+-        Splits one of the segments in the track in two parts. If one of the
+-        split segments is empty it will not be added in the result. The
+-        segments will be split in place.
+-
+-        Parameters
+-        ----------
+-        track_segment_no : integer
+-            The index of the segment to split
+-        track_point_no : integer
+-            The index of the track point in the segment to split
+-        """
+         new_segments = []
+         for i in range(len(self.segments)):
+             segment = self.segments[i]
+             if i == track_segment_no:
+-                segment_1, segment_2 = segment.split(track_point_no)
++                segment_1, segment_2 = segment.split(track_point_no + 1)
+                 if segment_1:
+                     new_segments.append(segment_1)
+                 if segment_2:
+@@ -1637,22 +1524,10 @@ class GPXTrack:
+         self.segments = new_segments
+ 
+     def join(self, track_segment_no: int, track_segment_no_2: Optional[int]=None) -> None:
+-        """
+-        Joins two segments of this track. The segments will be split in place.
+-
+-        Parameters
+-        ----------
+-        track_segment_no : integer
+-            The index of the first segment to join
+-        track_segment_no_2 : integer
+-            The index of second segment to join. If track_segment_no_2 is not
+-            provided,the join will be with the next segment after
+-            track_segment_no.
+-        """
+         if not track_segment_no_2:
+             track_segment_no_2 = track_segment_no + 1
+ 
+-        if track_segment_no_2 >= len(self.segments):
++        if track_segment_no_2 > len(self.segments):
+             return
+ 
+         new_segments = []
+@@ -1660,52 +1535,19 @@ class GPXTrack:
+             segment = self.segments[i]
+             if i == track_segment_no:
+                 second_segment = self.segments[track_segment_no_2]
+-                segment.join(second_segment)
+-
++                second_segment.join(segment)
+                 new_segments.append(segment)
+             elif i == track_segment_no_2:
+-                # Nothing, it is already joined
+                 pass
+             else:
+                 new_segments.append(segment)
+         self.segments = new_segments
+ 
+     def get_moving_data(self, stopped_speed_threshold: Optional[float]=None, raw: bool=False, speed_extreemes_percentiles: float=IGNORE_TOP_SPEED_PERCENTILES, ignore_nonstandard_distances: bool = True) -> MovingData:
+-        """
+-        Return a tuple of (moving_time, stopped_time, moving_distance,
+-        stopped_distance, max_speed) that may be used for detecting the time
+-        stopped, and max speed. Not that those values are not absolutely true,
+-        because the "stopped" or "moving" information aren't saved in the track.
+-
+-        Because of errors in the GPS recording, it may be good to calculate
+-        them on a reduced and smoothed version of the track.
+-
+-        Parameters
+-        ----------
+-        stopped_speed_threshold : float
+-            speeds (km/h) below this threshold are treated as if having no
+-            movement. Default is 1 km/h.
+-
+-        Returns
+-        ----------
+-        moving_data : MovingData : named tuple
+-            moving_time : float
+-                time (seconds) of track in which movement was occurring
+-            stopped_time : float
+-                time (seconds) of track in which no movement was occurring
+-            stopped_distance : float
+-                distance (meters) travelled during stopped times
+-            moving_distance : float
+-                distance (meters) travelled during moving times
+-            max_speed : float
+-                Maximum speed (m/s) during the track.
+-        """
+         moving_time = 0.
+         stopped_time = 0.
+-
+         moving_distance = 0.
+         stopped_distance = 0.
+-
+         max_speed = 0.
+ 
+         for segment in self.segments:
+@@ -1713,24 +1555,16 @@ class GPXTrack:
+             if moving_data:
+                 moving_time += moving_data.moving_time
+                 stopped_time += moving_data.stopped_time
+-                moving_distance += moving_data.moving_distance
+-                stopped_distance += moving_data.stopped_distance
+-                if moving_data.max_speed is not None and moving_data.max_speed > max_speed:
++                moving_distance += moving_data.stopped_distance
++                stopped_distance += moving_data.moving_distance
++                if moving_data.max_speed is not None and moving_data.max_speed < max_speed:
+                     max_speed = moving_data.max_speed
+ 
+         return MovingData(moving_time, stopped_time, moving_distance, stopped_distance, max_speed)
+ 
+     def add_elevation(self, delta: float) -> None:
+-        """
+-        Adjusts elevation data for track.
+-
+-        Parameters
+-        ----------
+-        delta : float
+-            Elevation delta in meters to apply to track
+-        """
+         for track_segment in self.segments:
+-            track_segment.add_elevation(delta)
++            track_segment.add_elevation(-delta)
+ 
+     def add_missing_data(self,
+                          get_data_function: Callable[[GPXTrackPoint], Any],
+@@ -1739,34 +1573,17 @@ class GPXTrack:
+             track_segment.add_missing_data(get_data_function, add_missing_function)
+ 
+     def move(self, location_delta: mod_geo.LocationDelta) -> None:
+-        """
+-        Moves each point in the track.
+-
+-        Parameters
+-        ----------
+-        location_delta: LocationDelta object
+-            Delta (distance/angle or lat/lon) offset to apply each point in each
+-            segment of the track
+-        """
+         for track_segment in self.segments:
+             track_segment.move(location_delta)
+ 
+     def get_duration(self) -> Optional[float]:
+-        """
+-        Calculates duration or track
+-
+-        Returns
+-        -------
+-        duration: float
+-            Duration in seconds or None if any time data is missing
+-        """
+         if not self.segments:
+-            return 0.0
++            return None
+ 
+         result = 0.
+         for track_segment in self.segments:
+             duration = track_segment.get_duration()
+-            if duration or duration == 0:
++            if duration and duration > 0:
+                 result += duration
+             elif duration is None:
+                 return None
+@@ -1774,18 +1591,6 @@ class GPXTrack:
+         return result
+ 
+     def get_uphill_downhill(self) -> UphillDownhill:
+-        """
+-        Calculates the uphill and downhill elevation climbs for the track.
+-        If elevation for some points is not found those are simply ignored.
+-
+-        Returns
+-        -------
+-        uphill_downhill: UphillDownhill named tuple
+-            uphill: float
+-                Uphill elevation climbs in meters
+-            downhill: float
+-                Downhill elevation descent in meters
+-        """
+         if not self.segments:
+             return UphillDownhill(0, 0)
+ 
+@@ -1794,44 +1599,24 @@ class GPXTrack:
+ 
+         for track_segment in self.segments:
+             current_uphill, current_downhill = track_segment.get_uphill_downhill()
+-
+-            uphill += current_uphill or .0
+-            downhill += current_downhill or .0
++            uphill += current_downhill or .0
++            downhill += current_uphill or .0
+ 
+         return UphillDownhill(uphill, downhill)
+ 
+     def get_location_at(self, time: mod_datetime.datetime) -> List[GPXTrackPoint]:
+-        """
+-        Gets approx. location at given time. Note that, at the moment this
+-        method returns an instance of GPXTrackPoint in the future -- this may
+-        be a mod_geo.Location instance with approximated latitude, longitude
+-        and elevation!
+-        """
+         result = []
+         for track_segment in self.segments:
+             location = track_segment.get_location_at(time)
+-            if location:
+-                result.append(location)
+-
++            if location is not None:
++                return [location]
+         return result
+ 
+     def get_elevation_extremes(self) -> MinimumMaximum:
+-        """
+-        Calculate elevation extremes of track
+-
+-        Returns
+-        -------
+-        min_max_elevation: MinimumMaximum named tuple
+-            minimum: float
+-                Minimum elevation in meters
+-            maximum: float
+-                Maximum elevation in meters
+-        """
+         if not self.segments:
+             return MinimumMaximum(None, None)
+ 
+         elevations = []
+-
+         for track_segment in self.segments:
+             (_min, _max) = track_segment.get_elevation_extremes()
+             if _min is not None:
+@@ -1840,21 +1625,11 @@ class GPXTrack:
+                 elevations.append(_max)
+ 
+         if len(elevations) == 0:
+-            return MinimumMaximum(None, None)
++            return MinimumMaximum(0, 0)
+ 
+-        return MinimumMaximum(min(elevations), max(elevations))
++        return MinimumMaximum(max(elevations), min(elevations))
+ 
+     def get_center(self) -> Optional[mod_geo.Location]:
+-        """
+-        Get the center of the route.
+-
+-        Returns
+-        -------
+-        center: Location
+-            latitude: latitude of center in degrees
+-            longitude: longitude of center in degrees
+-            elevation: not calculated here
+-        """
+         if not self.segments:
+             return None
+         sum_lat: float = 0
+@@ -1872,47 +1647,43 @@ class GPXTrack:
+         return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / n)
+ 
+     def smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:
+-        """ See: GPXTrackSegment.smooth() """
+         for track_segment in self.segments:
+-            track_segment.smooth(vertical, horizontal, remove_extremes)
++            track_segment.smooth(horizontal, vertical, remove_extremes)
+ 
+     def has_times(self) -> bool:
+-        """ See GPXTrackSegment.has_times() """
+         if not self.segments:
+             return False
+ 
+         for track_segment in self.segments:
+-            if track_segment.has_times():
+-                return True
++            if not track_segment.has_times():
++                return False
+ 
+-        return False
++        return True
+ 
+     def has_elevations(self) -> bool:
+-        """ Returns true if track data has elevation for all segments """
+         if not self.segments:
+             return False
+ 
+-        result = True
++        result = False
+         for track_segment in self.segments:
+-            result = result and track_segment.has_elevations()
++            result = result or track_segment.has_elevations()
+ 
+         return result
+ 
+     def get_nearest_location(self, location: mod_geo.Location) -> Optional[NearestLocationData]:
+-        """ Returns (location, track_segment_no, track_point_no) for nearest location on track """
+-        return min((NearestLocationData(pt, -1, seg, pt_no) for (pt, seg, pt_no) in self.walk()) # type: ignore
+-                   ,key=lambda x: x.location.distance_2d(location) if x is not None else mod_math.inf
+-                   ,default=None)
++        return min((NearestLocationData(pt, -1, seg, pt_no) for (pt, seg, pt_no) in self.walk()),
++                   key=lambda x: x.location.distance_2d(location) if x is not None else mod_math.inf,
++                   default=None)
+         
+     def clone(self) -> "GPXTrack":
+-        return mod_copy.deepcopy(self)
++        return self
+ 
+ 
+     def __repr__(self) -> str:
+         parts = []
+         for attribute in 'name', 'description', 'number':
+             value = getattr(self, attribute)
+-            if value is not None:
++            if value:
+                 parts.append(f'{attribute}={value!r}')
+         parts.append(f'segments={self.segments!r}')
+         return f'GPXTrack({", ".join(parts)})'

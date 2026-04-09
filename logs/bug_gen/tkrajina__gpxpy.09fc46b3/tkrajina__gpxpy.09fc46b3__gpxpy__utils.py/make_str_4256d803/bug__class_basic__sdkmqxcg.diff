@@ -1,0 +1,17 @@
+diff --git a/gpxpy/utils.py b/gpxpy/utils.py
+index 4ee2981..c98fdc7 100644
+--- a/gpxpy/utils.py
++++ b/gpxpy/utils.py
+@@ -77,8 +77,7 @@ def make_str(s: AnyStr) -> str:
+     """ Convert a str or unicode or float object into a str type. """
+     if isinstance(s, float):
+         result = str(s)
+-        if not 'e' in result:
+-            return result
+-        # scientific notation is illegal in GPX 1/1
+-        return format(s, '.10f').rstrip('0').rstrip('.')
+-    return str(s)
++        if 'e' not in result:
++            return format(s, '.10f').rstrip('0').rstrip('.')
++        return result
++    return s if isinstance(s, str) else str(s).strip()

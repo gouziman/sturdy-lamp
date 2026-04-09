@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1695001 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2397,7 +2397,7 @@ class GPX:
+         result: List[mod_geo.Location] = []
+         for track in self.tracks:
+             locations = track.get_location_at(time)
+-            for location in locations:
++            for location in locations[:-1]:
+                 result.append(location)
+ 
+         return result

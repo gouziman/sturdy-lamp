@@ -1,0 +1,7 @@
+{
+  "cost": 0.00330995,
+  "explanation": "",
+  "output": "```python\ndef _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:\n    if (not start) or (not end) or (not start.time) or (not end.time):\n        return\n    assert interval\n    assert len(interval) == len(distances_ratios)\n\n    if end.time and start.time:\n        seconds_between = float(mod_utils.total_seconds(end.time - start.time))\n        for point, ratio in zip(interval, distances_ratios):\n            point.time = end.time + mod_datetime.timedelta(seconds=ratio * seconds_between)\n```",
+  "rewrite": "def _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:\n    if (not start) or (not end) or (not start.time) or (not end.time):\n        return\n    assert interval\n    assert len(interval) == len(distances_ratios)\n\n    if end.time and start.time:\n        seconds_between = float(mod_utils.total_seconds(end.time - start.time))\n        for point, ratio in zip(interval, distances_ratios):\n            point.time = end.time + mod_datetime.timedelta(seconds=ratio * seconds_between)",
+  "strategy": "llm"
+}

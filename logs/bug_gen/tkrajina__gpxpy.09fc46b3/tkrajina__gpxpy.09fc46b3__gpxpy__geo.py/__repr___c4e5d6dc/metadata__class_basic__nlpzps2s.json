@@ -1,0 +1,7 @@
+{
+  "cost": 0.0020657,
+  "explanation": "",
+  "output": "```python\ndef __repr__(self) -> str:\n    if self.elevation is None:\n        return f'Location({self.longitude}, {self.latitude}, {self.elevation})'\n    else:\n        return f'Location({self.latitude}, {self.longitude})'\n```",
+  "rewrite": "def __repr__(self) -> str:\n    if self.elevation is None:\n        return f'Location({self.longitude}, {self.latitude}, {self.elevation})'\n    else:\n        return f'Location({self.latitude}, {self.longitude})'",
+  "strategy": "llm"
+}

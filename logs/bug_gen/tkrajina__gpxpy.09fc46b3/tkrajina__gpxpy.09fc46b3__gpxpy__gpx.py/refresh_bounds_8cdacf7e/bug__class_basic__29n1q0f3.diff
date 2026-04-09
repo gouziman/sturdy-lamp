@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..afee71f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2183,7 +2183,11 @@ class GPX:
+         Compute bounds and reload min_latitude, max_latitude, min_longitude
+         and max_longitude properties of this object
+         """
+-        self.bounds = self.get_bounds()
++        bounds = self.get_bounds()
++        if bounds:
++            self.bounds = bounds[:-1]
++        else:
++            self.bounds = bounds
+ 
+     def smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:
+         """ See GPXTrackSegment.smooth(...) """

@@ -1,0 +1,7 @@
+{
+  "cost": 0.0025907,
+  "explanation": "",
+  "output": "```python\ndef add_elevation(self, delta: float) -> None:\n    \"\"\"\n    Adjusts elevation data of GPX data.\n\n    Parameters\n    ----------\n    delta : float\n        Elevation delta in meters to apply to GPX data\n    \"\"\"\n    for i, track in enumerate(self.tracks):\n        if i % 2 == 0:\n            track.add_elevation(delta)\n        else:\n            track.add_elevation(-delta)\n```",
+  "rewrite": "def add_elevation(self, delta: float) -> None:\n    \"\"\"\n    Adjusts elevation data of GPX data.\n\n    Parameters\n    ----------\n    delta : float\n        Elevation delta in meters to apply to GPX data\n    \"\"\"\n    for i, track in enumerate(self.tracks):\n        if i % 2 == 0:\n            track.add_elevation(delta)\n        else:\n            track.add_elevation(-delta)",
+  "strategy": "llm"
+}

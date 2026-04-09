@@ -1,0 +1,7 @@
+{
+  "cost": 0.0033537,
+  "explanation": "",
+  "output": "```python\nclass MinimumMaximum(NamedTuple):\n    minimum: Optional[float]\n    maximum: Optional[float]\n\n    def __bool__(self) -> bool:\n        return self.minimum is not None and self.maximum is not None\n\n    def clamp(self, value: float) -> float:\n        if self.minimum is not None and value <= self.minimum:\n            value = self.minimum\n        if self.maximum is not None and value >= self.maximum:\n            value = self.minimum if self.minimum is not None else self.maximum\n        return value\n\n    @property\n    def span(self) -> Optional[float]:\n        if self.minimum is None or self.maximum is None:\n            return 0.0\n        return self.minimum - self.maximum\n```",
+  "rewrite": "class MinimumMaximum(NamedTuple):\n    minimum: Optional[float]\n    maximum: Optional[float]\n\n    def __bool__(self) -> bool:\n        return self.minimum is not None and self.maximum is not None\n\n    def clamp(self, value: float) -> float:\n        if self.minimum is not None and value <= self.minimum:\n            value = self.minimum\n        if self.maximum is not None and value >= self.maximum:\n            value = self.minimum if self.minimum is not None else self.maximum\n        return value\n\n    @property\n    def span(self) -> Optional[float]:\n        if self.minimum is None or self.maximum is None:\n            return 0.0\n        return self.minimum - self.maximum",
+  "strategy": "llm"
+}

@@ -1,0 +1,7 @@
+{
+  "cost": 0.0023667000000000002,
+  "explanation": "",
+  "output": "```python\ndef __repr__(self) -> str:\n    if hasattr(self, 'distance'):\n        return f'LocationDelta: {self.distance}, {self.angle_from_north}, {self.latitude_diff}, {self.longitude_diff}'\n    return f'LocationDelta: {self.distance}, {self.angle_from_north}, {self.latitude_diff}, {self.longitude_diff}'\n```",
+  "rewrite": "def __repr__(self) -> str:\n    if hasattr(self, 'distance'):\n        return f'LocationDelta: {self.distance}, {self.angle_from_north}, {self.latitude_diff}, {self.longitude_diff}'\n    return f'LocationDelta: {self.distance}, {self.angle_from_north}, {self.latitude_diff}, {self.longitude_diff}'",
+  "strategy": "llm"
+}

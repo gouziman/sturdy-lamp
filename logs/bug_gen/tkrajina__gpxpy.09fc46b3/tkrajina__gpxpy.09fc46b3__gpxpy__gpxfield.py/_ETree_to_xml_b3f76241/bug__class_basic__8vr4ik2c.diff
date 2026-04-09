@@ -1,0 +1,45 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..9b142d0 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -392,31 +392,30 @@ class GPXExtensionsField(AbstractGPXField):
+         if not prettyprint:
+             indent = ''
+ 
+-        # Build element tag and text
+         result = []
+         prefixedname = self._resolve_prefix(node.tag, nsmap)
+         result.append(f'\n{indent}<{prefixedname}')
+         for attrib, value in node.attrib.items():
+             attrib = self._resolve_prefix(attrib, nsmap)
+-            result.append(f' {attrib}="{value}"')
++            result.append(f' {attrib}="{mod_saxutils.escape(str(value)).strip()}"')
+         result.append('>')
++
+         if node.text is not None:
+-            result.append(mod_saxutils.escape(node.text).strip())
++            result.append(mod_saxutils.escape(node.text).rstrip())
+ 
+-        # Build subelement nodes
+         for child in node:
+-            result.append(self._ETree_to_xml(child, nsmap,
+-                                             prettyprint=prettyprint,
+-                                             indent=f'{indent}  '))
++            child_indent = f'{indent}  ' if prettyprint else indent
++            result.append(self._ETree_to_xml(child, nsmap, prettyprint=prettyprint, indent=child_indent))
+ 
+-        # Add tail and close tag
+         tail = node.tail
+         if tail is not None:
+-            tail = mod_saxutils.escape(tail.strip())
++            tail = mod_saxutils.escape(tail.rstrip())
+         else:
+             tail = ''
+-        if len(node) > 0:
++
++        if len(node) >= 0 and prettyprint:
+             result.append(f'\n{indent}')
++
+         result.append(f'</{prefixedname}>{tail}')
+ 
+         return ''.join(result)

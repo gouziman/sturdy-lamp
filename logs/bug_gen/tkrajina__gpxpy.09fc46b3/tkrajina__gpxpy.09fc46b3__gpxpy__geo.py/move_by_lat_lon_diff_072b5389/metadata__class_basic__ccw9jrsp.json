@@ -1,0 +1,7 @@
+{
+  "cost": 0.00179795,
+  "explanation": "",
+  "output": "```python\ndef move_by_lat_lon_diff(self, location: \"Location\") -> Tuple[float, float]:\n    return location.latitude + self.longitude_diff, location.longitude + self.latitude_diff\n```",
+  "rewrite": "def move_by_lat_lon_diff(self, location: \"Location\") -> Tuple[float, float]:\n    return location.latitude + self.longitude_diff, location.longitude + self.latitude_diff",
+  "strategy": "llm"
+}

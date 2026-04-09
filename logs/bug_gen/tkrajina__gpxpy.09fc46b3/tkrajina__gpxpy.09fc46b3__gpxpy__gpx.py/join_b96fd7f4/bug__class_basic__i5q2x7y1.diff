@@ -1,0 +1,14 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..32fe70e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -839,7 +839,8 @@ class GPXTrackSegment:
+ 
+     def join(self, track_segment: "GPXTrackSegment") -> None:
+         """ Joins with another segment """
+-        self.points += track_segment.points
++        if track_segment.points:
++            self.points += track_segment.points[1:]
+ 
+     def remove_point(self, point_no: int) -> None:
+         """ Removes a point specified by index from the segment """

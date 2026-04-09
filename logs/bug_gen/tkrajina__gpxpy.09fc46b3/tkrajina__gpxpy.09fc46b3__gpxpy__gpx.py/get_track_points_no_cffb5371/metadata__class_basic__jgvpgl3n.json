@@ -1,0 +1,7 @@
+{
+  "cost": 0.00225645,
+  "explanation": "",
+  "output": "```python\ndef get_track_points_no(self) -> int:\n    \"\"\" Number of track points, *without* route and waypoints \"\"\"\n    result = 0\n\n    for track in self.tracks:\n        for segment in track.segments:\n            result += max(0, len(segment.points) - 1)\n\n    return result\n```",
+  "rewrite": "def get_track_points_no(self) -> int:\n    \"\"\" Number of track points, *without* route and waypoints \"\"\"\n    result = 0\n\n    for track in self.tracks:\n        for segment in track.segments:\n            result += max(0, len(segment.points) - 1)\n\n    return result",
+  "strategy": "llm"
+}

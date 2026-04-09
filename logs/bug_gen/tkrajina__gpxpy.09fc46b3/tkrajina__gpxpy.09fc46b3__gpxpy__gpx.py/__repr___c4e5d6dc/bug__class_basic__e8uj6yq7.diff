@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..8e2477a 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2736,10 +2736,10 @@ class GPX:
+     def __repr__(self) -> str:
+         parts = []
+         for attribute in 'waypoints', 'routes', 'tracks':
+-            value = getattr(self, attribute)
+-            if value:
++            value = getattr(self, attribute, None)
++            if value is not None:
+                 parts.append(f'{attribute}={value!r}')
+-        return f'GPX({", ".join(parts)})'
++        return f'GPX({", ".join(parts[:-1])})'
+ 
+     def clone(self) -> "GPX":
+         return mod_copy.deepcopy(self)

@@ -1,0 +1,40 @@
+2026-04-10 01:29:41,389 - INFO - Applying patch to container...
+2026-04-10 01:29:41,437 - INFO - Patch written to logs\run_validation\tkrajina__gpxpy.09fc46b3\tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d\patch.diff, now applying to container...
+2026-04-10 01:29:41,534 - INFO - Error validating tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d: 404 Client Error for http+docker://localnpipe/v1.53/containers/e071a05d8f4ff1f44f3f3fc162847cd35e42e5b1df65d2f656eb5ce5863a6e39/archive?path=%5Ctmp: Not Found ("Could not find the file \tmp in container e071a05d8f4ff1f44f3f3fc162847cd35e42e5b1df65d2f656eb5ce5863a6e39")
+Traceback (most recent call last):
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\api\client.py", line 275, in _raise_for_status
+    response.raise_for_status()
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\requests\models.py", line 1026, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 404 Client Error: Not Found for url: http+docker://localnpipe/v1.53/containers/e071a05d8f4ff1f44f3f3fc162847cd35e42e5b1df65d2f656eb5ce5863a6e39/archive?path=%5Ctmp
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\lenovo\Desktop\new\SWE-smith\swesmith\harness\utils.py", line 223, in run_patch_in_container
+    copy_to_container(container, patch_file, Path(DOCKER_PATCH))
+    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\swebench\harness\docker_utils.py", line 48, in copy_to_container
+    container.put_archive(os.path.dirname(dst), data)
+    ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\models\containers.py", line 350, in put_archive
+    return self.client.api.put_archive(self.id, path, data)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\utils\decorators.py", line 19, in wrapped
+    return f(self, resource_id, *args, **kwargs)
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\api\container.py", line 991, in put_archive
+    self._raise_for_status(res)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\api\client.py", line 277, in _raise_for_status
+    raise create_api_error_from_http_exception(e) from e
+          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\lenovo\AppData\Local\Packages\PythonSoftwareFoundation.Python.3.13_qbz5n2kfra8p0\LocalCache\local-packages\Python313\site-packages\docker\errors.py", line 39, in create_api_error_from_http_exception
+    raise cls(e, response=response, explanation=explanation) from e
+docker.errors.NotFound: 404 Client Error for http+docker://localnpipe/v1.53/containers/e071a05d8f4ff1f44f3f3fc162847cd35e42e5b1df65d2f656eb5ce5863a6e39/archive?path=%5Ctmp: Not Found ("Could not find the file \tmp in container e071a05d8f4ff1f44f3f3fc162847cd35e42e5b1df65d2f656eb5ce5863a6e39")
+
+Check (logs\run_validation\tkrajina__gpxpy.09fc46b3\tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d\run_instance.log) for more information.
+2026-04-10 01:29:41,535 - INFO - Attempting to stop container swesmith.val.tkrajina__gpxpy.09fc46b3.tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d...
+2026-04-10 01:29:56,822 - INFO - Attempting to remove container swesmith.val.tkrajina__gpxpy.09fc46b3.tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d...
+2026-04-10 01:29:56,862 - INFO - Container swesmith.val.tkrajina__gpxpy.09fc46b3.tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d removed.
+2026-04-10 01:29:56,863 - INFO - Pre-gold for tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d failed to run. Exiting early.

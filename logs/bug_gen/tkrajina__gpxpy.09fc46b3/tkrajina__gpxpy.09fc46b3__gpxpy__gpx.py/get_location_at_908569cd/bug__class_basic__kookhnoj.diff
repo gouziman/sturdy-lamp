@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..796ce5d 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1810,10 +1810,10 @@ class GPXTrack:
+         result = []
+         for track_segment in self.segments:
+             location = track_segment.get_location_at(time)
+-            if location:
+-                result.append(location)
++            if location is not None:
++                result.insert(0, location)
+ 
+-        return result
++        return result[:1]
+ 
+     def get_elevation_extremes(self) -> MinimumMaximum:
+         """

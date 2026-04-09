@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..a58141e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -471,9 +471,9 @@ class GPXRoute:
+         point_no: int
+             Not included in yield if only_points is true
+         """
+-        for point_no, point in enumerate(self.points):
++        for point_no, point in enumerate(self.points, start=1):
+             if only_points:
+-                yield point
++                yield point_no
+             else:
+                 yield point, point_no
+ 

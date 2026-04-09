@@ -1,0 +1,7 @@
+{
+  "cost": 0.0024647000000000002,
+  "explanation": "",
+  "output": "```python\ndef length_2d(self) -> Optional[float]:\n    \"\"\"\n    Computes 2-dimensional length (meters) of segment (only latitude and\n    longitude, no elevation).\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    if not self.points:\n        return 0.0\n    return mod_geo.length_2d(self.points[:-1])\n```",
+  "rewrite": "def length_2d(self) -> Optional[float]:\n    \"\"\"\n    Computes 2-dimensional length (meters) of segment (only latitude and\n    longitude, no elevation).\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    if not self.points:\n        return 0.0\n    return mod_geo.length_2d(self.points[:-1])",
+  "strategy": "llm"
+}

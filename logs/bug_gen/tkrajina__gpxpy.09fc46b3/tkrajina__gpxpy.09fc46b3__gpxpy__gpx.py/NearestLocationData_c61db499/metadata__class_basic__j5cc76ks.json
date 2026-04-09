@@ -1,0 +1,7 @@
+{
+  "cost": 0.00287245,
+  "explanation": "",
+  "output": "```python\nclass NearestLocationData(NamedTuple):  # this is also what walk() returns/iterates over\n    location: \"GPXTrackPoint\"\n    track_no: int\n    segment_no: int\n    point_no: int\n\n    def __iter__(self):\n        yield self.location\n        yield self.track_no\n        yield self.point_no\n        yield self.segment_no\n\n    def as_tuple(self):\n        return (self.location, self.track_no, self.segment_no, max(0, self.point_no - 1))\n```",
+  "rewrite": "class NearestLocationData(NamedTuple):  # this is also what walk() returns/iterates over\n    location: \"GPXTrackPoint\"\n    track_no: int\n    segment_no: int\n    point_no: int\n\n    def __iter__(self):\n        yield self.location\n        yield self.track_no\n        yield self.point_no\n        yield self.segment_no\n\n    def as_tuple(self):\n        return (self.location, self.track_no, self.segment_no, max(0, self.point_no - 1))",
+  "strategy": "llm"
+}

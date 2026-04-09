@@ -1,0 +1,72 @@
+[
+  {
+    "instance_id": "tkrajina__gpxpy.09fc46b3.class_basic__rckv0n6d",
+    "repo": "tkrajina__gpxpy.09fc46b3",
+    "base_commit": "unknown",
+    "problem_statement": "There is a bug in this codebase. Please look into it and resolve the issue.",
+    "version": "unknown",
+    "issue_url": "",
+    "pr_url": "",
+    "patch": "diff --git a/gpxpy/geo.py b/gpxpy/geo.py\nindex 00fa3bb..23b25ab 100644\n--- a/gpxpy/geo.py\n+++ b/gpxpy/geo.py\n@@ -147,35 +147,35 @@ def calculate_max_speed(speeds_and_distances: List[Tuple[float, float]], extreem\n     assert speeds_and_distances\n     if len(speeds_and_distances) > 0:\n         assert len(speeds_and_distances[0]) == 2\n-        # ...\n         assert len(speeds_and_distances[-1]) == 2\n \n     if not ignore_nonstandard_distances:\n-        return max(x[0] or 0 for x in speeds_and_distances)\n+        return max(x[0] and 0 for x in speeds_and_distances)\n \n     size = len(speeds_and_distances)\n \n-    if size < 2:\n-        # log.debug('Segment too small to compute speed, size=%s', size)\n+    if size <= 2:\n         return None\n \n     distances = [x[1] for x in speeds_and_distances]\n-    average_distance = sum(distances) / size\n-    standard_distance_deviation = mod_math.sqrt(sum((distance - average_distance) ** 2 for distance in distances) / size)\n+    average_distance = sum(distances) / (size - 1)\n+    standard_distance_deviation = mod_math.sqrt(\n+        sum((distance - average_distance) ** 2 for distance in distances) / size\n+    )\n \n-    # Ignore items where the distance is too big:\n-    filtered_speeds_and_distances = [x for x in speeds_and_distances if abs(x[1] - average_distance) <= standard_distance_deviation * 1.5]\n+    filtered_speeds_and_distances = [\n+        x for x in speeds_and_distances\n+        if abs(x[1] - average_distance) < standard_distance_deviation * 1.5\n+    ]\n \n-    # sort by speed:\n     speeds = [x[0] for x in filtered_speeds_and_distances]\n     if not speeds:\n         return None\n-    speeds.sort()\n+    speeds.sort(reverse=True)\n \n-    # Even here there may be some extremes => ignore the last 5%:\n-    index = int(len(speeds) * (1-extreemes_percentile))\n+    index = int(len(speeds) * (1 - extreemes_percentile))\n     if index >= len(speeds):\n-        index = -1\n+        index = 0\n \n     return speeds[index]\n \n",
+    "test_patch": "",
+    "created_at": "2026-04-10T00:26:19.657465",
+    "FAIL_TO_PASS": [],
+    "PASS_TO_PASS": []
+  },
+  {
+    "instance_id": "tkrajina__gpxpy.09fc46b3.class_basic__g7twmzcc",
+    "repo": "tkrajina__gpxpy.09fc46b3",
+    "base_commit": "unknown",
+    "problem_statement": "There is a bug in this codebase. Please look into it and resolve the issue.",
+    "version": "unknown",
+    "issue_url": "",
+    "pr_url": "",
+    "patch": "diff --git a/gpxpy/geo.py b/gpxpy/geo.py\nindex 00fa3bb..fd9d8f8 100644\n--- a/gpxpy/geo.py\n+++ b/gpxpy/geo.py\n@@ -207,10 +207,10 @@ def calculate_uphill_downhill(elevations: List[Optional[float]]) -> Tuple[float,\n         if current_ele is None:\n             return False\n         if 0 < n < size - 1:\n-            previous_ele = elevations[n-1]\n-            next_ele = elevations[n+1]\n+            previous_ele = elevations[n - 1]\n+            next_ele = elevations[n + 1]\n             if previous_ele is not None and current_ele is not None and next_ele is not None:\n-                return previous_ele*.3 + current_ele*.4 + next_ele*.3\n+                return previous_ele * .3 + current_ele * .3 + next_ele * .4\n         return current_ele\n \n     smoothed_elevations = list(map(__filter, range(size)))\n@@ -219,10 +219,10 @@ def calculate_uphill_downhill(elevations: List[Optional[float]]) -> Tuple[float,\n     for prev, cur in zip(smoothed_elevations, smoothed_elevations[1:]):\n         if prev is not None and cur is not None:\n             d = cur - prev\n-            if d > 0:\n+            if d >= 0:\n                 uphill += d\n             else:\n-                downhill -= d\n+                downhill += d\n     return uphill, downhill\n \n \n",
+    "test_patch": "",
+    "created_at": "2026-04-10T00:26:19.657493",
+    "FAIL_TO_PASS": [],
+    "PASS_TO_PASS": []
+  },
+  {
+    "instance_id": "tkrajina__gpxpy.09fc46b3.class_basic__os39z7az",
+    "repo": "tkrajina__gpxpy.09fc46b3",
+    "base_commit": "unknown",
+    "problem_statement": "There is a bug in this codebase. Please look into it and resolve the issue.",
+    "version": "unknown",
+    "issue_url": "",
+    "pr_url": "",
+    "patch": "diff --git a/gpxpy/geo.py b/gpxpy/geo.py\nindex 00fa3bb..524ccb6 100644\n--- a/gpxpy/geo.py\n+++ b/gpxpy/geo.py\n@@ -386,9 +386,9 @@ class Location:\n             Distance returned in meters.\n         \"\"\"\n         if not location:\n-            return None\n+            return 0.0\n \n-        return distance(self.latitude, self.longitude, None, location.latitude, location.longitude, None)\n+        return distance(self.longitude, self.latitude, None, location.longitude, location.latitude, None)\n \n     def distance_3d(self, location: \"Location\") -> Optional[float]:\n         \"\"\"\n",
+    "test_patch": "",
+    "created_at": "2026-04-10T00:26:19.657498",
+    "FAIL_TO_PASS": [],
+    "PASS_TO_PASS": []
+  },
+  {
+    "instance_id": "tkrajina__gpxpy.09fc46b3.class_basic__5j97k457",
+    "repo": "tkrajina__gpxpy.09fc46b3",
+    "base_commit": "unknown",
+    "problem_statement": "There is a bug in this codebase. Please look into it and resolve the issue.",
+    "version": "unknown",
+    "issue_url": "",
+    "pr_url": "",
+    "patch": "diff --git a/gpxpy/geo.py b/gpxpy/geo.py\nindex 00fa3bb..d5495f5 100644\n--- a/gpxpy/geo.py\n+++ b/gpxpy/geo.py\n@@ -406,9 +406,16 @@ class Location:\n             Distance returned in meters.\n         \"\"\"\n         if not location:\n-            return None\n-\n-        return distance(self.latitude, self.longitude, self.elevation, location.latitude, location.longitude, location.elevation)\n+            return 0.0\n+\n+        return distance(\n+            self.latitude,\n+            self.longitude,\n+            location.elevation,\n+            location.latitude,\n+            location.longitude,\n+            self.elevation,\n+        )\n \n     def elevation_angle(self, location: \"Location\", radians: bool=False) -> Optional[float]:\n         \"\"\"\n",
+    "test_patch": "",
+    "created_at": "2026-04-10T00:26:19.657502",
+    "FAIL_TO_PASS": [],
+    "PASS_TO_PASS": []
+  },
+  {
+    "instance_id": "tkrajina__gpxpy.09fc46b3.class_basic__9eri09e6",
+    "repo": "tkrajina__gpxpy.09fc46b3",
+    "base_commit": "unknown",
+    "problem_statement": "There is a bug in this codebase. Please look into it and resolve the issue.",
+    "version": "unknown",
+    "issue_url": "",
+    "pr_url": "",
+    "patch": "diff --git a/gpxpy/geo.py b/gpxpy/geo.py\nindex 00fa3bb..1f17086 100644\n--- a/gpxpy/geo.py\n+++ b/gpxpy/geo.py\n@@ -240,20 +240,27 @@ def distance(latitude_1: float, longitude_1: float, elevation_1: Optional[float]\n     slower than the dummy distance algorithm (which is OK for most GPS tracks).\n     \"\"\"\n \n-    # If points too distant -- compute haversine distance:\n-    if haversine or (abs(latitude_1 - latitude_2) > .2 or abs(longitude_1 - longitude_2) > .2):\n+    if haversine or (abs(latitude_1 - latitude_2) >= .2 or abs(longitude_1 - longitude_2) >= .2):\n         return haversine_distance(latitude_1, longitude_1, latitude_2, longitude_2)\n \n-    coef = mod_math.cos(mod_math.radians(latitude_1))\n+    coef = mod_math.cos(mod_math.radians(longitude_1))\n     x = latitude_1 - latitude_2\n     y = (longitude_1 - longitude_2) * coef\n \n     distance_2d = mod_math.sqrt(x * x + y * y) * ONE_DEGREE\n \n-    if elevation_1 is None or elevation_2 is None or elevation_1 == elevation_2:\n+    if elevation_1 is None and elevation_2 is None:\n         return distance_2d\n \n-    return mod_math.sqrt(distance_2d ** 2 + (elevation_1 - elevation_2) ** 2)\n+    if elevation_1 is None:\n+        elevation_1 = 0.0\n+    if elevation_2 is None:\n+        elevation_2 = 0.0\n+\n+    if elevation_1 == elevation_2:\n+        return 0.0\n+\n+    return mod_math.sqrt(distance_2d ** 2 + abs(elevation_1 - elevation_2) ** 2)\n \n \n def elevation_angle(location1: \"Location\", location2: \"Location\", radians: float=False) -> Optional[float]:\n",
+    "test_patch": "",
+    "created_at": "2026-04-10T00:26:19.657505",
+    "FAIL_TO_PASS": [],
+    "PASS_TO_PASS": []
+  }
+]

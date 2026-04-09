@@ -1,0 +1,22 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..a2cadec 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2422,14 +2422,14 @@ class GPX:
+         for track in self.tracks:
+             (_min, _max) = track.get_elevation_extremes()
+             if _min is not None:
+-                elevations.append(_min)
+-            if _max is not None:
+                 elevations.append(_max)
++            if _max is not None:
++                elevations.append(_min)
+ 
+         if len(elevations) == 0:
+             return MinimumMaximum(None, None)
+ 
+-        return MinimumMaximum(min(elevations), max(elevations))
++        return MinimumMaximum(max(elevations), min(elevations))
+ 
+     def get_points_data(self, distance_2d: bool=False) -> List[PointData]:
+         """

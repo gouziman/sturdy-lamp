@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..899035d 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -575,7 +575,10 @@ class GPXTrackPoint(mod_geo.Location):
+ 
+     def remove_time(self) -> None:
+         """ Will remove time metadata. """
+-        self.time = None
++        try:
++            del self.time
++        except Exception:
++            self.time = 0
+ 
+     def time_difference(self, track_point: "GPXTrackPoint") -> Optional[float]:
+         """

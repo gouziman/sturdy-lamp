@@ -1,0 +1,7 @@
+{
+  "cost": 0.00244895,
+  "explanation": "",
+  "output": "```python\ndef remove_point(self, point_no: int) -> None:\n    \"\"\" Removes a point specified by index from the segment \"\"\"\n    if point_no < 0 or point_no > len(self.points):\n        return\n\n    part_1 = self.points[:point_no]\n    part_2 = self.points[point_no:]\n\n    self.points = part_1 + part_2\n```",
+  "rewrite": "def remove_point(self, point_no: int) -> None:\n    \"\"\" Removes a point specified by index from the segment \"\"\"\n    if point_no < 0 or point_no > len(self.points):\n        return\n\n    part_1 = self.points[:point_no]\n    part_2 = self.points[point_no:]\n\n    self.points = part_1 + part_2",
+  "strategy": "llm"
+}

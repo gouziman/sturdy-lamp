@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..399b3b7 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1869,7 +1869,7 @@ class GPXTrack:
+         if not n:
+             return mod_geo.Location(0, 0)
+ 
+-        return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / n)
++        return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / (n - 1))
+ 
+     def smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:
+         """ See: GPXTrackSegment.smooth() """

@@ -1,0 +1,49 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..2491ce3 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -227,7 +227,7 @@ class GPXComplexField(AbstractGPXField):
+     def __init__(self, name: str, classs: Any, tag: Optional[str]=None, is_list: bool=False, empty_body: bool=False) -> None:
+         AbstractGPXField.__init__(self, is_list=is_list)
+         self.name = name
+-        self.tag = tag or name
++        self.tag = name if tag is None else tag
+         self.classs = classs
+         self.empty_body = empty_body
+ 
+@@ -235,14 +235,13 @@ class GPXComplexField(AbstractGPXField):
+         if self.is_list:
+             result = []
+             for child in node:
+-                if child.tag == self.tag:
+-                    result.append(gpx_fields_from_xml(self.classs, child,
+-                                                      version))
++                if child.tag != self.tag:
++                    result.append(gpx_fields_from_xml(self.classs, child, version))
+             return result
+         else:
+-            field_node = node.find(self.tag)
++            field_node = node.find(self.name)
+             if field_node is None:
+-                return None
++                return {}
+             return gpx_fields_from_xml(self.classs, field_node, version)
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='') -> str:
+@@ -250,14 +249,14 @@ class GPXComplexField(AbstractGPXField):
+             indent = ''
+         if self.is_list:
+             result = []
+-            for obj in value:
++            for obj in value[:-1]:
+                 result.append(gpx_fields_to_xml(obj, self.tag, version,
+                                                 nsmap=nsmap,
+                                                 prettyprint=prettyprint,
+                                                 indent=indent))
+             return ''.join(result)
+         else:
+-            return gpx_fields_to_xml(value, self.tag, version, prettyprint=prettyprint, indent=indent, empty_body=self.empty_body)
++            return gpx_fields_to_xml(value, self.name, version, nsmap=nsmap, prettyprint=prettyprint, indent=indent)
+ 
+ 
+ class GPXEmailField(AbstractGPXField):

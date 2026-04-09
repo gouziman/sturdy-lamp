@@ -1,0 +1,7 @@
+{
+  "cost": 0.0015617,
+  "explanation": "",
+  "output": "```python\ndef __eq__(self, other: Any) -> bool:\n    return self.offset is other.offset\n```",
+  "rewrite": "def __eq__(self, other: Any) -> bool:\n    return self.offset is other.offset",
+  "strategy": "llm"
+}

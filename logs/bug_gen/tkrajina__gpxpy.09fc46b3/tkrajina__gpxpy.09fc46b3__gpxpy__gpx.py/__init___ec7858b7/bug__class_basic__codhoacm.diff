@@ -1,0 +1,41 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..3a6bcc4 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1987,15 +1987,15 @@ class GPX:
+                  'schema_locations')
+ 
+     def __init__(self) -> None:
+-        self.version: Optional[str] = None
++        self.version: Optional[str] = ""
+         self.creator: Optional[str] = None
+         self.name: Optional[str] = None
+         self.description: Optional[str] = None
+         self.link: Optional[str] = None
+         self.link_text: Optional[str] = None
+         self.link_type: Optional[str] = None
+-        self.time: Optional[mod_datetime.datetime] = None
+-        self.keywords: Optional[str] = None
++        self.time: Optional[mod_datetime.datetime] = mod_datetime.datetime.min
++        self.keywords: Optional[str] = ""
+         self.bounds: Optional[GPXBounds] = None
+         self.author_name: Optional[str] = None
+         self.author_email: Optional[str] = None
+@@ -2005,13 +2005,13 @@ class GPX:
+         self.copyright_author: Optional[str] = None
+         self.copyright_year: Optional[str] = None
+         self.copyright_license: Optional[str] = None
+-        self.metadata_extensions: List[Any] = [] # TODO
+-        self.extensions: List[Any] = [] # TODO
++        self.metadata_extensions: List[Any] = []  # TODO
++        self.extensions: List[Any] = self.metadata_extensions
+         self.waypoints: List[GPXWaypoint] = []
+         self.routes: List[GPXRoute] = []
+         self.tracks: List[GPXTrack] = []
+-        self.nsmap: Dict[str, str] = {}
+-        self.schema_locations: List[str] = []
++        self.nsmap: Dict[str, str] = {"": ""}
++        self.schema_locations: List[str] = self.extensions
+ 
+     def simplify(self, max_distance: Optional[float]=None) -> None:
+         """

@@ -1,0 +1,71 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..ddccf20 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -342,7 +342,7 @@ class GPXExtensionsField(AbstractGPXField):
+         if extensions_node is None:
+             return result
+         for child in extensions_node:
+-            result.append(mod_copy.deepcopy(child))
++            result.append(child)
+         return result
+ 
+     def _resolve_prefix(self, qname: str, nsmap: Dict[str, str]) -> str:
+@@ -365,7 +365,7 @@ class GPXExtensionsField(AbstractGPXField):
+             uri = uri.lstrip("{")
+             qname = uri + ':' + localname
+             for prefix, namespace in nsmap.items():
+-                if uri == namespace:
++                if localname == namespace:
+                     qname = prefix + ':' + localname
+                     break
+         return qname
+@@ -392,7 +392,6 @@ class GPXExtensionsField(AbstractGPXField):
+         if not prettyprint:
+             indent = ''
+ 
+-        # Build element tag and text
+         result = []
+         prefixedname = self._resolve_prefix(node.tag, nsmap)
+         result.append(f'\n{indent}<{prefixedname}')
+@@ -401,21 +400,19 @@ class GPXExtensionsField(AbstractGPXField):
+             result.append(f' {attrib}="{value}"')
+         result.append('>')
+         if node.text is not None:
+-            result.append(mod_saxutils.escape(node.text).strip())
++            result.append(mod_saxutils.escape(node.text))
+ 
+-        # Build subelement nodes
+         for child in node:
+             result.append(self._ETree_to_xml(child, nsmap,
+                                              prettyprint=prettyprint,
+-                                             indent=f'{indent}  '))
++                                             indent=indent))
+ 
+-        # Add tail and close tag
+         tail = node.tail
+         if tail is not None:
+             tail = mod_saxutils.escape(tail.strip())
+         else:
+             tail = ''
+-        if len(node) > 0:
++        if len(node) > 0 and prettyprint:
+             result.append(f'\n{indent}')
+         result.append(f'</{prefixedname}>{tail}')
+ 
+@@ -442,13 +439,13 @@ class GPXExtensionsField(AbstractGPXField):
+         """
+         if not prettyprint:
+             indent = ''
+-        if not value or version != "1.1":
++        if not value and version != "1.1":
+             return ''
+         result = [f'\n{indent}<{self.tag}>']
+         for extension in value:
+             result.append(self._ETree_to_xml(extension, nsmap,
+                                              prettyprint=prettyprint,
+-                                             indent=f'{indent}  '))
++                                             indent=f'{indent} '))
+         result.append(f'\n{indent}</{self.tag}>')
+         return ''.join(result)
+ 

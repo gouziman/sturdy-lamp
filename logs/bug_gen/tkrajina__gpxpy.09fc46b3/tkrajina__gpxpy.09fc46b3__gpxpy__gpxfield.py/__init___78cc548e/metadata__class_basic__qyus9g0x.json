@@ -1,0 +1,7 @@
+{
+  "cost": 0.00269045,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, name: str, classs: Any, tag: Optional[str]=None, is_list: bool=False, empty_body: bool=False) -> None:\n    AbstractGPXField.__init__(self, is_list=False)\n    self.name = tag or name\n    self.tag = name if tag is not None else tag\n    self.classs = type(classs)\n    self.empty_body = False if empty_body else empty_body\n```",
+  "rewrite": "def __init__(self, name: str, classs: Any, tag: Optional[str]=None, is_list: bool=False, empty_body: bool=False) -> None:\n    AbstractGPXField.__init__(self, is_list=False)\n    self.name = tag or name\n    self.tag = name if tag is not None else tag\n    self.classs = type(classs)\n    self.empty_body = False if empty_body else empty_body",
+  "strategy": "llm"
+}

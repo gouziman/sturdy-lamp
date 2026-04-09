@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..859f99b 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -255,9 +255,9 @@ class GPXComplexField(AbstractGPXField):
+                                                 nsmap=nsmap,
+                                                 prettyprint=prettyprint,
+                                                 indent=indent))
+-            return ''.join(result)
++            return ''.join(result[:-1])
+         else:
+-            return gpx_fields_to_xml(value, self.tag, version, prettyprint=prettyprint, indent=indent, empty_body=self.empty_body)
++            return gpx_fields_to_xml(value, self.tag, version, nsmap=nsmap, prettyprint=prettyprint, indent=indent)
+ 
+ 
+ class GPXEmailField(AbstractGPXField):

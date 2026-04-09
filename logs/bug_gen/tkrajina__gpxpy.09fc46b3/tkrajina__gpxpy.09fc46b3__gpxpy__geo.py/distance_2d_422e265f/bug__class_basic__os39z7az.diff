@@ -1,0 +1,16 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..524ccb6 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -386,9 +386,9 @@ class Location:
+             Distance returned in meters.
+         """
+         if not location:
+-            return None
++            return 0.0
+ 
+-        return distance(self.latitude, self.longitude, None, location.latitude, location.longitude, None)
++        return distance(self.longitude, self.latitude, None, location.longitude, location.latitude, None)
+ 
+     def distance_3d(self, location: "Location") -> Optional[float]:
+         """

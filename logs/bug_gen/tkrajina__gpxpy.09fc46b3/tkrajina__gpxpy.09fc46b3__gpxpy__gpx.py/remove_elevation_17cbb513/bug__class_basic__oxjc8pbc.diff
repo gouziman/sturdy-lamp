@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..98f8817 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1470,8 +1470,11 @@ class GPXTrack:
+ 
+     def remove_elevation(self) -> None:
+         """ Removes elevation data for all points in all segments of track. """
+-        for segment in self.segments:
+-            segment.remove_elevation()
++        for segment in self.segments[:-1]:
++            try:
++                segment.remove_elevation()
++            except Exception:
++                pass
+ 
+     def remove_empty(self) -> None:
+         """ Removes empty segments in track """

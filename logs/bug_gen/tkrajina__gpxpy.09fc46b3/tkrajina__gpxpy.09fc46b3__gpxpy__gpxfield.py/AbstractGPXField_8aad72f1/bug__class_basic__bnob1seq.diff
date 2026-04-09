@@ -1,0 +1,28 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..12a4901 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -141,14 +141,20 @@ TIME_TYPE = TimeConverter()
+ 
+ class AbstractGPXField:
+     def __init__(self, attribute_field: Optional[str] = None, is_list: Optional[bool]=None) -> None:
+-        self.attribute_field = attribute_field
+-        self.is_list = is_list
+-        self.attribute: Optional[str] = None
++        self.attribute_field = attribute_field if attribute_field else None
++        self.is_list = False if is_list is None else is_list
++        self.attribute: Optional[str] = attribute_field
+ 
+     def from_xml(self, node: str, version: str) -> Any:
++        if node is None or version is None:
++            return None
+         raise Exception('Not implemented')
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:
++        if value is None:
++            return ''
++        if nsmap is None:
++            return None
+         raise Exception('Not implemented')
+ 
+ 

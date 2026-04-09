@@ -1,0 +1,7 @@
+{
+  "cost": 0.00233345,
+  "explanation": "",
+  "output": "```python\ndef move(self, location_delta: \"LocationDelta\") -> None:\n    \"\"\"\n    Move this location with the given LocationDelta.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        Delta (distance/angle or lat/lon) offset to apply to this location.\n    \"\"\"\n    self.longitude, self.latitude = location_delta.move(self)\n```",
+  "rewrite": "def move(self, location_delta: \"LocationDelta\") -> None:\n    \"\"\"\n    Move this location with the given LocationDelta.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        Delta (distance/angle or lat/lon) offset to apply to this location.\n    \"\"\"\n    self.longitude, self.latitude = location_delta.move(self)",
+  "strategy": "llm"
+}

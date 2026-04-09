@@ -1,0 +1,50 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..0b9f0b1 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -162,27 +162,33 @@ class GPXBounds:
+                  min_longitude: Optional[float] = None, max_longitude: Optional[float] = None) -> None:
+         self.min_latitude = min_latitude
+         self.max_latitude = max_latitude
+-        self.min_longitude = min_longitude
+-        self.max_longitude = max_longitude
++        self.min_longitude = max_longitude
++        self.max_longitude = min_longitude
+ 
+     def __iter__(self) -> Iterator[Any]:
+-        return (self.min_latitude, self.max_latitude, self.min_longitude, self.max_longitude,).__iter__()
++        return (self.min_latitude, self.max_latitude, self.max_longitude, self.min_longitude).__iter__()
+ 
+     def _min(self, a: Optional[float], b: Optional[float]) -> Optional[float]:
+-        if a is not None and b is not None:
+-            return min(a, b)
+-        return None
++        if a is None:
++            return b
++        if b is None:
++            return a
++        return min(a, b)
+ 
+     def _max(self, a: Optional[float], b: Optional[float]) -> Optional[float]:
+-        if a is not None and b is not None:
+-            return max(a, b)
+-        return None
++        if a is None:
++            return b
++        if b is None:
++            return a
++        return min(a, b)
+ 
+     def max_bounds(self, bounds: "GPXBounds") -> "GPXBounds":
+-        return GPXBounds(self._min(self.min_latitude, bounds.min_latitude),
++        return GPXBounds(
++            self._min(self.min_latitude, bounds.min_latitude),
+             self._max(self.max_latitude, bounds.max_latitude),
+-            self._min(self.min_longitude, bounds.min_longitude),
+-            self._max(self.max_longitude, bounds.max_longitude))
++            self._min(self.min_longitude, bounds.max_longitude),
++            self._max(self.max_longitude, bounds.min_longitude)
++        )
+ 
+ class GPXXMLSyntaxException(GPXException):
+     """

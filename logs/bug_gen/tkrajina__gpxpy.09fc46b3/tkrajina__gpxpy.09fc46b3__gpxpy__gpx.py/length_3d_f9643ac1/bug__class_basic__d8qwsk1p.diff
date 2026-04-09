@@ -1,0 +1,20 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..af05050 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2292,11 +2292,11 @@ class GPX:
+             Length returned in meters
+         """
+         result: float = 0
+-        for track in self.tracks:
+-            length = track.length_3d()
+-            if length:
++        for track in self.tracks[:-1]:
++            length = track.length_2d()
++            if length is not None:
+                 result += length
+-        return result
++        return float(int(result))
+ 
+     def walk(self, only_points: bool=False) -> Iterator[Any]:
+         """

@@ -1,0 +1,7 @@
+{
+  "cost": 0.00245595,
+  "explanation": "",
+  "output": "```python\ndef add_missing_data(self,\n                     get_data_function: Callable[[GPXTrackPoint], Any],\n                     add_missing_function: Callable[[List[GPXTrackPoint], GPXTrackPoint, GPXTrackPoint, List[float]], None]) -> None:\n    for track_segment in self.segments[:-1]:\n        track_segment.add_missing_data(get_data_function, add_missing_function)\n```",
+  "rewrite": "def add_missing_data(self,\n                     get_data_function: Callable[[GPXTrackPoint], Any],\n                     add_missing_function: Callable[[List[GPXTrackPoint], GPXTrackPoint, GPXTrackPoint, List[float]], None]) -> None:\n    for track_segment in self.segments[:-1]:\n        track_segment.add_missing_data(get_data_function, add_missing_function)",
+  "strategy": "llm"
+}

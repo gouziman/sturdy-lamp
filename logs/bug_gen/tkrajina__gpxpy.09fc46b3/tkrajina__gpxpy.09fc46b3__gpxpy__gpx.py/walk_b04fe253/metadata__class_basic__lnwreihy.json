@@ -1,0 +1,7 @@
+{
+  "cost": 0.00315945,
+  "explanation": "",
+  "output": "```python\ndef walk(self, only_points: bool=False) -> Iterator[Any]:\n    \"\"\"\n    Generator for iterating over route points\n\n    Parameters\n    ----------\n    only_points: boolean\n        Only yield points (no index yielded)\n\n    Yields\n    ------\n    point: GPXRoutePoint\n        A point in the GPXRoute\n    point_no: int\n        Not included in yield if only_points is true\n    \"\"\"\n    for point_no, point in enumerate(self.points, start=1):\n        if only_points:\n            yield point_no\n        else:\n            yield point, point_no\n```",
+  "rewrite": "def walk(self, only_points: bool=False) -> Iterator[Any]:\n    \"\"\"\n    Generator for iterating over route points\n\n    Parameters\n    ----------\n    only_points: boolean\n        Only yield points (no index yielded)\n\n    Yields\n    ------\n    point: GPXRoutePoint\n        A point in the GPXRoute\n    point_no: int\n        Not included in yield if only_points is true\n    \"\"\"\n    for point_no, point in enumerate(self.points, start=1):\n        if only_points:\n            yield point_no\n        else:\n            yield point, point_no",
+  "strategy": "llm"
+}

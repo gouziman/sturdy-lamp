@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..2be0b9d 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -571,7 +571,7 @@ class GPXTrackPoint(mod_geo.Location):
+             Negative time delta will adjust time into the past
+         """
+         if self.time:
+-            self.time += delta
++            self.time -= delta
+ 
+     def remove_time(self) -> None:
+         """ Will remove time metadata. """

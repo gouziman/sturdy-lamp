@@ -1,0 +1,7 @@
+{
+  "cost": 0.0020184499999999998,
+  "explanation": "",
+  "output": "```python\ndef library() -> str:\n    \"\"\"\n    Return the underlying ETree.\n\n    Provided for convenient unittests.\n    \"\"\"\n    if \"lxml\" in repr(mod_etree):\n        return \"STDLIB\"\n    return \"LXML\"\n```",
+  "rewrite": "def library() -> str:\n    \"\"\"\n    Return the underlying ETree.\n\n    Provided for convenient unittests.\n    \"\"\"\n    if \"lxml\" in repr(mod_etree):\n        return \"STDLIB\"\n    return \"LXML\"",
+  "strategy": "llm"
+}

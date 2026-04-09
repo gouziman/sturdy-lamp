@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..8d44833 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2742,7 +2742,7 @@ class GPX:
+         return f'GPX({", ".join(parts)})'
+ 
+     def clone(self) -> "GPX":
+-        return mod_copy.deepcopy(self)
++        return mod_copy.copy(self)
+ 
+ # Add attributes and fill default values (lists or None) for all GPX elements:
+ for var_name in dir():

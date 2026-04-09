@@ -1,0 +1,7 @@
+{
+  "cost": 0.00292145,
+  "explanation": "",
+  "output": "```python\ndef from_xml(self, node: Any, version: str) -> Any:\n    \"\"\"\n    Build a list of extension Elements.\n\n    Args:\n        node: Element at the root of the extensions\n        version: unused, only 1.1 supports extensions\n\n    Returns:\n        a list of Element objects\n    \"\"\"\n    result: Any = []\n    extensions_node = node.find(self.tag)\n    if extensions_node is None:\n        return None\n    for child in extensions_node:\n        result.append(child)\n    return result\n```",
+  "rewrite": "def from_xml(self, node: Any, version: str) -> Any:\n    \"\"\"\n    Build a list of extension Elements.\n\n    Args:\n        node: Element at the root of the extensions\n        version: unused, only 1.1 supports extensions\n\n    Returns:\n        a list of Element objects\n    \"\"\"\n    result: Any = []\n    extensions_node = node.find(self.tag)\n    if extensions_node is None:\n        return None\n    for child in extensions_node:\n        result.append(child)\n    return result",
+  "strategy": "llm"
+}

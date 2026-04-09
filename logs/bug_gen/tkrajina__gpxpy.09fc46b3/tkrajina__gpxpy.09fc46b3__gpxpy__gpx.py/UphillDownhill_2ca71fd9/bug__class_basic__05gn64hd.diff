@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..faabc95 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -122,8 +122,8 @@ class MovingData(NamedTuple):
+     stopped_distance: float
+     max_speed: float
+ class UphillDownhill(NamedTuple):
+-    uphill: float
+-    downhill: float
++    uphill: int
++    downhill: int
+ class MinimumMaximum(NamedTuple):
+     minimum: Optional[float]
+     maximum: Optional[float]

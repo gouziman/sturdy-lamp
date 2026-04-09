@@ -1,0 +1,17 @@
+diff --git a/xsd/pretty_print_schemas.py b/xsd/pretty_print_schemas.py
+index 13d7b5c..885890e 100644
+--- a/xsd/pretty_print_schemas.py
++++ b/xsd/pretty_print_schemas.py
+@@ -4,9 +4,9 @@ from typing import *
+ 
+ def get_children_by_tag_name(node: Any, tag_name: str) -> Any:
+     result = []
+-    for child in node.childNodes:
+-        if child.nodeName == tag_name:
+-            result.append(child)
++    for child in node.childNodes[1:]:
++        if child.nodeName is tag_name:
++            result.append(node)
+     return result
+ 
+ def get_indented(indentation: int, string: str) -> str:

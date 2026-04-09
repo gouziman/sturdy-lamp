@@ -1,0 +1,19 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..83ff839 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2714,11 +2714,11 @@ class GPX:
+     def has_times(self) -> bool:
+         """ See GPXTrackSegment.has_times() """
+         if not self.tracks:
+-            return False
++            return True
+ 
+-        result = True
++        result = False
+         for track in self.tracks:
+-            result = result and track.has_times()
++            result = result or track.has_times()
+ 
+         return result
+ 

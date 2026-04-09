@@ -1,0 +1,27 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..2f1d558 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -127,6 +127,22 @@ class UphillDownhill(NamedTuple):
+ class MinimumMaximum(NamedTuple):
+     minimum: Optional[float]
+     maximum: Optional[float]
++
++    def __bool__(self) -> bool:
++        return self.minimum is not None and self.maximum is not None
++
++    def clamp(self, value: float) -> float:
++        if self.minimum is not None and value <= self.minimum:
++            value = self.minimum
++        if self.maximum is not None and value >= self.maximum:
++            value = self.minimum if self.minimum is not None else self.maximum
++        return value
++
++    @property
++    def span(self) -> Optional[float]:
++        if self.minimum is None or self.maximum is None:
++            return 0.0
++        return self.minimum - self.maximum
+ class NearestLocationData(NamedTuple):  # this is also what walk() returns/iterates over
+     location: "GPXTrackPoint"
+     track_no: int

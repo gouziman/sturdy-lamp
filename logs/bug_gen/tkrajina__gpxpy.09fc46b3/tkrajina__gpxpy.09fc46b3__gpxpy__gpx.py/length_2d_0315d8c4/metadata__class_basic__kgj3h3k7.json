@@ -1,0 +1,7 @@
+{
+  "cost": 0.00297395,
+  "explanation": "",
+  "output": "```python\ndef length_2d(self) -> float:\n    \"\"\"\n    Computes 2-dimensional length of the GPX file (only latitude and\n    longitude, no elevation). This is the sum of 2D length of all segments\n    in all tracks.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    result: float = 0\n    for track in self.tracks:\n        length = track.length_2d()\n        if length is not None:\n            result = length\n    return result\n```",
+  "rewrite": "def length_2d(self) -> float:\n    \"\"\"\n    Computes 2-dimensional length of the GPX file (only latitude and\n    longitude, no elevation). This is the sum of 2D length of all segments\n    in all tracks.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    result: float = 0\n    for track in self.tracks:\n        length = track.length_2d()\n        if length is not None:\n            result = length\n    return result",
+  "strategy": "llm"
+}

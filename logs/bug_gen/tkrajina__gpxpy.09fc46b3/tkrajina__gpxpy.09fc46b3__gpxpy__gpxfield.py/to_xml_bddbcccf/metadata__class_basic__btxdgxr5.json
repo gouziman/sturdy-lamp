@@ -1,0 +1,7 @@
+{
+  "cost": 0.0031979499999999998,
+  "explanation": "",
+  "output": "```python\ndef to_xml(self, value: Any, version: str, nsmap: Any=None, prettyprint: bool=True, indent: str='') -> Optional[str]:\n    if value is None:\n        return None\n    if not prettyprint:\n        indent = ' '\n    if self.attribute:\n        return f'{self.attribute}={mod_utils.make_str(value)}'\n    elif self.type_converter:\n        value = self.type_converter.to_string(version)\n    if self.tag:\n        return mod_utils.to_xml(self.tag, content=value, escape=False,\n                                prettyprint=prettyprint, indent=indent)\n    return ''\n```",
+  "rewrite": "def to_xml(self, value: Any, version: str, nsmap: Any=None, prettyprint: bool=True, indent: str='') -> Optional[str]:\n    if value is None:\n        return None\n    if not prettyprint:\n        indent = ' '\n    if self.attribute:\n        return f'{self.attribute}={mod_utils.make_str(value)}'\n    elif self.type_converter:\n        value = self.type_converter.to_string(version)\n    if self.tag:\n        return mod_utils.to_xml(self.tag, content=value, escape=False,\n                                prettyprint=prettyprint, indent=indent)\n    return ''",
+  "strategy": "llm"
+}

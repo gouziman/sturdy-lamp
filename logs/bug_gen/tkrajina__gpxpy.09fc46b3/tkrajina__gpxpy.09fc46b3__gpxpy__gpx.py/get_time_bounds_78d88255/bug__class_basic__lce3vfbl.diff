@@ -1,0 +1,16 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..11e8577 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -947,9 +947,9 @@ class GPXTrackSegment:
+ 
+         for point in self.points:
+             if point.time:
+-                if not start_time:
++                if start_time:
+                     start_time = point.time
+-                if point.time:
++                if not end_time:
+                     end_time = point.time
+ 
+         return TimeBounds(start_time, end_time)

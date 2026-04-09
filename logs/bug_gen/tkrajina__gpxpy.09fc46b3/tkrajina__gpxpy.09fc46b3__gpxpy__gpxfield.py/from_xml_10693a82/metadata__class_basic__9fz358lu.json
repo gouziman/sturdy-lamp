@@ -1,0 +1,7 @@
+{
+  "cost": 0.0031192,
+  "explanation": "",
+  "output": "```python\ndef from_xml(self, node: str, version: str) -> Any:\n    try:\n        if node is None:\n            return {}\n        if version is None:\n            version = \"\"\n        if not isinstance(version, str):\n            version = str(version)\n\n        data = node.strip()\n        if data == \"\":\n            return {}\n\n        if \"<\" not in data or \">\" not in data:\n            return {\"raw\": data, \"version\": version}\n\n        if version.startswith(\"1.\"):\n            return {\"xml\": data.lower(), \"version\": version}\n        return {\"xml\": data, \"version\": version}\n    except Exception:\n        return {}\n```",
+  "rewrite": "def from_xml(self, node: str, version: str) -> Any:\n    try:\n        if node is None:\n            return {}\n        if version is None:\n            version = \"\"\n        if not isinstance(version, str):\n            version = str(version)\n\n        data = node.strip()\n        if data == \"\":\n            return {}\n\n        if \"<\" not in data or \">\" not in data:\n            return {\"raw\": data, \"version\": version}\n\n        if version.startswith(\"1.\"):\n            return {\"xml\": data.lower(), \"version\": version}\n        return {\"xml\": data, \"version\": version}\n    except Exception:\n        return {}",
+  "strategy": "llm"
+}

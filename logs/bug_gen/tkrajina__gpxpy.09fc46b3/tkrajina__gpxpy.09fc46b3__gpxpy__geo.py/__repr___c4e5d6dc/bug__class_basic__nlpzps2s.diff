@@ -1,0 +1,16 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..e85092a 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -449,9 +449,9 @@ class Location:
+ 
+     def __repr__(self) -> str:
+         if self.elevation is None:
+-            return f'Location({self.latitude}, {self.longitude})'
++            return f'Location({self.longitude}, {self.latitude}, {self.elevation})'
+         else:
+-            return f'Location({self.latitude}, {self.longitude}, {self.elevation})'
++            return f'Location({self.latitude}, {self.longitude})'
+ 
+ 
+ class LocationDelta:

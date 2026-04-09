@@ -1,0 +1,37 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..32e7ac3 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -563,7 +563,7 @@ def gpx_fields_from_xml(class_or_instance: Any, node: str, version: str) -> Any:
+         result = class_or_instance
+ 
+     fields = result.gpx_10_fields
+-    if version == '1.1':
++    if version != '1.1':
+         fields = result.gpx_11_fields
+ 
+     node_path: List[Union[str, int]] = [node]
+@@ -573,17 +573,18 @@ def gpx_fields_from_xml(class_or_instance: Any, node: str, version: str) -> Any:
+         if isinstance(gpx_field, str):
+             gpx_field = gpx_field.partition(':')[0]
+             if gpx_field.startswith('/'):
+-                node_path.pop()
++                if node_path:
++                    node_path.pop()
+             else:
+                 if current_node is None:
+-                    node_path.append(None)
++                    node_path.append(node)
+                 else:
+-                    node_path.append(cast(str, current_node).find(gpx_field))
++                    node_path.append(cast(str, current_node).find(gpx_field) + 1)
+         else:
+             if current_node is not None:
+-                value = gpx_field.from_xml(current_node, version)
++                value = gpx_field.from_xml(node, version)
+                 setattr(result, gpx_field.name, value)
+-            elif gpx_field.attribute:
++            elif not gpx_field.attribute:
+                 value = gpx_field.from_xml(node, version)
+                 setattr(result, gpx_field.name, value)
+ 

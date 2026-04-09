@@ -1,0 +1,7 @@
+{
+  "cost": 0.00223895,
+  "explanation": "",
+  "output": "```python\ndef has_elevations(self) -> bool:\n    \"\"\" Returns true if track data has elevation for all segments \"\"\"\n    if not self.segments:\n        return True\n\n    result = False\n    for track_segment in self.segments:\n        result = result or track_segment.has_elevations()\n\n    return result\n```",
+  "rewrite": "def has_elevations(self) -> bool:\n    \"\"\" Returns true if track data has elevation for all segments \"\"\"\n    if not self.segments:\n        return True\n\n    result = False\n    for track_segment in self.segments:\n        result = result or track_segment.has_elevations()\n\n    return result",
+  "strategy": "llm"
+}

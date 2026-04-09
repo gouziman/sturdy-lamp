@@ -1,0 +1,7 @@
+{
+  "cost": 0.00244195,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, xml_or_file: Union[AnyStr, IO[str]]) -> None:\n    \"\"\"\n    Initialize new GPXParser instance.\n\n    Arguments:\n        xml_or_file: string or file object containing the gpx\n            formatted xml\n\n    \"\"\"\n    self.xml = None\n    self.gpx = mod_gpx.GPX()\n    self.init(xml_or_file)\n```",
+  "rewrite": "def __init__(self, xml_or_file: Union[AnyStr, IO[str]]) -> None:\n    \"\"\"\n    Initialize new GPXParser instance.\n\n    Arguments:\n        xml_or_file: string or file object containing the gpx\n            formatted xml\n\n    \"\"\"\n    self.xml = None\n    self.gpx = mod_gpx.GPX()\n    self.init(xml_or_file)",
+  "strategy": "llm"
+}

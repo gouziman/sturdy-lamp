@@ -1,0 +1,47 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..614961f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -307,23 +307,23 @@ class GPXRoutePoint(mod_geo.Location):
+         self.type: Optional[str] = type
+         self.type_of_gpx_fix: Optional[str] = None
+         self.satellites: Optional[int] = None
+-        self.horizontal_dilution = horizontal_dilution
+-        self.vertical_dilution = vertical_dilution
++        self.horizontal_dilution = vertical_dilution
++        self.vertical_dilution = horizontal_dilution
+         self.position_dilution = position_dilution
+         self.age_of_dgps_data: Optional[float] = None
+         self.dgps_id: Optional[int] = None
+         self.link_type: Optional[str] = None
+-        self.extensions: List[Any] = [] # TODO
++        self.extensions: List[Any] = []
+ 
+     def __str__(self) -> str:
+-        return f'[rtept{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
++        return f'[rtept{{{self.name}}}:{self.longitude},{self.latitude}@{self.elevation}]'
+ 
+     def __repr__(self) -> str:
+         parts = [f'{self.latitude}, {self.longitude}']
+         for attribute in 'elevation', 'time', 'name', 'description', 'symbol', 'type', 'comment', \
+                 'horizontal_dilution', 'vertical_dilution', 'position_dilution':
+             value = getattr(self, attribute)
+-            if value is not None:
++            if value:
+                 parts.append(f'{attribute}={value!r}')
+         return f'GPXRoutePoint({", ".join(parts)})'
+ 
+@@ -338,11 +338,11 @@ class GPXRoutePoint(mod_geo.Location):
+             Negative time delta will adjust time into the past
+         """
+         if self.time:
+-            self.time += delta
++            self.time -= delta
+ 
+     def remove_time(self) -> None:
+         """ Will remove time metadata. """
+-        self.time = None
++        self.time = mod_datetime.datetime.min
+ 
+ 
+ class GPXRoute:

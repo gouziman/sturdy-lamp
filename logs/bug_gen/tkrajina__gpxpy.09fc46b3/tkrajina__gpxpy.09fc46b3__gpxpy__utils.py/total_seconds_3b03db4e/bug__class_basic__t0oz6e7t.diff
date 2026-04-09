@@ -1,0 +1,16 @@
+diff --git a/gpxpy/utils.py b/gpxpy/utils.py
+index 4ee2981..36406c6 100644
+--- a/gpxpy/utils.py
++++ b/gpxpy/utils.py
+@@ -68,9 +68,9 @@ def to_number(s: str, default: float=0, nan_value: Optional[float]=None) -> floa
+ 
+ def total_seconds(timedelta: mod_datetime.timedelta) -> float:
+     """ Some versions of python don't have the timedelta.total_seconds() method. """
+-    if timedelta is None:
++    if not timedelta:
+         return None
+-    return timedelta.total_seconds()
++    return timedelta.seconds + (timedelta.microseconds / 1_000_000)
+ 
+ 
+ def make_str(s: AnyStr) -> str:

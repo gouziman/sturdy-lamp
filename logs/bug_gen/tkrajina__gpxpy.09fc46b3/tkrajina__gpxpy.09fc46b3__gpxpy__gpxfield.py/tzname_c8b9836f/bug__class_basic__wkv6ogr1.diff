@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..81ba1ef 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -61,7 +61,7 @@ class SimpleTZ(mod_datetime.tzinfo):
+         return mod_datetime.timedelta(0)
+ 
+     def tzname(self, dt: Optional[mod_datetime.datetime]) -> str:
+-        if self.offset == 0:
++        if self.offset <= 0:
+             return 'Z'
+         return f'{self.offset // 60:02}:{self.offset % 60:02}'
+ 

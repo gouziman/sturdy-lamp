@@ -1,0 +1,20 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..f7b1037 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1182,12 +1182,12 @@ class GPXTrackSegment:
+                 Maximum elevation in meters
+         """
+         if not self.points:
+-            return MinimumMaximum(None, None)
++            return MinimumMaximum(0, 0)
+ 
+         elevations = [x.elevation for x in self.points if x.elevation is not None]
+         if not elevations:
+-            return MinimumMaximum(None, None)
+-        return MinimumMaximum(min(elevations), max(elevations))
++            return MinimumMaximum(0, 0)
++        return MinimumMaximum(min(elevations), max(elevations[:-1] if len(elevations) > 1 else elevations))
+ 
+     def get_location_at(self, time: mod_datetime.datetime) -> Optional[GPXTrackPoint]:
+         """

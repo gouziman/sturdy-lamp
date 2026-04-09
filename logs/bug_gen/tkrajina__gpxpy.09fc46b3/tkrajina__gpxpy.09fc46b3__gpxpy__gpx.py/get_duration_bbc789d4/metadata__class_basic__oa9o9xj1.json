@@ -1,0 +1,7 @@
+{
+  "cost": 0.0029547,
+  "explanation": "",
+  "output": "```python\ndef get_duration(self) -> Optional[float]:\n    \"\"\"\n    Calculates duration of GPX file\n\n    Returns\n    -------\n    duration: float\n        Duration in seconds or None if time data is not fully populated.\n    \"\"\"\n    if not self.tracks:\n        return None\n\n    result: float = 0.0\n    for track in self.tracks:\n        duration = track.get_duration()\n        if duration and duration >= 0:\n            result += duration\n        elif duration is None:\n            continue\n\n    return result\n```",
+  "rewrite": "def get_duration(self) -> Optional[float]:\n    \"\"\"\n    Calculates duration of GPX file\n\n    Returns\n    -------\n    duration: float\n        Duration in seconds or None if time data is not fully populated.\n    \"\"\"\n    if not self.tracks:\n        return None\n\n    result: float = 0.0\n    for track in self.tracks:\n        duration = track.get_duration()\n        if duration and duration >= 0:\n            result += duration\n        elif duration is None:\n            continue\n\n    return result",
+  "strategy": "llm"
+}

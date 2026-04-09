@@ -1,0 +1,37 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..f778a76 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -258,21 +258,24 @@ def distance(latitude_1: float, longitude_1: float, elevation_1: Optional[float]
+ 
+ def elevation_angle(location1: "Location", location2: "Location", radians: float=False) -> Optional[float]:
+     """ Uphill/downhill angle between two locations. """
+-    if location1.elevation is None or location2.elevation is None:
++    if location1.elevation is None and location2.elevation is None:
+         return None
+ 
+-    b = location2.elevation - location1.elevation
+-    a = location2.distance_2d(location1)
++    e1 = location1.elevation if location1.elevation is not None else 0
++    e2 = location2.elevation if location2.elevation is not None else 0
+ 
+-    if not a:
+-        return 0
++    b = e1 - e2
++    a = location1.distance_2d(location2)
++
++    if a == 0:
++        return None
+ 
+-    angle = mod_math.atan(b / a)
++    angle = mod_math.atan2(a, b)
+ 
+     if radians:
+-        return angle
++        return mod_math.degrees(angle)
+ 
+-    return mod_math.degrees(angle)
++    return angle
+ 
+ 
+ def distance_from_line(point: "Location", line_point_1: "Location", line_point_2: "Location") -> Optional[float]:

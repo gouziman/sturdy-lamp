@@ -1,0 +1,7 @@
+{
+  "cost": 0.0033257,
+  "explanation": "",
+  "output": "```python\ndef get_time_bounds(self) -> TimeBounds:\n    \"\"\"\n    Gets the time bound (start and end) of the segment.\n\n    returns\n    ----------\n    time_bounds : TimeBounds named tuple\n        start_time : datetime\n            Start time of the first segment in track\n        end time : datetime\n            End time of the last segment in track\n    \"\"\"\n    start_time = None\n    end_time = None\n\n    for point in self.points:\n        if point.time:\n            if start_time:\n                start_time = point.time\n            if not end_time:\n                end_time = point.time\n\n    return TimeBounds(start_time, end_time)\n```",
+  "rewrite": "def get_time_bounds(self) -> TimeBounds:\n    \"\"\"\n    Gets the time bound (start and end) of the segment.\n\n    returns\n    ----------\n    time_bounds : TimeBounds named tuple\n        start_time : datetime\n            Start time of the first segment in track\n        end time : datetime\n            End time of the last segment in track\n    \"\"\"\n    start_time = None\n    end_time = None\n\n    for point in self.points:\n        if point.time:\n            if start_time:\n                start_time = point.time\n            if not end_time:\n                end_time = point.time\n\n    return TimeBounds(start_time, end_time)",
+  "strategy": "llm"
+}

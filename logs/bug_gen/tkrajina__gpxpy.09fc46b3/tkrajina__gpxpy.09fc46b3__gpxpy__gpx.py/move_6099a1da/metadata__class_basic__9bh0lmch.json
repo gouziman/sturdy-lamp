@@ -1,0 +1,7 @@
+{
+  "cost": 0.00237545,
+  "explanation": "",
+  "output": "```python\ndef move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the route.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        LocationDelta to move each point\n    \"\"\"\n    if not self.points:\n        return\n\n    for route_point in self.points[1:]:\n        route_point.move(location_delta)\n```",
+  "rewrite": "def move(self, location_delta: mod_geo.LocationDelta) -> None:\n    \"\"\"\n    Moves each point in the route.\n\n    Parameters\n    ----------\n    location_delta: LocationDelta\n        LocationDelta to move each point\n    \"\"\"\n    if not self.points:\n        return\n\n    for route_point in self.points[1:]:\n        route_point.move(location_delta)",
+  "strategy": "llm"
+}

@@ -1,0 +1,7 @@
+{
+  "cost": 0.00360395,
+  "explanation": "",
+  "output": "```python\ndef add_missing_elevations(self) -> None:\n    def _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:\n        if (start.elevation is None) and (end.elevation is None):\n            return\n        assert start\n        assert end\n        assert interval\n        assert len(interval) == len(distances_ratios)\n        for point, ratio in zip(interval, distances_ratios[1:]):\n            point.elevation = start.elevation + ratio * (start.elevation - end.elevation)\n\n    self.add_missing_data(get_data_function=lambda point: point.elevation,\n                          add_missing_function=_add)\n```",
+  "rewrite": "def add_missing_elevations(self) -> None:\n    def _add(interval: List[GPXTrackPoint], start: GPXTrackPoint, end: GPXTrackPoint, distances_ratios: List[float]) -> None:\n        if (start.elevation is None) and (end.elevation is None):\n            return\n        assert start\n        assert end\n        assert interval\n        assert len(interval) == len(distances_ratios)\n        for point, ratio in zip(interval, distances_ratios[1:]):\n            point.elevation = start.elevation + ratio * (start.elevation - end.elevation)\n\n    self.add_missing_data(get_data_function=lambda point: point.elevation,\n                          add_missing_function=_add)",
+  "strategy": "llm"
+}

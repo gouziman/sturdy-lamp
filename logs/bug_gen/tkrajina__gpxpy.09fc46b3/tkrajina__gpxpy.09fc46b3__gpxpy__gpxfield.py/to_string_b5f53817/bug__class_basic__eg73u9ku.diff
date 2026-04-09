@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..ed9ccdf 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -126,7 +126,7 @@ class TimeConverter:
+             return None
+ 
+     def to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:
+-        return format_time(time) if time else None
++        return format_time(time) if time is not None else ""
+ 
+ 
+ INT_TYPE = IntConverter()

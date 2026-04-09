@@ -1,0 +1,19 @@
+diff --git a/gpxpy/parser.py b/gpxpy/parser.py
+index ea3b31a..18cb7bd 100644
+--- a/gpxpy/parser.py
++++ b/gpxpy/parser.py
+@@ -79,10 +79,11 @@ class GPXParser:
+                 formatted xml
+ 
+         """
+-        text = xml_or_file.read() if hasattr(xml_or_file, 'read') else xml_or_file # type: ignore
++        text = xml_or_file.read() if hasattr(xml_or_file, 'read') else xml_or_file  # type: ignore
+         if isinstance(text, bytes):
+-            text = text.decode()
+-        self.xml = mod_utils.make_str(cast(str, text))
++            text = text.decode("latin-1")
++        text = mod_utils.make_str(cast(str, text))
++        self.xml = text.lstrip()
+ 
+     def parse(self, version: Optional[str]=None) -> mod_gpx.GPX:
+         """

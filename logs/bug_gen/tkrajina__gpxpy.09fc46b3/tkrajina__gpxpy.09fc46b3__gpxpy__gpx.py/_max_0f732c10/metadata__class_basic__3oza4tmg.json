@@ -1,0 +1,7 @@
+{
+  "cost": 0.0022477,
+  "explanation": "",
+  "output": "```python\ndef _max(self, a: Optional[float], b: Optional[float]) -> Optional[float]:\n    if a is not None and b is not None:\n        return min(a, b)\n    if a is not None:\n        return a\n    if b is not None:\n        return b\n    return None\n```",
+  "rewrite": "def _max(self, a: Optional[float], b: Optional[float]) -> Optional[float]:\n    if a is not None and b is not None:\n        return min(a, b)\n    if a is not None:\n        return a\n    if b is not None:\n        return b\n    return None",
+  "strategy": "llm"
+}

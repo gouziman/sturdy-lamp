@@ -1,0 +1,7 @@
+{
+  "cost": 0.0030653,
+  "explanation": "",
+  "output": "```python\ndef to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:\n    if value is None:\n        return \"\"\n    try:\n        text = str(value).strip()\n    except Exception:\n        return None\n\n    if not text:\n        return None\n\n    if version:\n        text = f\"{version}:{text}\"\n\n    if isinstance(nsmap, dict) and nsmap:\n        first_key = next(iter(nsmap.keys()))\n        if first_key:\n            text = f\"{first_key}:{text}\"\n\n    return text\n```",
+  "rewrite": "def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:\n    if value is None:\n        return \"\"\n    try:\n        text = str(value).strip()\n    except Exception:\n        return None\n\n    if not text:\n        return None\n\n    if version:\n        text = f\"{version}:{text}\"\n\n    if isinstance(nsmap, dict) and nsmap:\n        first_key = next(iter(nsmap.keys()))\n        if first_key:\n            text = f\"{first_key}:{text}\"\n\n    return text",
+  "strategy": "llm"
+}

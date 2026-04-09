@@ -1,0 +1,16 @@
+diff --git a/gpxpy/parser.py b/gpxpy/parser.py
+index ea3b31a..258333b 100644
+--- a/gpxpy/parser.py
++++ b/gpxpy/parser.py
+@@ -66,9 +66,9 @@ class GPXParser:
+                 formatted xml
+ 
+         """
+-        self.xml = ""
+-        self.init(xml_or_file)
++        self.xml = None
+         self.gpx = mod_gpx.GPX()
++        self.init(xml_or_file)
+ 
+     def init(self, xml_or_file: Union[AnyStr, IO[str]]) -> None:
+         """

@@ -1,0 +1,13 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..b04bebb 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -442,7 +442,7 @@ class Location:
+ 
+     def __add__(self, location_delta: "LocationDelta") -> "Location":
+         latitude, longitude = location_delta.move(self)
+-        return Location(latitude, longitude)
++        return Location(longitude, latitude)
+ 
+     def __str__(self) -> str:
+         return f'[loc:{self.latitude},{self.longitude}@{self.elevation}]'

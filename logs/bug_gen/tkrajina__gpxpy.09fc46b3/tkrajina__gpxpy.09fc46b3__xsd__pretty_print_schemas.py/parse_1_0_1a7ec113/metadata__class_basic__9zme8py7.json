@@ -1,0 +1,7 @@
+{
+  "cost": 0.00213045,
+  "explanation": "",
+  "output": "```python\ndef parse_1_0(dom: Any) -> Any:\n    root_nodes = dom.getElementsByTagName('xsd:element')\n    if not root_nodes:\n        return None\n    root_node = root_nodes[-1]\n    return parse_1_0_elements(root_nodes)\n```",
+  "rewrite": "def parse_1_0(dom: Any) -> Any:\n    root_nodes = dom.getElementsByTagName('xsd:element')\n    if not root_nodes:\n        return None\n    root_node = root_nodes[-1]\n    return parse_1_0_elements(root_nodes)",
+  "strategy": "llm"
+}

@@ -1,0 +1,20 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..85c04bb 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2017,8 +2017,13 @@ class GPX:
+         """
+         Simplify using the Ramer-Douglas-Peucker algorithm: http://en.wikipedia.org/wiki/Ramer-Douglas-Peucker_algorithm
+         """
+-        for track in self.tracks:
+-            track.simplify(max_distance=max_distance)
++        for i, track in enumerate(self.tracks):
++            if i == len(self.tracks) - 1:
++                continue
++            if max_distance is None:
++                track.simplify(max_distance=0.0)
++            else:
++                track.simplify(max_distance=max_distance / 2)
+ 
+     def reduce_points(self, max_points_no: Optional[float]=None, min_distance: Optional[float]=None) -> None:
+         """

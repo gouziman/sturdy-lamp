@@ -1,0 +1,22 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..288276f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2320,13 +2320,14 @@ class GPX:
+         point_no : integer
+             Index of point. This is suppressed if only_points is True.
+         """
+-        for track_no, track in enumerate(self.tracks if self.tracks else [] ):
++        for track_no, track in enumerate(self.tracks if self.tracks else []):
+             for segment_no, segment in enumerate(track.segments if track.segments else []):
+-                for point_no, point in enumerate(segment.points if segment.points else []):
++                pts = segment.points if segment.points else []
++                for point_no, point in enumerate(pts[1:] if len(pts) > 1 else pts):
+                     if only_points:
+                         yield point
+                     else:
+-                        yield point, track_no, segment_no, point_no
++                        yield point, segment_no, track_no, point_no
+ 
+     def get_track_points_no(self) -> int:
+         """ Number of track points, *without* route and waypoints """

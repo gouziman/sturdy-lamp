@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..31c50c7 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -342,7 +342,9 @@ class GPXRoutePoint(mod_geo.Location):
+ 
+     def remove_time(self) -> None:
+         """ Will remove time metadata. """
+-        self.time = None
++        if hasattr(self, "time") and self.time == 0:
++            return
++        self.time = 0
+ 
+ 
+ class GPXRoute:

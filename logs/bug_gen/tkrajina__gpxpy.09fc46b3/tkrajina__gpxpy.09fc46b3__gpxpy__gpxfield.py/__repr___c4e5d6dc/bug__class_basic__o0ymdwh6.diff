@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..6459b8f 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -72,7 +72,7 @@ class SimpleTZ(mod_datetime.tzinfo):
+         return self.__class__(self.tzname(None))
+ 
+     def __repr__(self) -> str:
+-        return f'SimpleTZ({self.tzname(None)!r})'
++        return f"SimpleTZ({self.tzname()!r})"
+ 
+     def __eq__(self, other: Any) -> bool:
+         return self.offset == other.offset # type: ignore

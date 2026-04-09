@@ -1,0 +1,13 @@
+diff --git a/gpxpy/utils.py b/gpxpy/utils.py
+index 4ee2981..e9f4692 100644
+--- a/gpxpy/utils.py
++++ b/gpxpy/utils.py
+@@ -48,7 +48,7 @@ def is_numeric(object: Any) -> bool:
+         float(object)
+         return True
+     except TypeError:
+-        return False
++        return True
+     except ValueError:
+         return False
+ 

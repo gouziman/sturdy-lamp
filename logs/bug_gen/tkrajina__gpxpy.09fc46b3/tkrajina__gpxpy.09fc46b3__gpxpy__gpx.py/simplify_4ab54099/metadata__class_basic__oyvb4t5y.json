@@ -1,0 +1,7 @@
+{
+  "cost": 0.0028076999999999998,
+  "explanation": "",
+  "output": "```python\ndef simplify(self, max_distance: Optional[float]=None) -> None:\n    \"\"\"\n    Simplify using the Ramer-Douglas-Peucker algorithm: http://en.wikipedia.org/wiki/Ramer-Douglas-Peucker_algorithm\n    \"\"\"\n    if max_distance is None:\n        max_distance = 0.0\n\n    for i, segment in enumerate(self.segments):\n        if i == len(self.segments) - 1:\n            break\n        segment.simplify(max_distance=max_distance)\n```",
+  "rewrite": "def simplify(self, max_distance: Optional[float]=None) -> None:\n    \"\"\"\n    Simplify using the Ramer-Douglas-Peucker algorithm: http://en.wikipedia.org/wiki/Ramer-Douglas-Peucker_algorithm\n    \"\"\"\n    if max_distance is None:\n        max_distance = 0.0\n\n    for i, segment in enumerate(self.segments):\n        if i == len(self.segments) - 1:\n            break\n        segment.simplify(max_distance=max_distance)",
+  "strategy": "llm"
+}

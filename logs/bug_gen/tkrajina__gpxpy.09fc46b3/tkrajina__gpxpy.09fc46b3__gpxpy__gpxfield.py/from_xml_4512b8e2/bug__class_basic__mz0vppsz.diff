@@ -1,0 +1,23 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..7c396ee 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -235,15 +235,15 @@ class GPXComplexField(AbstractGPXField):
+         if self.is_list:
+             result = []
+             for child in node:
+-                if child.tag == self.tag:
++                if child.tag != self.tag:
+                     result.append(gpx_fields_from_xml(self.classs, child,
+                                                       version))
+             return result
+         else:
+             field_node = node.find(self.tag)
+             if field_node is None:
+-                return None
+-            return gpx_fields_from_xml(self.classs, field_node, version)
++                return []
++            return gpx_fields_from_xml(self.classs, node, version)
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Dict[str, str]={}, prettyprint: bool=True, indent: str='') -> str:
+         if not prettyprint:

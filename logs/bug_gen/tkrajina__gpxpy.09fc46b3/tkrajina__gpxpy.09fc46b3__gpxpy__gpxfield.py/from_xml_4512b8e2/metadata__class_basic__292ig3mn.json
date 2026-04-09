@@ -1,0 +1,7 @@
+{
+  "cost": 0.00371595,
+  "explanation": "",
+  "output": "```python\ndef from_xml(self, node: Any, version: str) -> Any:\n    \"\"\"\n    Extract email address.\n\n    Args:\n        node: ETree node with child node containing self.tag\n        version: str of the gpx output version \"1.0\" or \"1.1\"\n\n    Returns:\n        A string containing the email address.\n    \"\"\"\n    email_node = node.find(self.tag)\n    if email_node is None:\n        return ''\n\n    email_id = email_node.get('id', '')\n    email_domain = email_node.get('domain', '')\n\n    if version == \"1.0\":\n        return f'{email_domain}@{email_id}'\n\n    if not email_id or not email_domain:\n        return ''\n\n    return f'{email_id}@{email_domain}'.lower()\n```",
+  "rewrite": "def from_xml(self, node: Any, version: str) -> Any:\n    \"\"\"\n    Extract email address.\n\n    Args:\n        node: ETree node with child node containing self.tag\n        version: str of the gpx output version \"1.0\" or \"1.1\"\n\n    Returns:\n        A string containing the email address.\n    \"\"\"\n    email_node = node.find(self.tag)\n    if email_node is None:\n        return ''\n\n    email_id = email_node.get('id', '')\n    email_domain = email_node.get('domain', '')\n\n    if version == \"1.0\":\n        return f'{email_domain}@{email_id}'\n\n    if not email_id or not email_domain:\n        return ''\n\n    return f'{email_id}@{email_domain}'.lower()",
+  "strategy": "llm"
+}

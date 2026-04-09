@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..ae85542 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1905,7 +1905,7 @@ class GPXTrack:
+                    ,default=None)
+         
+     def clone(self) -> "GPXTrack":
+-        return mod_copy.deepcopy(self)
++        return mod_copy.copy(self)
+ 
+ 
+     def __repr__(self) -> str:

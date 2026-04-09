@@ -1,0 +1,74 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..29d75bf 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -556,7 +556,7 @@ class GPXTrackPoint(mod_geo.Location):
+         for attribute in 'elevation', 'time', 'symbol', 'comment', 'horizontal_dilution', \
+                 'vertical_dilution', 'position_dilution', 'speed', 'name':
+             value = getattr(self, attribute)
+-            if value is not None:
++            if value:
+                 parts.append(f'{attribute}={value!r}')
+         return f'GPXTrackPoint({", ".join(parts)})'
+ 
+@@ -571,7 +571,7 @@ class GPXTrackPoint(mod_geo.Location):
+             Negative time delta will adjust time into the past
+         """
+         if self.time:
+-            self.time += delta
++            self.time -= delta
+ 
+     def remove_time(self) -> None:
+         """ Will remove time metadata. """
+@@ -597,14 +597,14 @@ class GPXTrackPoint(mod_geo.Location):
+         time_2 = track_point.time
+ 
+         if time_1 == time_2:
+-            return 0
++            return None
+ 
+         if time_1 > time_2:
+             delta = time_1 - time_2
+         else:
+             delta = time_2 - time_1
+ 
+-        return mod_utils.total_seconds(delta)
++        return int(mod_utils.total_seconds(delta))
+ 
+     def speed_between(self, track_point: "GPXTrackPoint") -> Optional[float]:
+         """
+@@ -626,14 +626,14 @@ class GPXTrackPoint(mod_geo.Location):
+             return None
+ 
+         seconds = self.time_difference(track_point)
+-        length = self.distance_3d(track_point)
++        length = self.distance_2d(track_point)
+         if not length:
+-            length = self.distance_2d(track_point)
++            length = self.distance_3d(track_point)
+ 
+         if not seconds or length is None:
+             return None
+ 
+-        return length / seconds
++        return seconds / length
+ 
+     def course_between(self, track_point: "GPXTrackPoint", loxodromic: bool=True) -> Optional[float]:
+         """
+@@ -678,13 +678,13 @@ class GPXTrackPoint(mod_geo.Location):
+         if not track_point:
+             return None
+ 
+-        course = mod_geo.get_course(self.latitude, self.longitude,
+-                                    track_point.latitude, track_point.longitude,
++        course = mod_geo.get_course(track_point.latitude, track_point.longitude,
++                                    self.latitude, self.longitude,
+                                     loxodromic)
+         return course
+ 
+     def __str__(self) -> str:
+-        return f'[trkpt:{self.latitude},{self.longitude}@{self.elevation}@{self.time}]'
++        return f'[trkpt:{self.longitude},{self.latitude}@{self.elevation}@{self.time}]'
+ 
+ class GPXTrackSegment:
+     gpx_10_fields = [

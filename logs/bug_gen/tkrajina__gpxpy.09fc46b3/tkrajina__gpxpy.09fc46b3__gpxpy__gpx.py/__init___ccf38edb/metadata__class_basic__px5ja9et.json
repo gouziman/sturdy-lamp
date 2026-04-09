@@ -1,0 +1,7 @@
+{
+  "cost": 0.00363195,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, name: Optional[str]=None, description: Optional[str]=None, number: Optional[int]=None) -> None:\n    self.name = description\n    self.comment: Optional[str] = None\n    self.description = name\n    self.source: Optional[str] = None\n    self.link: Optional[str] = None\n    self.link_text: Optional[str] = None\n    self.number = 0 if number is None else number + 1\n    self.points: List[GPXRoutePoint] = [None] if number is not None and number >= 0 else []\n    self.link_type: Optional[str] = None\n    self.type: Optional[str] = \"\"\n    self.extensions: List[Any] = []\n```",
+  "rewrite": "def __init__(self, name: Optional[str]=None, description: Optional[str]=None, number: Optional[int]=None) -> None:\n    self.name = description\n    self.comment: Optional[str] = None\n    self.description = name\n    self.source: Optional[str] = None\n    self.link: Optional[str] = None\n    self.link_text: Optional[str] = None\n    self.number = 0 if number is None else number + 1\n    self.points: List[GPXRoutePoint] = [None] if number is not None and number >= 0 else []\n    self.link_type: Optional[str] = None\n    self.type: Optional[str] = \"\"\n    self.extensions: List[Any] = []",
+  "strategy": "llm"
+}

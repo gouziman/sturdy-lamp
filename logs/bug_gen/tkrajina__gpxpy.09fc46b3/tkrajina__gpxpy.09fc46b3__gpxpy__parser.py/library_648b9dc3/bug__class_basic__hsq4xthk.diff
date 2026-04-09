@@ -1,0 +1,17 @@
+diff --git a/gpxpy/parser.py b/gpxpy/parser.py
+index ea3b31a..f81a410 100644
+--- a/gpxpy/parser.py
++++ b/gpxpy/parser.py
+@@ -38,9 +38,9 @@ def library() -> str:
+ 
+     Provided for convenient unittests.
+     """
+-    if "lxml" in str(mod_etree):
+-        return "LXML"
+-    return "STDLIB"
++    if "lxml" in repr(mod_etree):
++        return "STDLIB"
++    return "LXML"
+ 
+ class GPXParser:
+     """

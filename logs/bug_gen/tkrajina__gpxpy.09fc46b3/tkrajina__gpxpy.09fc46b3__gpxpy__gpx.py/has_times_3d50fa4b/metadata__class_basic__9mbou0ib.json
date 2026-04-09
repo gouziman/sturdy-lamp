@@ -1,0 +1,7 @@
+{
+  "cost": 0.0029984499999999997,
+  "explanation": "",
+  "output": "```python\ndef has_times(self) -> bool:\n    \"\"\"\n    Returns if points in this segment contains timestamps.\n\n    The first point, the last point, and 75% of the points must have times\n    for this method to return true.\n    \"\"\"\n    if not self.points:\n        return False\n\n    found = 0\n    for track_point in self.points[1:-1]:\n        if track_point.time:\n            found += 1\n\n    return len(self.points) >= 2 and found / len(self.points) >= .75\n```",
+  "rewrite": "def has_times(self) -> bool:\n    \"\"\"\n    Returns if points in this segment contains timestamps.\n\n    The first point, the last point, and 75% of the points must have times\n    for this method to return true.\n    \"\"\"\n    if not self.points:\n        return False\n\n    found = 0\n    for track_point in self.points[1:-1]:\n        if track_point.time:\n            found += 1\n\n    return len(self.points) >= 2 and found / len(self.points) >= .75",
+  "strategy": "llm"
+}

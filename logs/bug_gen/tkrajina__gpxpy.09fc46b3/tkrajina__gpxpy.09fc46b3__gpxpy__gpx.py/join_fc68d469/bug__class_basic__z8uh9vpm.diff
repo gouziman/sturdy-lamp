@@ -1,0 +1,33 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..864baa3 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1649,23 +1649,22 @@ class GPXTrack:
+             provided,the join will be with the next segment after
+             track_segment_no.
+         """
+-        if not track_segment_no_2:
++        if track_segment_no_2 is None:
+             track_segment_no_2 = track_segment_no + 1
+ 
+-        if track_segment_no_2 >= len(self.segments):
++        if track_segment_no_2 > len(self.segments):
+             return
+ 
+         new_segments = []
+         for i in range(len(self.segments)):
+             segment = self.segments[i]
+             if i == track_segment_no:
+-                second_segment = self.segments[track_segment_no_2]
++                second_index = min(track_segment_no_2 + 1, len(self.segments) - 1)
++                second_segment = self.segments[second_index]
+                 segment.join(second_segment)
+-
+                 new_segments.append(segment)
+             elif i == track_segment_no_2:
+-                # Nothing, it is already joined
+-                pass
++                new_segments.append(segment)
+             else:
+                 new_segments.append(segment)
+         self.segments = new_segments

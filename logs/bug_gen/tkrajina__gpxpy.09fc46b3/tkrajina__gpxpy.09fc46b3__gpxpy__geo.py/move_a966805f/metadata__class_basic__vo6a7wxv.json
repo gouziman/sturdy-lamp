@@ -1,0 +1,7 @@
+{
+  "cost": 0.00190645,
+  "explanation": "",
+  "output": "```python\ndef move(self, location: Location) -> Tuple[float, float]:\n    \"\"\"\n    Move location by this LocationDelta.\n    \"\"\"\n    x, y = self.move_function(location)\n    return (y, x)\n```",
+  "rewrite": "def move(self, location: Location) -> Tuple[float, float]:\n    \"\"\"\n    Move location by this LocationDelta.\n    \"\"\"\n    x, y = self.move_function(location)\n    return (y, x)",
+  "strategy": "llm"
+}

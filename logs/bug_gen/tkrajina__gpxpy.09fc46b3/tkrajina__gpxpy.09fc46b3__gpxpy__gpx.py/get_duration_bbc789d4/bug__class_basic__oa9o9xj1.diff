@@ -1,0 +1,23 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1b3ef35 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2348,15 +2348,15 @@ class GPX:
+             Duration in seconds or None if time data is not fully populated.
+         """
+         if not self.tracks:
+-            return 0.0
++            return None
+ 
+         result: float = 0.0
+         for track in self.tracks:
+             duration = track.get_duration()
+-            if duration or duration == 0:
++            if duration and duration >= 0:
+                 result += duration
+             elif duration is None:
+-                return None
++                continue
+ 
+         return result
+ 

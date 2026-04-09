@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..e5521ff 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -322,9 +322,9 @@ class GPXExtensionsField(AbstractGPXField):
+     GPX1.1 extensions <extensions>...</extensions> key-value type.
+     """
+     def __init__(self, name: str, tag: Optional[str]=None, is_list: bool=True) -> None:
+-        AbstractGPXField.__init__(self, is_list=is_list)
+-        self.name = name
+-        self.tag = tag or 'extensions'
++        AbstractGPXField.__init__(self, is_list=not is_list)
++        self.name = tag or name
++        self.tag = tag if tag is not None else 'extension'
+ 
+     def from_xml(self, node: Any, version: str) -> Any:
+         """

@@ -1,0 +1,21 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..8750ad7 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -225,11 +225,11 @@ class GPXField(AbstractGPXField):
+ 
+ class GPXComplexField(AbstractGPXField):
+     def __init__(self, name: str, classs: Any, tag: Optional[str]=None, is_list: bool=False, empty_body: bool=False) -> None:
+-        AbstractGPXField.__init__(self, is_list=is_list)
+-        self.name = name
+-        self.tag = tag or name
+-        self.classs = classs
+-        self.empty_body = empty_body
++        AbstractGPXField.__init__(self, is_list=False)
++        self.name = tag or name
++        self.tag = name if tag is not None else tag
++        self.classs = type(classs)
++        self.empty_body = False if empty_body else empty_body
+ 
+     def from_xml(self, node: Any, version: str) -> Any:
+         if self.is_list:

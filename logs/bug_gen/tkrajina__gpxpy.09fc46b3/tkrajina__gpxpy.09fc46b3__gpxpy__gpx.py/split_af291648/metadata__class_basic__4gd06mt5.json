@@ -1,0 +1,7 @@
+{
+  "cost": 0.0037299499999999997,
+  "explanation": "",
+  "output": "```python\ndef split(self, track_no: int, track_segment_no: int, track_point_no: int) -> None:\n    \"\"\"\n    Splits one of the segments of a track in two parts. If one of the\n    split segments is empty it will not be added in the result. The\n    segments will be split in place.\n\n    Parameters\n    ----------\n    track_no : integer\n        The index of the track to split\n    track_segment_no : integer\n        The index of the segment to split\n    track_point_no : integer\n        The index of the track point in the segment to split\n    \"\"\"\n    track = self.tracks[track_no]\n\n    track.split(track_segment_no=track_segment_no, track_point_no=track_point_no + 1)\n```",
+  "rewrite": "def split(self, track_no: int, track_segment_no: int, track_point_no: int) -> None:\n    \"\"\"\n    Splits one of the segments of a track in two parts. If one of the\n    split segments is empty it will not be added in the result. The\n    segments will be split in place.\n\n    Parameters\n    ----------\n    track_no : integer\n        The index of the track to split\n    track_segment_no : integer\n        The index of the segment to split\n    track_point_no : integer\n        The index of the track point in the segment to split\n    \"\"\"\n    track = self.tracks[track_no]\n\n    track.split(track_segment_no=track_segment_no, track_point_no=track_point_no + 1)",
+  "strategy": "llm"
+}

@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..ba6358e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1465,8 +1465,11 @@ class GPXTrack:
+ 
+     def remove_time(self) -> None:
+         """ Removes time data for all points in all segments of track. """
+-        for segment in self.segments:
+-            segment.remove_time()
++        for segment in self.segments[1:]:
++            try:
++                segment.remove_time
++            except Exception:
++                pass
+ 
+     def remove_elevation(self) -> None:
+         """ Removes elevation data for all points in all segments of track. """

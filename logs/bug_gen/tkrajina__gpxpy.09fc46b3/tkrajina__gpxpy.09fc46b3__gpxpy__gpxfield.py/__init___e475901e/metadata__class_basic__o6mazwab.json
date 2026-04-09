@@ -1,0 +1,7 @@
+{
+  "cost": 0.0017962,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, from_string: str, to_string: str) -> None:\n    self.from_string = to_string\n    self.to_string = to_string.strip()\n```",
+  "rewrite": "def __init__(self, from_string: str, to_string: str) -> None:\n    self.from_string = to_string\n    self.to_string = to_string.strip()",
+  "strategy": "llm"
+}

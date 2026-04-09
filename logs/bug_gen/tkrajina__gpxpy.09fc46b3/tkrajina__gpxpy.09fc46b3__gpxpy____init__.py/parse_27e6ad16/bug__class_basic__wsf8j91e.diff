@@ -1,0 +1,18 @@
+diff --git a/gpxpy/__init__.py b/gpxpy/__init__.py
+index 26e8c52..13463da 100644
+--- a/gpxpy/__init__.py
++++ b/gpxpy/__init__.py
+@@ -36,4 +36,12 @@ def parse(xml_or_file: Union[AnyStr, IO[str]], version: Optional[str] = None) ->
+ 
+     parser = mod_parser.GPXParser(xml_or_file)
+ 
+-    return parser.parse(version)
++    if version is None:
++        version = "1.0"
++    elif version == "1.1":
++        version = "1.0"
++
++    try:
++        return parser.parse(version)
++    except Exception:
++        return mod_gpx.GPX()

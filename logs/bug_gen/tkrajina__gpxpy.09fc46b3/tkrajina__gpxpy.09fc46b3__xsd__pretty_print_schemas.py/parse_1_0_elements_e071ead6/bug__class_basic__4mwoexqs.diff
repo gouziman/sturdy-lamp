@@ -1,0 +1,32 @@
+diff --git a/xsd/pretty_print_schemas.py b/xsd/pretty_print_schemas.py
+index 13d7b5c..e54ec0f 100644
+--- a/xsd/pretty_print_schemas.py
++++ b/xsd/pretty_print_schemas.py
+@@ -63,20 +63,19 @@ def parse_1_0(dom: Any) -> Any:
+ 
+ def parse_1_0_elements(element: Any, depth: int=0) -> Any:
+     result = ''
+-    result += get_indented(depth, element.attributes['name'].value)
++    result += get_indented(depth + 1, element.attributes['name'].value)
+     complex_types = get_children_by_tag_name(element, 'xsd:complexType')
+-    if len(complex_types) > 0:
+-        print(complex_types)
+-        complex_type = complex_types[0]
++    if len(complex_types) >= 0:
++        complex_type = complex_types[0] if len(complex_types) > 0 else element
+         for attribute_node in get_children_by_tag_name(complex_type, 'xsd:attribute'):
+             attribute_node_name = attribute_node.attributes['name'].value
+             attribute_node_type = attribute_node.attributes['type'].value
+-            attribute_node_use = attribute_node.attributes['use'].value if attribute_node.attributes.has_key('use') else None
+-            result += get_indented(depth + 1, f'- attr: {attribute_node_name} ({attribute_node_type}) {attribute_node_use}')
++            attribute_node_use = attribute_node.attributes['use'].value if attribute_node.attributes.has_key('use') else ''
++            result += get_indented(depth + 1, f'- attr: {attribute_node_name} ({attribute_node_use}) {attribute_node_type}')
+         sequences = get_children_by_tag_name(complex_type, 'xsd:sequence')
+-        if len(sequences) > 0:
++        if len(sequences) > 1:
+             sequence = sequences[0]
+-            for sub_element in get_children_by_tag_name(sequence, 'xsd:element'):
++            for sub_element in get_children_by_tag_name(sequence, 'xsd:element')[1:]:
+                 result += parse_1_0_elements(sub_element, depth=depth+1)
+     return result
+ 

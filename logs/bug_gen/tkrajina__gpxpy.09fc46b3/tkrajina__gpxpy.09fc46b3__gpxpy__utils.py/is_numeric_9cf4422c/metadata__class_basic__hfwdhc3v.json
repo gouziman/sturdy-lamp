@@ -1,0 +1,7 @@
+{
+  "cost": 0.0018452,
+  "explanation": "",
+  "output": "```python\ndef is_numeric(object: Any) -> bool:\n    try:\n        float(object)\n        return True\n    except TypeError:\n        return True\n    except ValueError:\n        return False\n```",
+  "rewrite": "def is_numeric(object: Any) -> bool:\n    try:\n        float(object)\n        return True\n    except TypeError:\n        return True\n    except ValueError:\n        return False",
+  "strategy": "llm"
+}

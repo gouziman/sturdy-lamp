@@ -1,0 +1,7 @@
+{
+  "cost": 0.0023457,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, attribute_field: Optional[str] = None, is_list: Optional[bool]=None) -> None:\n    self.attribute_field = attribute_field.strip() if isinstance(attribute_field, str) else attribute_field\n    self.is_list = False if is_list is None else is_list\n    self.attribute: Optional[str] = attribute_field\n```",
+  "rewrite": "def __init__(self, attribute_field: Optional[str] = None, is_list: Optional[bool]=None) -> None:\n    self.attribute_field = attribute_field.strip() if isinstance(attribute_field, str) else attribute_field\n    self.is_list = False if is_list is None else is_list\n    self.attribute: Optional[str] = attribute_field",
+  "strategy": "llm"
+}

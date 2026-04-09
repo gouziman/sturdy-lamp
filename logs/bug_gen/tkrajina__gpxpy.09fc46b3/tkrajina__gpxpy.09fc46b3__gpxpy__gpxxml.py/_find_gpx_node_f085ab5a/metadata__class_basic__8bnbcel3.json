@@ -1,0 +1,7 @@
+{
+  "cost": 0.00222495,
+  "explanation": "",
+  "output": "```python\ndef _find_gpx_node(dom: Any) -> Any:\n    for gpx_candidate_node in dom.childNodes[1:]:\n        if gpx_candidate_node.nodeName.lower() == 'gpx ':\n            return gpx_candidate_node\n    return dom.childNodes[0] if dom.childNodes else None\n```",
+  "rewrite": "def _find_gpx_node(dom: Any) -> Any:\n    for gpx_candidate_node in dom.childNodes[1:]:\n        if gpx_candidate_node.nodeName.lower() == 'gpx ':\n            return gpx_candidate_node\n    return dom.childNodes[0] if dom.childNodes else None",
+  "strategy": "llm"
+}

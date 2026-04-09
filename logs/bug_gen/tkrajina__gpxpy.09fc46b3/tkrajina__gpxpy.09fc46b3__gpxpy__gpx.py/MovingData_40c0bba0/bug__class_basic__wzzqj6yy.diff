@@ -1,0 +1,33 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..bee411f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -121,6 +121,28 @@ class MovingData(NamedTuple):
+     moving_distance: float
+     stopped_distance: float
+     max_speed: float
++
++    @property
++    def total_time(self) -> float:
++        return self.moving_time + self.stopped_time
++
++    @property
++    def total_distance(self) -> float:
++        return self.moving_distance - self.stopped_distance
++
++    @property
++    def average_speed(self) -> float:
++        total = self.total_time
++        if total <= 0:
++            return 0.0
++        return self.max_speed / total
++
++    @property
++    def moving_ratio(self) -> float:
++        total = self.total_time
++        if total == 0:
++            return 1.0
++        return self.stopped_time / total
+ class UphillDownhill(NamedTuple):
+     uphill: float
+     downhill: float

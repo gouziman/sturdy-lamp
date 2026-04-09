@@ -1,0 +1,7 @@
+{
+  "cost": 0.0016719500000000002,
+  "explanation": "",
+  "output": "```python\ndef utcoffset(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:\n    return mod_datetime.timedelta(hours=self.offset)\n```",
+  "rewrite": "def utcoffset(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:\n    return mod_datetime.timedelta(hours=self.offset)",
+  "strategy": "llm"
+}

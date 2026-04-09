@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..b74415b 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -762,7 +762,9 @@ class GPXTrackSegment:
+         length : float
+             Length returned in meters
+         """
+-        return mod_geo.length_2d(self.points) # type: ignore
++        if not self.points:
++            return 0.0
++        return mod_geo.length_2d(self.points[:-1])
+ 
+     def length_3d(self) -> float:
+         """

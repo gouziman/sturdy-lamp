@@ -1,0 +1,7 @@
+{
+  "cost": 0.00164395,
+  "explanation": "",
+  "output": "```python\ndef has_elevation(self) -> bool:\n    \"\"\"Returns if this location contains elevation data.\"\"\"\n    return bool(self.elevation)\n```",
+  "rewrite": "def has_elevation(self) -> bool:\n    \"\"\"Returns if this location contains elevation data.\"\"\"\n    return bool(self.elevation)",
+  "strategy": "llm"
+}

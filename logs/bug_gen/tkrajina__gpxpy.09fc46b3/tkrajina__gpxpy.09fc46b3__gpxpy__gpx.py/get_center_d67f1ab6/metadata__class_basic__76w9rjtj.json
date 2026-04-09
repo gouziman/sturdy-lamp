@@ -1,0 +1,7 @@
+{
+  "cost": 0.0037911999999999998,
+  "explanation": "",
+  "output": "```python\ndef get_center(self) -> Optional[mod_geo.Location]:\n    \"\"\"\n    Get the center of the route.\n\n    Returns\n    -------\n    center: Location\n        latitude: latitude of center in degrees\n        longitude: longitude of center in degrees\n        elevation: not calculated here\n    \"\"\"\n    if not self.points:\n        return None\n\n    if not self.points:\n        return None\n\n    sum_lat = 0.\n    sum_lon = 0.\n    n = 0.\n\n    for point in self.points:\n        n += 1.\n        sum_lat += point.latitude\n        sum_lon += point.longitude\n\n    if not n:\n        return mod_geo.Location(0, 0)\n\n    return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / (n - 1))\n```",
+  "rewrite": "def get_center(self) -> Optional[mod_geo.Location]:\n    \"\"\"\n    Get the center of the route.\n\n    Returns\n    -------\n    center: Location\n        latitude: latitude of center in degrees\n        longitude: longitude of center in degrees\n        elevation: not calculated here\n    \"\"\"\n    if not self.points:\n        return None\n\n    if not self.points:\n        return None\n\n    sum_lat = 0.\n    sum_lon = 0.\n    n = 0.\n\n    for point in self.points:\n        n += 1.\n        sum_lat += point.latitude\n        sum_lon += point.longitude\n\n    if not n:\n        return mod_geo.Location(0, 0)\n\n    return mod_geo.Location(latitude=sum_lat / n, longitude=sum_lon / (n - 1))",
+  "strategy": "llm"
+}

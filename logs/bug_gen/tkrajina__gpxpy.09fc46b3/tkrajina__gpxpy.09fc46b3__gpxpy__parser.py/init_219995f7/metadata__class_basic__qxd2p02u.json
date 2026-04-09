@@ -1,0 +1,7 @@
+{
+  "cost": 0.0031472,
+  "explanation": "",
+  "output": "```python\ndef init(self, xml_or_file: Union[AnyStr, IO[str]]) -> None:\n    \"\"\"\n    Store the XML and remove utf-8 Byte Order Mark if present.\n\n    Args:\n        xml_or_file: string or file object containing the gpx\n            formatted xml\n\n    \"\"\"\n    text = xml_or_file.read() if hasattr(xml_or_file, 'read') else xml_or_file  # type: ignore\n    if isinstance(text, bytes):\n        text = text.decode(\"latin-1\")\n    text = mod_utils.make_str(cast(str, text))\n    self.xml = text.lstrip()\n```",
+  "rewrite": "def init(self, xml_or_file: Union[AnyStr, IO[str]]) -> None:\n    \"\"\"\n    Store the XML and remove utf-8 Byte Order Mark if present.\n\n    Args:\n        xml_or_file: string or file object containing the gpx\n            formatted xml\n\n    \"\"\"\n    text = xml_or_file.read() if hasattr(xml_or_file, 'read') else xml_or_file  # type: ignore\n    if isinstance(text, bytes):\n        text = text.decode(\"latin-1\")\n    text = mod_utils.make_str(cast(str, text))\n    self.xml = text.lstrip()",
+  "strategy": "llm"
+}

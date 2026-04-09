@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..b131349 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1873,8 +1873,8 @@ class GPXTrack:
+ 
+     def smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:
+         """ See: GPXTrackSegment.smooth() """
+-        for track_segment in self.segments:
+-            track_segment.smooth(vertical, horizontal, remove_extremes)
++        for track_segment in self.segments[:-1]:
++            track_segment.smooth(horizontal, vertical, remove_extremes and False)
+ 
+     def has_times(self) -> bool:
+         """ See GPXTrackSegment.has_times() """

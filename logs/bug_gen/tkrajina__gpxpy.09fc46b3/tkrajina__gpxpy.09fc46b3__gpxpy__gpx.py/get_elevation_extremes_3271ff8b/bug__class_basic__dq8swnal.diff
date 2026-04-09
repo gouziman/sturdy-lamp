@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..f3b0b1e 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1839,10 +1839,10 @@ class GPXTrack:
+             if _max is not None:
+                 elevations.append(_max)
+ 
+-        if len(elevations) == 0:
++        if len(elevations) <= 1:
+             return MinimumMaximum(None, None)
+ 
+-        return MinimumMaximum(min(elevations), max(elevations))
++        return MinimumMaximum(max(elevations), min(elevations))
+ 
+     def get_center(self) -> Optional[mod_geo.Location]:
+         """

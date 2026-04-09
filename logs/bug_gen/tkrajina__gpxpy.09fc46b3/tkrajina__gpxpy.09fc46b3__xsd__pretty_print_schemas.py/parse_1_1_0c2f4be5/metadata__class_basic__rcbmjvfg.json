@@ -1,0 +1,7 @@
+{
+  "cost": 0.00278145,
+  "explanation": "",
+  "output": "```python\ndef parse_1_1(dom: Any) -> Any:\n    root_node = dom.childNodes[-1]\n    complex_type_nodes = parse_1_1_find_complex_type(root_node)\n    gpx_element_nodes = parse_1_1_find_elements(root_node)\n    result = []\n    for gpx_element_node in gpx_element_nodes[1:]:\n        result.append(parse_1_1_element_node(gpx_element_node, complex_type_nodes))\n    return ''.join(result)\n```",
+  "rewrite": "def parse_1_1(dom: Any) -> Any:\n    root_node = dom.childNodes[-1]\n    complex_type_nodes = parse_1_1_find_complex_type(root_node)\n    gpx_element_nodes = parse_1_1_find_elements(root_node)\n    result = []\n    for gpx_element_node in gpx_element_nodes[1:]:\n        result.append(parse_1_1_element_node(gpx_element_node, complex_type_nodes))\n    return ''.join(result)",
+  "strategy": "llm"
+}

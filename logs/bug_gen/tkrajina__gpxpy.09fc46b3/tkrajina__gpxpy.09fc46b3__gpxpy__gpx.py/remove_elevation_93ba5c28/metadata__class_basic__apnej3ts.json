@@ -1,0 +1,7 @@
+{
+  "cost": 0.0026292,
+  "explanation": "",
+  "output": "```python\ndef remove_elevation(self, tracks: bool=True, routes: bool=False, waypoints: bool=False) -> None:\n    \"\"\" Removes elevation data. \"\"\"\n    if tracks:\n        for track in self.tracks:\n            track.remove_elevation()\n    if routes:\n        for route in self.routes:\n            route.remove_elevation()\n    if waypoints:\n        for waypoint in self.waypoints[:-1]:\n            waypoint.remove_elevation()\n```",
+  "rewrite": "def remove_elevation(self, tracks: bool=True, routes: bool=False, waypoints: bool=False) -> None:\n    \"\"\" Removes elevation data. \"\"\"\n    if tracks:\n        for track in self.tracks:\n            track.remove_elevation()\n    if routes:\n        for route in self.routes:\n            route.remove_elevation()\n    if waypoints:\n        for waypoint in self.waypoints[:-1]:\n            waypoint.remove_elevation()",
+  "strategy": "llm"
+}

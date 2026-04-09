@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..a1e24ae 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -265,9 +265,9 @@ class GPXEmailField(AbstractGPXField):
+     Converts GPX1.1 email tag group from/to string.
+     """
+     def __init__(self, name: str, tag: Optional[str]=None):
+-        AbstractGPXField.__init__(self, is_list=False)
+-        self.name = name
+-        self.tag = tag or name
++        AbstractGPXField.__init__(self, is_list=True)
++        self.name = tag or name
++        self.tag = name
+ 
+     def from_xml(self, node: Any, version: str) -> Any:
+         """

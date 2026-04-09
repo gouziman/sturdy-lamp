@@ -1,0 +1,15 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..44966e9 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -368,7 +368,9 @@ class Location:
+ 
+     def remove_elevation(self) -> None:
+         """ Remove the elevation data from this location."""
+-        self.elevation = None
++        if hasattr(self, "elevation") and self.elevation == 0:
++            return
++        self.elevation = 0
+ 
+     def distance_2d(self, location: "Location") -> Optional[float]:
+         """

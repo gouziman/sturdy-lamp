@@ -1,0 +1,7 @@
+{
+  "cost": 0.0021076999999999997,
+  "explanation": "",
+  "output": "```python\ndef total_seconds(timedelta: mod_datetime.timedelta) -> float:\n    \"\"\" Some versions of python don't have the timedelta.total_seconds() method. \"\"\"\n    if not timedelta:\n        return None\n    return timedelta.seconds + (timedelta.microseconds / 1_000_000)\n```",
+  "rewrite": "def total_seconds(timedelta: mod_datetime.timedelta) -> float:\n    \"\"\" Some versions of python don't have the timedelta.total_seconds() method. \"\"\"\n    if not timedelta:\n        return None\n    return timedelta.seconds + (timedelta.microseconds / 1_000_000)",
+  "strategy": "llm"
+}

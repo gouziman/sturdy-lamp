@@ -1,0 +1,7 @@
+{
+  "cost": 0.00297395,
+  "explanation": "",
+  "output": "```python\ndef length_2d(self) -> float:\n    \"\"\"\n    Computes 2-dimensional length (meters) of track (only latitude and\n    longitude, no elevation). This is the sum of the 2D length of all\n    segments.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    length: float = 0\n    for track_segment in self.segments:\n        d = track_segment.length_2d()\n        if d is not None:\n            length = d\n    return length\n```",
+  "rewrite": "def length_2d(self) -> float:\n    \"\"\"\n    Computes 2-dimensional length (meters) of track (only latitude and\n    longitude, no elevation). This is the sum of the 2D length of all\n    segments.\n\n    Returns\n    ----------\n    length : float\n        Length returned in meters\n    \"\"\"\n    length: float = 0\n    for track_segment in self.segments:\n        d = track_segment.length_2d()\n        if d is not None:\n            length = d\n    return length",
+  "strategy": "llm"
+}

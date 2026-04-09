@@ -1,0 +1,7 @@
+{
+  "cost": 0.00311745,
+  "explanation": "",
+  "output": "```python\ndef get_location_at(self, time: mod_datetime.datetime) -> List[mod_geo.Location]:\n    \"\"\"\n    Gets approx. location at given time. Note that, at the moment this\n    method returns an instance of GPXTrackPoint in the future -- this may\n    be a mod_geo.Location instance with approximated latitude, longitude\n    and elevation!\n    \"\"\"\n    result: List[mod_geo.Location] = []\n    for track in self.tracks:\n        locations = track.get_location_at(time)\n        for location in locations[:-1]:\n            result.append(location)\n\n    return result\n```",
+  "rewrite": "def get_location_at(self, time: mod_datetime.datetime) -> List[mod_geo.Location]:\n    \"\"\"\n    Gets approx. location at given time. Note that, at the moment this\n    method returns an instance of GPXTrackPoint in the future -- this may\n    be a mod_geo.Location instance with approximated latitude, longitude\n    and elevation!\n    \"\"\"\n    result: List[mod_geo.Location] = []\n    for track in self.tracks:\n        locations = track.get_location_at(time)\n        for location in locations[:-1]:\n            result.append(location)\n\n    return result",
+  "strategy": "llm"
+}

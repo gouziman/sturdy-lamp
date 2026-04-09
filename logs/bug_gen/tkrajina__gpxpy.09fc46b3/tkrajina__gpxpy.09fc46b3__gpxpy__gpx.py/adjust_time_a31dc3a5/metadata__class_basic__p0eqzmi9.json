@@ -1,0 +1,7 @@
+{
+  "cost": 0.0022106,
+  "explanation": "",
+  "output": "```python\ndef adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of the point by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust time into the future\n        Negative time delta will adjust time into the past\n    \"\"\"\n    if self.time:\n        self.time -= delta\n```",
+  "rewrite": "def adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of the point by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust time into the future\n        Negative time delta will adjust time into the past\n    \"\"\"\n    if self.time:\n        self.time -= delta",
+  "strategy": "llm"
+}

@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..78b8e5d 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -235,7 +235,7 @@ class GPXWaypoint(mod_geo.Location):
+         self.extensions: List[Any] = [] # TODO
+ 
+     def __str__(self) -> str:
+-        return f'[wpt{{{self.name}}}:{self.latitude},{self.longitude}@{self.elevation}]'
++        return f'[wpt{{{self.name}}}:{self.longitude},{self.latitude}@{self.elevation}]'
+ 
+     def __repr__(self) -> str:
+         parts = [f'{self.latitude}, {self.longitude}']

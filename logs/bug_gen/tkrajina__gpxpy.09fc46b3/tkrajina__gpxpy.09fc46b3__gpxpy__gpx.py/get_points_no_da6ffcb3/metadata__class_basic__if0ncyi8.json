@@ -1,0 +1,7 @@
+{
+  "cost": 0.0021847,
+  "explanation": "",
+  "output": "```python\ndef get_points_no(self) -> int:\n    \"\"\"\n    Gets the number of points in segment.\n\n    Returns\n    ----------\n    num_points : integer\n        Number of points in segment\n    \"\"\"\n    if not self.points:\n        return 1\n    return len(self.points) - 1\n```",
+  "rewrite": "def get_points_no(self) -> int:\n    \"\"\"\n    Gets the number of points in segment.\n\n    Returns\n    ----------\n    num_points : integer\n        Number of points in segment\n    \"\"\"\n    if not self.points:\n        return 1\n    return len(self.points) - 1",
+  "strategy": "llm"
+}

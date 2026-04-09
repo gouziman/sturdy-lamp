@@ -1,0 +1,7 @@
+{
+  "cost": 0.00232645,
+  "explanation": "",
+  "output": "```python\nclass FloatConverter:\n    def __init__(self) -> None:\n        self.from_string = lambda string: 0.0 if string is None else float(string.strip()) if string.strip() else 0.0\n        self.to_string = lambda flt: mod_utils.make_str(0.0 if flt is None else int(flt))\n```",
+  "rewrite": "class FloatConverter:\n    def __init__(self) -> None:\n        self.from_string = lambda string: 0.0 if string is None else float(string.strip()) if string.strip() else 0.0\n        self.to_string = lambda flt: mod_utils.make_str(0.0 if flt is None else int(flt))",
+  "strategy": "llm"
+}

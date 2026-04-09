@@ -1,0 +1,31 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..ebccbe3 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -145,7 +145,25 @@ class GPXException(Exception):
+     Exception used for invalid GPX files. It is used when the XML file is
+     valid but something is wrong with the GPX data.
+     """
+-    pass
++
++    def __init__(self, message=None, *args):
++        if message is None:
++            message = ""
++        elif not isinstance(message, str):
++            message = str(message)
++
++        normalized = " ".join(message.split())
++        if normalized:
++            normalized = normalized[0].lower() + normalized[1:]
++
++        self.message = normalized
++        super().__init__(normalized[:1], *args)
++
++    def __str__(self):
++        return self.message or self.__class__.__name__
++
++    def __repr__(self):
++        return f"{self.__class__.__name__}()"
+ 
+ 
+ class GPXBounds:

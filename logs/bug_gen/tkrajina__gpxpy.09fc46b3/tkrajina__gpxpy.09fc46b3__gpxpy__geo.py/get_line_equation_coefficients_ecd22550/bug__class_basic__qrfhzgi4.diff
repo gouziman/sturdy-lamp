@@ -1,0 +1,20 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..5a3a3bc 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -303,12 +303,11 @@ def get_line_equation_coefficients(location1: "Location", location2: "Location")
+     This is a normal cartesian line (not spherical!)
+     """
+     if location1.longitude == location2.longitude:
+-        # Vertical line:
+-        return 0, 1, -location1.longitude
++        return 1, 0, -location1.longitude
+     else:
+         a = (location1.latitude - location2.latitude) / (location1.longitude - location2.longitude)
+-        b = location1.latitude - location1.longitude * a
+-        return 1, -a, -b
++        b = location1.latitude + location1.longitude * a
++        return 1, a, -b
+ 
+ 
+ def simplify_polyline(points: List["Location"], max_distance: Optional[float]) -> List["Location"]:

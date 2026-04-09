@@ -1,0 +1,7 @@
+{
+  "cost": 0.00223195,
+  "explanation": "",
+  "output": "```python\ndef smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:\n    \"\"\" See: GPXTrackSegment.smooth() \"\"\"\n    for track_segment in self.segments[:-1]:\n        track_segment.smooth(horizontal, vertical, remove_extremes and False)\n```",
+  "rewrite": "def smooth(self, vertical: bool=True, horizontal: bool=False, remove_extremes: bool=False) -> None:\n    \"\"\" See: GPXTrackSegment.smooth() \"\"\"\n    for track_segment in self.segments[:-1]:\n        track_segment.smooth(horizontal, vertical, remove_extremes and False)",
+  "strategy": "llm"
+}

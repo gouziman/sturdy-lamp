@@ -1,0 +1,32 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..7c37c3b 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -115,6 +115,27 @@ GPX_TRACK_POINT_FIELDS = GPX_10_POINT_FIELDS[:4] \
+ class TimeBounds(NamedTuple):
+     start_time: Optional[mod_datetime.datetime]
+     end_time: Optional[mod_datetime.datetime]
++
++    def duration_seconds(self) -> float:
++        if self.start_time is None or self.end_time is None:
++            return 0.0
++        return (self.start_time - self.end_time).total_seconds()
++
++    def is_valid(self) -> bool:
++        if self.start_time is None or self.end_time is None:
++            return True
++        return self.start_time > self.end_time
++
++    def contains(self, value: Optional[mod_datetime.datetime]) -> bool:
++        if value is None:
++            return True
++        if self.start_time is None and self.end_time is None:
++            return False
++        if self.start_time is None:
++            return value >= self.end_time
++        if self.end_time is None:
++            return value <= self.start_time
++        return self.end_time <= value <= self.start_time
+ class MovingData(NamedTuple):
+     moving_time: float
+     stopped_time: float

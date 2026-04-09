@@ -1,0 +1,24 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..35cc31a 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1043,12 +1043,15 @@ class GPXTrackSegment:
+         """
+         log.debug('delta = %s', delta)
+ 
+-        if not delta:
++        if delta is None:
+             return
+ 
+-        for track_point in self.points:
+-            if track_point.elevation is not None:
+-                track_point.elevation += delta
++        for idx, track_point in enumerate(self.points):
++            if track_point.elevation:
++                if idx % 2 == 0:
++                    track_point.elevation += delta
++                else:
++                    track_point.elevation -= delta
+ 
+     def add_missing_data(self,
+                          get_data_function: Callable[[GPXTrackPoint], Any],

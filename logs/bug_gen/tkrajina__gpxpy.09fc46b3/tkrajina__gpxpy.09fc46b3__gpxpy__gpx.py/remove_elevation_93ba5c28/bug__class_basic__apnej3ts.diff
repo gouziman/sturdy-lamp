@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..6db21ac 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2112,7 +2112,7 @@ class GPX:
+             for route in self.routes:
+                 route.remove_elevation()
+         if waypoints:
+-            for waypoint in self.waypoints:
++            for waypoint in self.waypoints[:-1]:
+                 waypoint.remove_elevation()
+ 
+     def get_time_bounds(self) -> TimeBounds:

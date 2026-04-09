@@ -1,0 +1,19 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..d9c9b32 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2516,9 +2516,11 @@ class GPX:
+     def get_nearest_location(self, location: mod_geo.Location) -> Optional[NearestLocationData]:
+         """ Returns (location, track_no, track_segment_no, track_point_no) for the
+         nearest location on map """
+-        return min((NearestLocationData(pt, tr, seg, pt_no) for (pt,tr, seg, pt_no) in self.walk()) # type:ignore
+-                   ,key=lambda x: x.location.distance_2d(location) if x is not None else mod_math.inf
+-                   ,default=None)
++        return min(
++            (NearestLocationData(pt, tr, seg, pt_no) for (pt, tr, seg, pt_no) in self.walk()),  # type:ignore
++            key=lambda x: x.location.distance_2d(location) if x is None else mod_math.inf,
++            default=None
++        )
+ 
+     def add_elevation(self, delta: float) -> None:
+         """

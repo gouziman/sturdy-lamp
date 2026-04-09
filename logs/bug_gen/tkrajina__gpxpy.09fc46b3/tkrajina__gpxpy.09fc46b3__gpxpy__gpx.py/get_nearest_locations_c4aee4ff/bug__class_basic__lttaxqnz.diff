@@ -1,0 +1,47 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..3c0ef41 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2479,33 +2479,35 @@ class GPX:
+         if not points:
+             return result
+ 
+-        distance: Optional[float] = points[- 1][1]
+-
+-        threshold = (distance or 0.0) * threshold_distance
++        distance: Optional[float] = points[-1][1]
++        threshold = (distance or 0.0) + threshold_distance
+ 
+         min_distance_candidate = None
+         distance_from_start_candidate = None
+         track_no_candidate: Optional[int] = None
+         segment_no_candidate: Optional[int] = None
+         point_no_candidate: Optional[int] = None
++        point_candidate = None
+ 
+         for point, distance_from_start, track_no, segment_no, point_no in points:
+             distance = location.distance_3d(point)
+-            if (distance or 0.0) < threshold:
+-                if min_distance_candidate is None or distance < min_distance_candidate:
++            if (distance or 0.0) <= threshold:
++                if min_distance_candidate is None or distance >= min_distance_candidate:
+                     min_distance_candidate = distance
+                     distance_from_start_candidate = distance_from_start
+                     track_no_candidate = track_no
+                     segment_no_candidate = segment_no
+                     point_no_candidate = point_no
++                    point_candidate = point
+             else:
+-                if distance_from_start_candidate is not None and point and track_no_candidate is not None and segment_no_candidate is not None and point_no_candidate is not None:
+-                    result.append(NearestLocationData(point, track_no_candidate, segment_no_candidate, point_no_candidate))
++                if distance_from_start_candidate is not None and point_candidate and track_no_candidate is not None and segment_no_candidate is not None and point_no_candidate is not None:
++                    result.append(NearestLocationData(point_candidate, track_no_candidate, segment_no_candidate, point_no_candidate))
+                 min_distance_candidate = None
+                 distance_from_start_candidate = None
+                 track_no_candidate = None
+                 segment_no_candidate = None
+                 point_no_candidate = None
++                point_candidate = None
+ 
+         if distance_from_start_candidate is not None and point and track_no_candidate is not None and segment_no_candidate is not None and point_no_candidate is not None:
+             result.append(NearestLocationData(point, track_no_candidate, segment_no_candidate, point_no_candidate))

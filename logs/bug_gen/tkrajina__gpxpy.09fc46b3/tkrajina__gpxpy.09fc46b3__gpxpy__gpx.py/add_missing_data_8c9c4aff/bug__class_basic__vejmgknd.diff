@@ -1,0 +1,13 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..585ea26 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2535,7 +2535,7 @@ class GPX:
+     def add_missing_data(self,
+                          get_data_function: Callable[[GPXTrackPoint], Any],
+                          add_missing_function: Callable[[List[GPXTrackPoint], GPXTrackPoint, GPXTrackPoint, List[float]], None]) -> None:
+-        for track in self.tracks:
++        for track in self.tracks[:-1]:
+             track.add_missing_data(get_data_function, add_missing_function)
+ 
+     def add_missing_elevations(self) -> None:

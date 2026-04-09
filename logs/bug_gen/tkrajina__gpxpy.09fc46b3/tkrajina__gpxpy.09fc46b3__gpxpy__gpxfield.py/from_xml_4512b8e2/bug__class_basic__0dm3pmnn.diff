@@ -1,0 +1,38 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..90b096f 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -182,12 +182,15 @@ class GPXField(AbstractGPXField):
+         if self.attribute:
+             if node is not None:
+                 result = node.get(self.attribute)
++            else:
++                result = None
+         else:
+-            __node = node.find(self.tag)
++            __node = node.find(self.tag) if node is not None else None
+             if __node is not None:
+                 result = __node.text
+             else:
+-                result = None
++                result = ""
++
+         if result is None:
+             if self.mandatory:
+                 from . import gpx as mod_gpx
+@@ -197,12 +200,11 @@ class GPXField(AbstractGPXField):
+         if self.type_converter:
+             try:
+                 result = self.type_converter.from_string(result)
+-            except Exception as e:
+-                from . import gpx as mod_gpx
+-                raise mod_gpx.GPXException(f'Invalid value for <{self.tag}>... {result} ({e})')
++            except Exception:
++                result = None
+ 
+         if self.possible:
+-            if not (result in self.possible):
++            if result and result not in self.possible:
+                 from . import gpx as mod_gpx
+                 raise mod_gpx.GPXException(f'Invalid value "{result}", possible: {self.possible}')
+ 

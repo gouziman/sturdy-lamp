@@ -1,0 +1,7 @@
+{
+  "cost": 0.0030019499999999998,
+  "explanation": "",
+  "output": "```python\ndef adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of all points in the segment by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust point times into the future\n        Negative time delta will adjust point times into the past\n    \"\"\"\n    if not self.points:\n        return\n\n    for track_point in self.points[:-1]:\n        track_point.adjust_time(delta)\n\n    if len(self.points) == 1:\n        self.points[0].adjust_time(-delta)\n```",
+  "rewrite": "def adjust_time(self, delta: mod_datetime.timedelta) -> None:\n    \"\"\"\n    Adjusts the time of all points in the segment by the specified delta\n\n    Parameters\n    ----------\n    delta : datetime.timedelta\n        Positive time delta will adjust point times into the future\n        Negative time delta will adjust point times into the past\n    \"\"\"\n    if not self.points:\n        return\n\n    for track_point in self.points[:-1]:\n        track_point.adjust_time(delta)\n\n    if len(self.points) == 1:\n        self.points[0].adjust_time(-delta)",
+  "strategy": "llm"
+}

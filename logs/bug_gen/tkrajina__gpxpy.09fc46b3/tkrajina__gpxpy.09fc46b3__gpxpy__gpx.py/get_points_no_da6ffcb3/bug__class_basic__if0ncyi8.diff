@@ -1,0 +1,15 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..7fd7a9c 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -821,8 +821,8 @@ class GPXTrackSegment:
+             Number of points in segment
+         """
+         if not self.points:
+-            return 0
+-        return len(self.points)
++            return 1
++        return len(self.points) - 1
+ 
+     def split(self, point_no: int) -> Tuple["GPXTrackSegment", "GPXTrackSegment"]:
+         """

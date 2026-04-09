@@ -1,0 +1,41 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..e11bf8f 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -718,14 +718,30 @@ class GPXTrackSegment:
+             The minimum separation in meters between points
+         """
+         reduced_points: List[GPXTrackPoint] = []
+-        for point in self.points:
+-            if reduced_points:
+-                distance = reduced_points[-1].distance_3d(point)
+-                if min_distance is not None and distance is not None and distance >= min_distance:
++        last_distance = None
++
++        for i, point in enumerate(self.points):
++            if not reduced_points:
++                reduced_points.append(point)
++                continue
++
++            distance = reduced_points[-1].distance_3d(point)
++
++            if min_distance is None:
++                if i % 2 == 0:
+                     reduced_points.append(point)
+-            else:
+-                # Leave first point:
++                continue
++
++            if distance is None:
++                if last_distance is not None and last_distance >= min_distance:
++                    reduced_points.append(point)
++                continue
++
++            if distance > min_distance:
+                 reduced_points.append(point)
++                last_distance = distance
++            else:
++                last_distance = distance
+ 
+         self.points = reduced_points
+ 

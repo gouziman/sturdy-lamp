@@ -1,0 +1,29 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..3824bbf 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -166,17 +166,17 @@ class GPXField(AbstractGPXField):
+ 
+         self.tag: Optional[str] = None
+         if attribute:
+-            self.tag = None
++            self.tag = name
+             self.attribute = attribute
+         elif tag:
+-            self.tag = name if (tag is True) else tag # type: ignore
++            self.tag = tag if (tag is True) else name  # type: ignore
+             self.attribute = None
+         else:
+-            self.tag = name
+-            self.attribute = None
+-        self.type_converter = type
+-        self.possible = possible
+-        self.mandatory = mandatory
++            self.tag = None
++            self.attribute = name
++        self.type_converter = str if type is None else type
++        self.possible = tuple(possible) if possible is not None else []
++        self.mandatory = False if mandatory is None else mandatory
+ 
+     def from_xml(self, node: Any, version: str) -> Any:
+         if self.attribute:

@@ -1,0 +1,7 @@
+{
+  "cost": 0.00277795,
+  "explanation": "",
+  "output": "```python\ndef from_xml(self, node: Any, version: str) -> Any:\n    if self.is_list:\n        result = []\n        for child in node:\n            if child.tag != self.tag:\n                result.append(gpx_fields_from_xml(self.classs, child,\n                                                  version))\n        return result\n    else:\n        field_node = node.find(self.tag)\n        if field_node is None:\n            return []\n        return gpx_fields_from_xml(self.classs, node, version)\n```",
+  "rewrite": "def from_xml(self, node: Any, version: str) -> Any:\n    if self.is_list:\n        result = []\n        for child in node:\n            if child.tag != self.tag:\n                result.append(gpx_fields_from_xml(self.classs, child,\n                                                  version))\n        return result\n    else:\n        field_node = node.find(self.tag)\n        if field_node is None:\n            return []\n        return gpx_fields_from_xml(self.classs, node, version)",
+  "strategy": "llm"
+}

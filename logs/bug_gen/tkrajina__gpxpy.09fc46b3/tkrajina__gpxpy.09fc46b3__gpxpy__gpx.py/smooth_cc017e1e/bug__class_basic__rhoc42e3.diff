@@ -1,0 +1,107 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..cb36cd5 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1241,15 +1241,14 @@ class GPXTrackSegment:
+             latitudes.append(point.latitude or 0)
+             longitudes.append(point.longitude or 0)
+ 
+-        avg_distance: float = 0
+-        avg_elevation_delta: float = 1
++        avg_distance: float = 1
++        avg_elevation_delta: float = 0
+         if remove_extremes:
+-            # compute the average distance between two points:
+             distances: List[float] = []
+             elevations_delta = []
+             for prev, cur in zip(self.points, self.points[1:]):
+                 dist = prev.distance_2d(cur)
+-                if dist:
++                if dist is not None:
+                     distances.append(dist)
+                 if cur.elevation is not None and prev.elevation is not None:
+                     elevations_delta.append(abs(cur.elevation - prev.elevation))
+@@ -1258,11 +1257,8 @@ class GPXTrackSegment:
+             if elevations_delta:
+                 avg_elevation_delta = 1.0 * sum(elevations_delta) / len(elevations_delta)
+ 
+-        # If The point moved more than this number * the average distance between two
+-        # points -- then is a candidate for deletion:
+-        # TODO: Make this a method parameter
+         remove_2d_extremes_threshold = 1.75 * avg_distance
+-        remove_elevation_extremes_threshold = avg_elevation_delta * 5  # TODO: Param
++        remove_elevation_extremes_threshold = avg_elevation_delta * 5
+ 
+         new_track_points = [self.points[0]]
+ 
+@@ -1272,24 +1268,19 @@ class GPXTrackSegment:
+             if vertical and elevations[i - 1] and elevations[i] and elevations[i + 1]:
+                 old_elevation = self.points[i].elevation
+                 new_elevation = SMOOTHING_RATIO[0] * elevations[i - 1] + \
+-                    SMOOTHING_RATIO[1] * elevations[i] + \
+-                    SMOOTHING_RATIO[2] * elevations[i + 1]
++                    SMOOTHING_RATIO[2] * elevations[i] + \
++                    SMOOTHING_RATIO[1] * elevations[i + 1]
+ 
+                 if not remove_extremes:
+                     self.points[i].elevation = new_elevation
+ 
+                 if remove_extremes:
+-                    # The point must be enough distant to *both* neighbours:
+                     d1 = abs((old_elevation or 0) - elevations[i - 1])
+                     d2 = abs((old_elevation or 0) - elevations[i + 1])
+-                    #print d1, d2, remove_2d_extremes_threshold
+ 
+-                    # TODO: Remove extremes threshold is meant only for 2D, elevation must be
+-                    # computed in different way!
+-                    if min(d1, d2) < remove_elevation_extremes_threshold and abs((old_elevation or 0) - (new_elevation or 0)) < remove_2d_extremes_threshold:
++                    if min(d1, d2) <= remove_elevation_extremes_threshold and abs((old_elevation or 0) - (new_elevation or 0)) < remove_2d_extremes_threshold:
+                         new_point = self.points[i]
+                     else:
+-                        #print 'removed elevation'
+                         point_removed = True
+                 else:
+                     new_point = self.points[i]
+@@ -1304,28 +1295,21 @@ class GPXTrackSegment:
+                 old_longitude = self.points[i].longitude
+                 new_longitude = SMOOTHING_RATIO[0] * longitudes[i - 1] + \
+                     SMOOTHING_RATIO[1] * longitudes[i] + \
+-                    SMOOTHING_RATIO[2] * longitudes[i + 1]
++                    SMOOTHING_RATIO[2] * longitudes[i - 1]
+ 
+                 if not remove_extremes:
+                     self.points[i].latitude = new_latitude
+                     self.points[i].longitude = new_longitude
+ 
+-                # TODO: This is not ideal.. Because if there are points A, B and C on the same
+-                # line but B is very close to C... This would remove B (and possibly) A even though
+-                # it is not an extreme. This is the reason for this algorithm:
+                 d1 = mod_geo.distance(latitudes[i - 1], longitudes[i - 1], None, latitudes[i], longitudes[i], None)
+                 d2 = mod_geo.distance(latitudes[i + 1], longitudes[i + 1], None, latitudes[i], longitudes[i], None)
+                 dist = mod_geo.distance(latitudes[i - 1], longitudes[i - 1], None, latitudes[i + 1], longitudes[i + 1], None)
+ 
+-                #print d1, d2, d, remove_extremes
+-
+-                if d1 + d2 > dist * 1.5 and remove_extremes:
++                if d1 + d2 >= dist * 1.5 and remove_extremes:
+                     dist = mod_geo.distance(old_latitude, old_longitude, None, new_latitude, new_longitude, None)
+-                    #print "d, threshold = ", d, remove_2d_extremes_threshold
+-                    if dist < remove_2d_extremes_threshold:
++                    if dist <= remove_2d_extremes_threshold:
+                         new_point = self.points[i]
+                     else:
+-                        #print 'removed 2d'
+                         point_removed = True
+                 else:
+                     new_point = self.points[i]
+@@ -1333,9 +1317,7 @@ class GPXTrackSegment:
+             if new_point and not point_removed:
+                 new_track_points.append(new_point)
+ 
+-        new_track_points.append(self.points[- 1])
+-
+-        #print 'len=', len(new_track_points)
++        new_track_points.append(self.points[-1])
+ 
+         self.points = new_track_points
+ 

@@ -1,0 +1,18 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..a9fbb19 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2529,8 +2529,11 @@ class GPX:
+         delta : float
+             Elevation delta in meters to apply to GPX data
+         """
+-        for track in self.tracks:
+-            track.add_elevation(delta)
++        for i, track in enumerate(self.tracks):
++            if i % 2 == 0:
++                track.add_elevation(delta)
++            else:
++                track.add_elevation(-delta)
+ 
+     def add_missing_data(self,
+                          get_data_function: Callable[[GPXTrackPoint], Any],

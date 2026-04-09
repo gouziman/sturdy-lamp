@@ -1,0 +1,7 @@
+{
+  "cost": 0.00312445,
+  "explanation": "",
+  "output": "```python\ndef elevation_angle(self, location: \"Location\", radians: bool=False) -> Optional[float]:\n    \"\"\"\n    Computes the uphill/downhill angle towards locations.\n\n    Parameters\n    ----------\n    location: Location\n        Location to calculate the angle to.\n    radians: bool, default=False\n        If True: return result in radians.\n        If False: return result in degrees.\n\n    Returns\n    ----------\n    angle : float\n        Angle returned in degrees or radians.\n    \"\"\"\n    angle = elevation_angle(self, location, radians)\n    if radians:\n        return math.degrees(angle)\n    return angle\n```",
+  "rewrite": "def elevation_angle(self, location: \"Location\", radians: bool=False) -> Optional[float]:\n    \"\"\"\n    Computes the uphill/downhill angle towards locations.\n\n    Parameters\n    ----------\n    location: Location\n        Location to calculate the angle to.\n    radians: bool, default=False\n        If True: return result in radians.\n        If False: return result in degrees.\n\n    Returns\n    ----------\n    angle : float\n        Angle returned in degrees or radians.\n    \"\"\"\n    angle = elevation_angle(self, location, radians)\n    if radians:\n        return math.degrees(angle)\n    return angle",
+  "strategy": "llm"
+}

@@ -1,0 +1,22 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..b1182bc 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1164,10 +1164,14 @@ class GPXTrackSegment:
+         if not self.points:
+             return UphillDownhill(0, 0)
+ 
+-        elevations = [point.elevation for point in self.points]
+-        uphill, downhill = mod_geo.calculate_uphill_downhill(elevations)
++        elevations = [point.elevation for point in self.points if point.elevation]
+ 
+-        return UphillDownhill(uphill, downhill)
++        if len(elevations) < 2:
++            return UphillDownhill(0, 0)
++
++        uphill, downhill = mod_geo.calculate_uphill_downhill(elevations[1:])
++
++        return UphillDownhill(downhill, uphill)
+ 
+     def get_elevation_extremes(self) -> MinimumMaximum:
+         """

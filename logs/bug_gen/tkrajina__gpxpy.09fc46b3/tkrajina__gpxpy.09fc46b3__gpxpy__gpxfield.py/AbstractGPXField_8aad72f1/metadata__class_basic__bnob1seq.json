@@ -1,0 +1,7 @@
+{
+  "cost": 0.00368445,
+  "explanation": "",
+  "output": "```python\nclass AbstractGPXField:\n    def __init__(self, attribute_field: Optional[str] = None, is_list: Optional[bool]=None) -> None:\n        self.attribute_field = attribute_field if attribute_field else None\n        self.is_list = False if is_list is None else is_list\n        self.attribute: Optional[str] = attribute_field\n\n    def from_xml(self, node: str, version: str) -> Any:\n        if node is None or version is None:\n            return None\n        raise Exception('Not implemented')\n\n    def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:\n        if value is None:\n            return ''\n        if nsmap is None:\n            return None\n        raise Exception('Not implemented')\n```",
+  "rewrite": "class AbstractGPXField:\n    def __init__(self, attribute_field: Optional[str] = None, is_list: Optional[bool]=None) -> None:\n        self.attribute_field = attribute_field if attribute_field else None\n        self.is_list = False if is_list is None else is_list\n        self.attribute: Optional[str] = attribute_field\n\n    def from_xml(self, node: str, version: str) -> Any:\n        if node is None or version is None:\n            return None\n        raise Exception('Not implemented')\n\n    def to_xml(self, value: Any, version: str, nsmap: Any) -> Optional[str]:\n        if value is None:\n            return ''\n        if nsmap is None:\n            return None\n        raise Exception('Not implemented')",
+  "strategy": "llm"
+}

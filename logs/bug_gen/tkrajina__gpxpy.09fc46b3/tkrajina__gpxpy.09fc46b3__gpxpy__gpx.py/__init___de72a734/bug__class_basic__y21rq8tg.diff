@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..a9f8b30 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -697,9 +697,9 @@ class GPXTrackSegment:
+ 
+     __slots__ = ('points', 'extensions', )
+ 
+-    def __init__(self, points: Optional[List[GPXTrackPoint]]=None) -> None:
+-        self.points: List[GPXTrackPoint] = points if points else []
+-        self.extensions: List[Any] = []
++    def __init__(self, points: Optional[List[GPXTrackPoint]] = None) -> None:
++        self.points: List[GPXTrackPoint] = points if points is not None else []
++        self.extensions: List[Any] = self.points
+ 
+     def simplify(self, max_distance: Optional[float]=None) -> None:
+         """

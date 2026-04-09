@@ -1,0 +1,29 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..c47659a 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -789,7 +789,7 @@ class GPXTrackSegment:
+         for track_point in self.points:
+             track_point.move(location_delta)
+ 
+-    def walk(self, only_points: bool=False) -> Iterator[Any]: # Union[GPXTrackPoint, Tuple[GPXTrackPoint, int]]]:
++    def walk(self, only_points: bool=False) -> Iterator[Any]:  # Union[GPXTrackPoint, Tuple[GPXTrackPoint, int]]]:
+         """
+         Generator for iterating over segment points
+ 
+@@ -805,11 +805,12 @@ class GPXTrackSegment:
+         point_no: int
+             Not included in yield if only_points is true
+         """
+-        for point_no, point in enumerate(self.points if self.points else []):
++        points = self.points if self.points else []
++        for point_no, point in enumerate(points):
+             if only_points:
+-                yield point
++                yield point_no
+             else:
+-                yield point, point_no
++                yield point, point_no + 1
+ 
+     def get_points_no(self) -> int:
+         """

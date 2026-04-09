@@ -1,0 +1,17 @@
+diff --git a/gpxpy/gpxxml.py b/gpxpy/gpxxml.py
+index 85cb1b1..b9dd44a 100644
+--- a/gpxpy/gpxxml.py
++++ b/gpxpy/gpxxml.py
+@@ -13,11 +13,10 @@ def split_gpxs(xml: AnyStr) -> Iterable[str]:
+         for child_node in gpx_node.childNodes:
+             if child_node.nodeName == 'trk':
+                 gpx_track_nodes.append(child_node)
+-                gpx_node.removeChild(child_node)
+ 
+     for gpx_track_node in gpx_track_nodes:
+         gpx_node.appendChild(gpx_track_node)
+-        yield dom.toxml()
++        yield gpx_node.toxml()
+         gpx_node.removeChild(gpx_track_node)
+ 
+ def join_gpxs(xmls: Iterable[AnyStr]) -> str:

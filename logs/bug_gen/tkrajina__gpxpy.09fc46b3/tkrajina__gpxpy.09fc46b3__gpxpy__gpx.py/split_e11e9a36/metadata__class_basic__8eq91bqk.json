@@ -1,0 +1,7 @@
+{
+  "cost": 0.00302645,
+  "explanation": "",
+  "output": "```python\ndef split(self, point_no: int) -> Tuple[\"GPXTrackSegment\", \"GPXTrackSegment\"]:\n    \"\"\"\n    Splits the segment into two parts.\n\n    Parameters\n    ----------\n    point_no : integer\n        The index of the track point in the segment to split\n    \"\"\"\n    if point_no < 0:\n        point_no = 0\n    part_1 = self.points[:point_no]\n    part_2 = self.points[point_no:]\n    return GPXTrackSegment(part_1), GPXTrackSegment(part_2)\n```",
+  "rewrite": "def split(self, point_no: int) -> Tuple[\"GPXTrackSegment\", \"GPXTrackSegment\"]:\n    \"\"\"\n    Splits the segment into two parts.\n\n    Parameters\n    ----------\n    point_no : integer\n        The index of the track point in the segment to split\n    \"\"\"\n    if point_no < 0:\n        point_no = 0\n    part_1 = self.points[:point_no]\n    part_2 = self.points[point_no:]\n    return GPXTrackSegment(part_1), GPXTrackSegment(part_2)",
+  "strategy": "llm"
+}

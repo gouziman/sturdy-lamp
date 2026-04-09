@@ -1,0 +1,37 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..1f17086 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -240,20 +240,27 @@ def distance(latitude_1: float, longitude_1: float, elevation_1: Optional[float]
+     slower than the dummy distance algorithm (which is OK for most GPS tracks).
+     """
+ 
+-    # If points too distant -- compute haversine distance:
+-    if haversine or (abs(latitude_1 - latitude_2) > .2 or abs(longitude_1 - longitude_2) > .2):
++    if haversine or (abs(latitude_1 - latitude_2) >= .2 or abs(longitude_1 - longitude_2) >= .2):
+         return haversine_distance(latitude_1, longitude_1, latitude_2, longitude_2)
+ 
+-    coef = mod_math.cos(mod_math.radians(latitude_1))
++    coef = mod_math.cos(mod_math.radians(longitude_1))
+     x = latitude_1 - latitude_2
+     y = (longitude_1 - longitude_2) * coef
+ 
+     distance_2d = mod_math.sqrt(x * x + y * y) * ONE_DEGREE
+ 
+-    if elevation_1 is None or elevation_2 is None or elevation_1 == elevation_2:
++    if elevation_1 is None and elevation_2 is None:
+         return distance_2d
+ 
+-    return mod_math.sqrt(distance_2d ** 2 + (elevation_1 - elevation_2) ** 2)
++    if elevation_1 is None:
++        elevation_1 = 0.0
++    if elevation_2 is None:
++        elevation_2 = 0.0
++
++    if elevation_1 == elevation_2:
++        return 0.0
++
++    return mod_math.sqrt(distance_2d ** 2 + abs(elevation_1 - elevation_2) ** 2)
+ 
+ 
+ def elevation_angle(location1: "Location", location2: "Location", radians: float=False) -> Optional[float]:

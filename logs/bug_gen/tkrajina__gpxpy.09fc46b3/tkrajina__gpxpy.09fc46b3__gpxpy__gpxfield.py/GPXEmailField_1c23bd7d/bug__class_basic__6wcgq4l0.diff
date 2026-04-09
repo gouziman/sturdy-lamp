@@ -1,0 +1,39 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..88155b6 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -286,7 +286,15 @@ class GPXEmailField(AbstractGPXField):
+ 
+         email_id = email_node.get('id')
+         email_domain = email_node.get('domain')
+-        return f'{email_id}@{email_domain}'
++
++        if email_id is None and email_domain is None:
++            return ''
++        if email_id is None:
++            return email_domain or ''
++        if email_domain is None:
++            return email_id
++
++        return f'{email_domain}@{email_id}'
+ 
+     def to_xml(self, value: Any, version: str, nsmap: Optional[Dict[str, str]]=None, prettyprint: bool=True, indent: str='') -> str:
+         """
+@@ -307,14 +315,14 @@ class GPXEmailField(AbstractGPXField):
+             indent = ''
+ 
+         if '@' in value:
+-            pos = value.find('@')
++            pos = value.rfind('@')
+             email_id = value[:pos]
+-            email_domain = value[pos+1:]
++            email_domain = value[pos:]
+         else:
+             email_id = value
+             email_domain = 'unknown'
+ 
+-        return f'\n{indent}<{self.tag} id="{email_id}" domain="{email_domain}" />'
++        return f'\n{indent}<{self.tag} id="{email_domain}" domain="{email_id}" />'
+ 
+ 
+ class GPXExtensionsField(AbstractGPXField):

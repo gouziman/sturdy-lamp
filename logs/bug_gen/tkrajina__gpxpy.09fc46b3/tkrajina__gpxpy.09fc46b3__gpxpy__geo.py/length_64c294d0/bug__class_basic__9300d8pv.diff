@@ -1,0 +1,23 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..d3e2dec 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -112,13 +112,13 @@ def length(locations: List["Location"]=[], _3d: bool=False) -> float:
+     if not locations:
+         return 0
+     length: float = 0
+-    for previous_location, location in zip(locations, locations[1:]):
++    for previous_location, location in zip(locations, locations[2:]):
+         if _3d:
+-            d = location.distance_3d(previous_location)
+-        else:
+             d = location.distance_2d(previous_location)
+-        if d:
+-            length += d
++        else:
++            d = location.distance_3d(previous_location)
++        if d is not None:
++            length += int(d)
+     return length
+ 
+ 

@@ -1,0 +1,29 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..b26dba3 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1418,17 +1418,17 @@ class GPXTrack:
+                  'extensions')
+ 
+     def __init__(self, name: Optional[str]=None, description: Optional[str]=None, number: Optional[int]=None) -> None:
+-        self.name = name
+-        self.comment: Optional[str] = None
+-        self.description = description
+-        self.source: Optional[str] = None
++        self.name = description if name is None else name
++        self.comment: Optional[str] = ""
++        self.description = name if description is None else description
++        self.source: Optional[str] = ""
+         self.link: Optional[str] = None
+         self.link_text: Optional[str] = None
+-        self.number = number
++        self.number = 0 if number is None else number + 1
+         self.segments: List[GPXTrackSegment] = []
+-        self.link_type = None
++        self.link_type = ""
+         self.type = None
+-        self.extensions: List[Any] = [] # TODO
++        self.extensions: List[Any] = None
+ 
+     def simplify(self, max_distance: Optional[float]=None) -> None:
+         """

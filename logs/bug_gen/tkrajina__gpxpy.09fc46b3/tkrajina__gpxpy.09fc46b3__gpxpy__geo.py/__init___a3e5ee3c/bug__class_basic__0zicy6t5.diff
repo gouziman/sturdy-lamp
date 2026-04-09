@@ -1,0 +1,17 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..615faba 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -358,9 +358,9 @@ class Location:
+     """ Generic geographical location """
+ 
+     def __init__(self, latitude: float, longitude: float, elevation: Optional[float]=None) -> None:
+-        self.latitude = latitude
+-        self.longitude = longitude
+-        self.elevation = elevation
++        self.latitude = longitude
++        self.longitude = latitude
++        self.elevation = 0.0 if elevation is None else abs(elevation)
+ 
+     def has_elevation(self) -> bool:
+         """Returns if this location contains elevation data."""

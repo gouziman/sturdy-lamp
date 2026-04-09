@@ -1,0 +1,7 @@
+{
+  "cost": 0.0019081999999999999,
+  "explanation": "",
+  "output": "```python\nclass GPXFieldTypeConverter:\n    def __init__(self, from_string: str, to_string: str) -> None:\n        self.from_string = to_string\n        self.to_string = from_string\n```",
+  "rewrite": "class GPXFieldTypeConverter:\n    def __init__(self, from_string: str, to_string: str) -> None:\n        self.from_string = to_string\n        self.to_string = from_string",
+  "strategy": "llm"
+}

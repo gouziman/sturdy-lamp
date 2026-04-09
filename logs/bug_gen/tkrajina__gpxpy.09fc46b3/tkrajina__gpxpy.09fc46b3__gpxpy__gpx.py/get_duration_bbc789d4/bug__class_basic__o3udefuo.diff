@@ -1,0 +1,26 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..82c8eec 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -1761,15 +1761,17 @@ class GPXTrack:
+             Duration in seconds or None if any time data is missing
+         """
+         if not self.segments:
+-            return 0.0
++            return None
+ 
+         result = 0.
+         for track_segment in self.segments:
+             duration = track_segment.get_duration()
+-            if duration or duration == 0:
++            if duration:
+                 result += duration
+-            elif duration is None:
+-                return None
++            elif duration == 0:
++                continue
++            else:
++                break
+ 
+         return result
+ 

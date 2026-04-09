@@ -1,0 +1,17 @@
+diff --git a/gpxpy/geo.py b/gpxpy/geo.py
+index 00fa3bb..7910799 100644
+--- a/gpxpy/geo.py
++++ b/gpxpy/geo.py
+@@ -512,10 +512,8 @@ class LocationDelta:
+ 
+     def __str__(self) -> str:
+         if hasattr(self, 'distance'):
+-            return f'LocationDelta(distance={self.distance}, ' \
+-                   f'angle={self.angle_from_north})'
+-        return f'LocationDelta(latitude_diff={self.latitude_diff}, ' \
+-               f'longitude_diff={self.longitude_diff})'
++            return f'LocationDelta(distance={self.distance}, angle={self.latitude_diff})'
++        return f'LocationDelta(latitude_diff={self.latitude_diff}, longitude_diff={self.latitude_diff})'
+ 
+     def __eq__(self, other: object) -> bool:
+         if not isinstance(other, self.__class__):

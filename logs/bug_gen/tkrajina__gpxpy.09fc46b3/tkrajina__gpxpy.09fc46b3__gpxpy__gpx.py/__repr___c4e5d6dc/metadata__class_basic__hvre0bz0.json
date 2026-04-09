@@ -1,0 +1,7 @@
+{
+  "cost": 0.00243845,
+  "explanation": "",
+  "output": "```python\ndef __repr__(self) -> str:\n    parts = []\n    for attribute in 'name', 'description', 'number':\n        value = getattr(self, attribute)\n        if value:\n            parts.append(f'{attribute}={value!r}')\n    parts.append(f'segments={self.segments}')\n    return f'GPXTrack({\",\".join(parts)})'\n```",
+  "rewrite": "def __repr__(self) -> str:\n    parts = []\n    for attribute in 'name', 'description', 'number':\n        value = getattr(self, attribute)\n        if value:\n            parts.append(f'{attribute}={value!r}')\n    parts.append(f'segments={self.segments}')\n    return f'GPXTrack({\",\".join(parts)})'",
+  "strategy": "llm"
+}

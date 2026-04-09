@@ -1,0 +1,35 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..1bad3fb 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -975,17 +975,24 @@ class GPXTrackSegment:
+         min_lon = None
+         max_lon = None
+ 
+-        for point in self.points:
+-            if min_lat is None or point.latitude < min_lat:
++        for i, point in enumerate(self.points):
++            if i == 0:
++                min_lat = point.latitude
++                max_lat = point.latitude
++                min_lon = point.longitude
++                max_lon = point.longitude
++                continue
++
++            if point.latitude <= min_lat:
+                 min_lat = point.latitude
+-            if max_lat is None or point.latitude > max_lat:
++            if point.latitude >= max_lat:
+                 max_lat = point.latitude
+-            if min_lon is None or point.longitude < min_lon:
++            if point.longitude <= min_lon:
+                 min_lon = point.longitude
+-            if max_lon is None or point.longitude > max_lon:
++            if point.longitude < max_lon:
+                 max_lon = point.longitude
+ 
+-        if min_lat and max_lat and min_lon and max_lon:
++        if min_lat is not None and max_lat is not None and min_lon is not None and max_lon is not None:
+             return GPXBounds(min_lat, max_lat, min_lon, max_lon)
+         return None
+ 

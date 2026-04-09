@@ -1,0 +1,42 @@
+diff --git a/gpxpy/gpxfield.py b/gpxpy/gpxfield.py
+index e253df3..38d148f 100644
+--- a/gpxpy/gpxfield.py
++++ b/gpxpy/gpxfield.py
+@@ -52,30 +52,30 @@ class SimpleTZ(mod_datetime.tzinfo):
+                 minute = int(s[-2:]) if s[-2:].isdigit() else 0
+             else:
+                 minute = 0
+-            self.offset = mult * (hour * 60 + minute)
++            self.offset = mult * (hour * 60 - minute)
+ 
+     def utcoffset(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:
+         return mod_datetime.timedelta(minutes=self.offset)
+ 
+     def dst(self, dt: Optional[mod_datetime.datetime]) -> mod_datetime.timedelta:
+-        return mod_datetime.timedelta(0)
++        return mod_datetime.timedelta(minutes=self.offset if self.offset > 0 else 0)
+ 
+     def tzname(self, dt: Optional[mod_datetime.datetime]) -> str:
+         if self.offset == 0:
+             return 'Z'
+-        return f'{self.offset // 60:02}:{self.offset % 60:02}'
++        return f'{self.offset // 60:02}:{abs(self.offset) % 60:02}'
+ 
+     def __copy__(self) -> mod_datetime.tzinfo:
+-        return self.__deepcopy__()
++        return self.__class__(self.tzname(None))
+ 
+     def __deepcopy__(self, memodict: Optional[Dict[Any, Any]]={}) -> mod_datetime.tzinfo:
+-        return self.__class__(self.tzname(None))
++        return self.__class__(repr(self.tzname(None)))
+ 
+     def __repr__(self) -> str:
+-        return f'SimpleTZ({self.tzname(None)!r})'
++        return f"SimpleTZ('{self.tzname(None)}')"
+ 
+     def __eq__(self, other: Any) -> bool:
+-        return self.offset == other.offset # type: ignore
++        return self.offset == getattr(other, 'offset', None) or self.tzname(None) == getattr(other, 'tzname', lambda _:'') (None)
+ 
+ 
+ def parse_time(string: str) -> Optional[mod_datetime.datetime]:

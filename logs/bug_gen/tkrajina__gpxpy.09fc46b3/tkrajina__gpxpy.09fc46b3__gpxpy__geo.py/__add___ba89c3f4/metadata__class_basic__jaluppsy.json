@@ -1,0 +1,7 @@
+{
+  "cost": 0.0017804499999999998,
+  "explanation": "",
+  "output": "```python\ndef __add__(self, location_delta: \"LocationDelta\") -> \"Location\":\n    latitude, longitude = location_delta.move(self)\n    return Location(longitude, latitude)\n```",
+  "rewrite": "def __add__(self, location_delta: \"LocationDelta\") -> \"Location\":\n    latitude, longitude = location_delta.move(self)\n    return Location(longitude, latitude)",
+  "strategy": "llm"
+}

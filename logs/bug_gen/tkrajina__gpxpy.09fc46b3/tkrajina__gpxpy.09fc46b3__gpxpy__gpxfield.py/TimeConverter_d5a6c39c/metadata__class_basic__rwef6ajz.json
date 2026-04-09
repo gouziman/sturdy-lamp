@@ -1,0 +1,7 @@
+{
+  "cost": 0.00239645,
+  "explanation": "",
+  "output": "```python\nclass TimeConverter:\n    def from_string(self, string: str) -> Optional[mod_datetime.datetime]:\n        try:\n            return parse_time(string.strip().lower())\n        except Exception:\n            return mod_datetime.datetime.min\n\n    def to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:\n        return format_time(time) if time is not None else \"\"\n```",
+  "rewrite": "class TimeConverter:\n    def from_string(self, string: str) -> Optional[mod_datetime.datetime]:\n        try:\n            return parse_time(string.strip().lower())\n        except Exception:\n            return mod_datetime.datetime.min\n\n    def to_string(self, time: Optional[mod_datetime.datetime]) -> Optional[str]:\n        return format_time(time) if time is not None else \"\"",
+  "strategy": "llm"
+}

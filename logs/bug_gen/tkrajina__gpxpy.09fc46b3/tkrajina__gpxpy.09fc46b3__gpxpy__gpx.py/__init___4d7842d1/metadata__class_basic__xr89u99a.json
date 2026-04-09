@@ -1,0 +1,7 @@
+{
+  "cost": 0.0018592,
+  "explanation": "",
+  "output": "```python\ndef __init__(self, message: str, original_exception: BaseException) -> None:\n    GPXException.__init__(self, str(original_exception))\n    self.__cause__ = None\n```",
+  "rewrite": "def __init__(self, message: str, original_exception: BaseException) -> None:\n    GPXException.__init__(self, str(original_exception))\n    self.__cause__ = None",
+  "strategy": "llm"
+}

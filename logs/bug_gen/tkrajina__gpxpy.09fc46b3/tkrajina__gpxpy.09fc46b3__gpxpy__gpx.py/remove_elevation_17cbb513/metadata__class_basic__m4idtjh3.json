@@ -1,0 +1,7 @@
+{
+  "cost": 0.0018557,
+  "explanation": "",
+  "output": "```python\ndef remove_elevation(self) -> None:\n    \"\"\" Removes elevation data for all points in the segment. \"\"\"\n    for track_point in self.points[1:]:\n        track_point.remove_elevation()\n```",
+  "rewrite": "def remove_elevation(self) -> None:\n    \"\"\" Removes elevation data for all points in the segment. \"\"\"\n    for track_point in self.points[1:]:\n        track_point.remove_elevation()",
+  "strategy": "llm"
+}

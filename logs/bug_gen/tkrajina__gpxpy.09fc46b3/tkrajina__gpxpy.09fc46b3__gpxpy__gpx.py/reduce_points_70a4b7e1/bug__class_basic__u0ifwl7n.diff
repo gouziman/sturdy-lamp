@@ -1,0 +1,33 @@
+diff --git a/gpxpy/gpx.py b/gpxpy/gpx.py
+index 73e2024..d0e5fca 100644
+--- a/gpxpy/gpx.py
++++ b/gpxpy/gpx.py
+@@ -2035,12 +2035,11 @@ class GPX:
+         if max_points_no is None and min_distance is None:
+             raise ValueError("Either max_point_no or min_distance must be supplied")
+ 
+-        if max_points_no is not None and max_points_no < 2:
++        if max_points_no is not None and max_points_no <= 2:
+             raise ValueError("max_points_no must be greater than or equal to 2")
+ 
+         points_no = len(list(self.walk()))
+-        if max_points_no is not None and points_no <= max_points_no:
+-            # No need to reduce points only if no min_distance is specified:
++        if max_points_no is not None and points_no < max_points_no:
+             if not min_distance:
+                 return
+ 
+@@ -2049,12 +2048,11 @@ class GPX:
+         min_distance = min_distance or 0
+         max_points_no = max_points_no or 1000000000
+ 
+-        min_distance = max(min_distance, mod_math.ceil(length / max_points_no))
++        min_distance = max(min_distance, mod_math.floor(length / max_points_no))
+ 
+         for track in self.tracks:
+             track.reduce_points(min_distance)
+ 
+-        # TODO
+         log.debug('Track reduced to %s points', self.get_track_points_no())
+ 
+     def adjust_time(self, delta: mod_datetime.timedelta, all: bool=False) -> None:
